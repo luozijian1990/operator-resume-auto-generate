@@ -33,3 +33,12 @@ coaching/*
 # 单题 Coaching 结果（可能包含真实回答、卡壳原话和个人经历）
 coaching/*
 !coaching/SCHEMA.md
+
+# 本地刷题计划、岗位原文与完整题库备份
+/interview-practice/
+/.interview-backup/
+
+# 训练数据和项目环境
+/data/
+/.venv/
+__pycache__/

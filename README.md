@@ -29,7 +29,7 @@
 
 流程图维护：[Archify 源文件](docs/job-search-workflow.workflow.json) · [自适应主题 SVG](docs/job-search-workflow.svg) · [更新说明](docs/workflow-diagram.md)。README 使用浅色、深色两份 SVG，更新时需一起导出。
 
-九个 Skill 可以独立使用，也可以串成完整流程：
+十二个 Skill 可以独立使用，也可以串成完整流程：
 
 | Skill | 什么时候用 | 主要产出 |
 | --- | --- | --- |
@@ -39,13 +39,36 @@
 | `resume-optimizer` | 已有简历，明确需要优化改写或 JD 匹配诊断 | 诊断报告、用户确认后的优化版简历 |
 | `resume-humanizer` | 简历太模板化、太像 AI | 风险诊断、用户确认后的去 AI 版简历 |
 | `resume-project-questions` | 简历完成后自查项目，或已填好自查回答 | 四级 Markdown 双视角题单、逐题评分与准备度建议；不涉及 JD |
-| `mock-interview` | 准备某个具体岗位的面试 | 匹配度评分、逐题追问和单场面试记录 |
+| [`interview-practice`](skills/interview-practice/SKILL.md) | 根据 JD 选题，分专题备考 | 带原始 JD 的离线刷题页和 YAML 计划 |
+| [`interview-practice-review`](skills/interview-practice-review/SKILL.md) | 批改待评回答 | 分项评分、理解偏差与岗位练习报告 |
+| [`competency-profile`](skills/competency-profile/SKILL.md) | 查看长期变化 | 可追溯的能力档案和复测建议 |
+| `mock-interview` | 技术面、部门经理面、HR 面 | 单场演练或按申请连续面试、模拟晋级结论 |
 | `interview-answer-coach` | 某道回答讲不清、项目自查后需要训练，或复盘已有面试题 | 已覆盖/合理展开/真正缺失、30/90 秒表达版本、面试口语去模板化 |
-| `interview-summary` | 已积累至少 2 场面试记录 | 跨场能力画像、Top Gaps、补课优先级 |
+| `interview-summary` | 按岗位回顾各轮，或聚合多次面试 | 单轮、单岗位和跨岗位复盘 |
 
 ## 快速开始
 
-本项目以 Markdown Skill 和参考资料为主，无需启动应用服务。使用支持 Skill 的 AI 编程助手打开仓库，然后直接描述你的任务。PDF 输入需要可用的文本提取或 OCR 工具；题单结构校验脚本使用 Python 3。
+### 本地面试练习室
+
+在完整仓库根目录运行 `./run.sh`。首次自动选择 Python 3.10+，在项目内创建 `.venv` 并安装依赖，之后复用。可用 `PYTHON=python3.12 ./run.sh` 指定解释器。默认自动打开 [本地页面](http://127.0.0.1:8765)，可用 `./run.sh --no-browser --port 8766` 换端口。Ctrl+C 停止服务。仅安装依赖用 `./run.sh --setup`。
+
+1. 点“新增岗位”，粘贴完整 JD。真实流程按技术、经理、HR 顺序晋级，专项训练允许跳轮。已有离线计划可从首页导入；只导入计划，不读取浏览器中的旧自评或笔记。
+2. 复制页面提供的岗位 ID，在 AI 助手中说“使用 $interview-practice 为已有岗位 <ID> 选 30 道题并挂载计划”。也可直接给 Skill 一份新 JD，自动生成申请。刷新页面开始练习。
+3. 输入回答或笔记，等待“已保存到本地”。提交后原回答冻结，草稿清空，笔记保留。提交前展开本页辅助材料会标为参考后作答。其他岗位同题历史默认折叠。不要将未提交草稿当成已评分记录。
+4. 在助手中说“使用 $interview-practice-review 批改岗位 <ID> 的待评回答”，随后刷新查看分数。用“$mock-interview 对岗位 <ID> 开始一面，使用我指定的简历”，下次可继续二面或 HR 面。只使用模拟判断。
+5. 用“$interview-summary 复盘岗位 <ID>”或“$interview-summary 对比历史各轮表现”，再用“$competency-profile 更新我的能力档案”。刷新后在能力趋势与复盘页查看。
+
+网页不自动调用模型。运行 Skill 时由所用 AI 工具读取必要材料。浏览器版数据写入 `data/`，本机明文保存，无登录，适用于可信单人环境。备份时同时保留题库、data、原有 interviews 和离线计划。数据布局见[训练契约](shared/training.md)。验证命令为 `.venv/bin/python -m unittest discover -s web -v`。
+
+### 独立使用 Skill
+
+简历及旧版单场面试流程无需启动服务。使用支持 Skill 的 AI 编程助手打开仓库，然后直接描述你的任务。PDF 输入需要可用的文本提取或 OCR 工具；题单结构校验脚本使用 Python 3。
+
+### 按 JD 离线刷题
+
+在完整仓库中使用 [interview-practice](skills/interview-practice/SKILL.md)，例如“根据下面的 JD，从题库选 30 道题，重点练 Kubernetes 调度和告警降噪”，随后贴上 JD。Skill 从[题库索引](interview-markdown/index.md)选题并生成 `interview-practice/<计划 ID>/plan.yaml` 和 `index.html`。首次生成需要 Python 3、PyYAML 和 Mistune。
+
+双击 HTML 即可练习。用左右键切题，A 展开或收起标准答案，1、2、3 分别标记不会、模糊、已掌握，再按一次取消。进度与笔记保存在当前浏览器，移动文件前先导出 JSON。JD 原文内嵌在页面中，请妥善保管。
 
 ### 1. 选择起点
 
@@ -227,16 +250,24 @@ resume-generator / resume-optimizer
 
 ```text
 operation-resume-auto-generate/
-├── skills/                    # 九个 Skill 的唯一维护目录
+├── skills/                    # 十二个 Skill 的唯一维护目录
 │   ├── resume-analyzer/
 │   ├── resume-project-selector/
 │   ├── resume-generator/
 │   ├── resume-optimizer/
 │   ├── resume-humanizer/
 │   ├── resume-project-questions/
+│   ├── competency-profile/
+│   ├── interview-practice-review/
+│   ├── interview-practice/
 │   ├── mock-interview/
 │   ├── interview-answer-coach/
 │   └── interview-summary/
+├── web/                       # 本地服务、页面、训练数据工具和测试
+├── data/                      # 本地私有训练记录，Git 忽略
+├── run.sh                     # 创建项目虚拟环境并启动
+├── interview-markdown/        # 题库与 index.md
+├── interview-practice/        # 本地计划与离线页面，Git 忽略
 ├── Project-Skills/            # 44 个运维能力分级模型
 ├── Example/                   # 虚构候选人的端到端产出示例
 ├── Example.md                 # 10 个运维项目模板
@@ -290,4 +321,4 @@ npx skills add luozijian1990/operator-resume-auto-generate
 npx skills add .
 ```
 
-插件清单位于 `.codex-plugin/plugin.json`，其中通过 `skills/` 发现全部九个 Skill；同一份 Skill 定义可供 Codex 与 Claude 使用。
+插件清单位于 `.codex-plugin/plugin.json`，其中通过 `skills/` 发现全部十二个 Skill；同一份 Skill 定义可供 Codex 与 Claude 使用。

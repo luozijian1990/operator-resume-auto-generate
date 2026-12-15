@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>面试练习室</title>
+  <link rel="stylesheet" href="/style.css" />
+  <header>
+    <div class="line">
+      <a href="#home" class="brand"
+        ><svg viewBox="0 0 32 32" width="31" aria-hidden="true">
+          <path fill="#a0e2c2" d="M1 26 14 3l5 9-8 14z" />
+          <path fill="#ffb070" d="m15 26 8-14 8 14z" /></svg
+        >面试练习室</a
+      >
+      <nav>
+        <a href="#home">岗位</a><a href="#history">回答记录</a
+        ><a href="#profile">能力趋势</a><a href="#reports">复盘</a>
+      </nav>
+      <button id="theme">深色</button>
+    </div>
+  </header>
+  <div id="status" role="status"></div>
+  <main></main>
+  <dialog id="create">
+    <form id="application">
+      <h2>新增目标岗位</h2>
+      <label for="company">公司</label
+      ><input id="company" name="company" required />
+      <label for="position">岗位</label
+      ><input id="position" name="position" required />
+      <label for="jd">原始 JD</label
+      ><textarea id="jd" name="jd" required></textarea>
+      <label for="mode">模拟面试模式</label
+      ><select id="mode" name="mode">
+        <option value="realistic">真实流程 · 通过后晋级</option>
+        <option value="training">专项训练 · 任选轮次</option>
+      </select>
+      <div class="line">
+        <button type="button" id="cancel">取消</button
+        ><button class="primary">创建岗位</button>
+      </div>
+    </form>
+  </dialog>
+  <script src="/app.js"></script>
+</html>

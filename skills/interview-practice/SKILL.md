@@ -1,0 +1,44 @@
+---
+name: interview-practice
+description: 根据岗位 JD、备考时间和重点，从仓库精选运维题库选题，生成分类 plan.yaml 与可双击的离线刷题 HTML。用于刷题、专项复习和重建练习页。需要实时追问评分时使用 mock-interview。
+---
+
+# JD 面试刷题
+
+在含 interview-markdown/index.md 的仓库根目录工作。若单独安装了 Skill，脚本仍需配套题库，优先调用仓库内的副本。只用用户提供的岗位材料，缺少 JD 时先索取。公司未知写“未提供”，岗位可据 JD 概括。原文、笔记和计划仅保存在本地。
+
+先读 shared/training.md。若提供本地申请 ID，直接从对应 application.yaml、jd.md 读取，沿用 ID、公司、职位与 JD，不再询问。仅首次执行 ./run.sh --setup。
+
+1. 提取硬性要求、工作职责、级别、用户特别关注的方向和时间预算。先读索引前 28 行，按需用 `rg '^\| (002|016|023)-' interview-markdown/index.md` 选读相关分类，另检索技术别名和跨分类场景。只对拿不准的题打开原文确认。
+2. 按实际备考时间分配题量，用户指定数量、范围与输出目录优先。无要求时建议每天约 10–15 题，未给天数先选约 30 道。核心职责 P0，关联能力 P1，拓展 P2。先排核心题。覆盖原理、操作判断、故障场景，资深岗增加方案权衡与恢复验证。跨分类检查近似题。没有合适题时在 analysis 记录缺口，不编造题号或企业真题。
+3. 执行 `.venv/bin/python web/core.py recommend Kubernetes,Prometheus 30`，按实际目标替换分类和题数。结合 data/profile/能力档案.md、各轮待验证项、低分独立回答与未评估方向，对照原 JD 二次筛选。优先缺口，已掌握保留少量抽查，关键职责不可因高分完全跳过。统计候选只作辅助，不照搬不相关题；在 analysis 中说明分配与证据，勿泄露其他公司的私人内容。Web 按同一题号自动折叠展示历史。
+4. 在本地忽略目录 interview-practice/<唯一英文计划ID>/draft.yaml 写下列结构，保留完整 JD，分析中区分明确要求与推断。分类名照抄索引，题号加引号。相同岗位的不同计划也要用不同 ID。
+5. 执行 build，校验并补齐相对题库根目录的路径。默认输出 interview-practice/<id>/，可加 --out 指定目录。对生成的 plan.yaml 执行 check，核对原文、各类数量与重点。通过后执行 `.venv/bin/python web/core.py attach <实际plan.yaml路径>`，读取返回 ID，提供 http://127.0.0.1:8765/#app/<ID> 和启动方式 ./run.sh。只要求离线时跳过挂载。返回 HTML、YAML 的本地链接、题量及缺口。不要把产物写进 Skill。已有计划修改后用 render 原地重建，保留 id 和题号以续刷，提醒先导出进度。
+
+```yaml
+version: 1
+id: demo-sre-01
+company: 示例公司
+position: SRE
+jd: |
+  维护 Kubernetes 集群，负责应用发布及异常恢复。
+analysis: 发布恢复是明确职责，优先练习滚动更新故障。
+categories:
+  - name: Kubernetes
+    reason: 对应发布异常定位和恢复。
+    questions:
+      - {id: '002-002-046', priority: P0}
+```
+
+首次使用在独立环境安装依赖。以下命令从仓库根目录执行，按实际计划替换路径。
+
+```sh
+./run.sh --setup
+source .venv/bin/activate
+tool=skills/interview-practice/scripts/practice.py
+python "$tool" build interview-practice/demo-sre-01/draft.yaml
+python "$tool" check interview-practice/demo-sre-01/plan.yaml
+python "$tool" render interview-practice/demo-sre-01/plan.yaml
+```
+
+仅在题库变动时运行 `python "$tool" index`。三级编号决定题号，避免重排或复用。页面内嵌文本，外部图片仅显示提示，外部链接需联网。进度按浏览器、本地文件和计划 ID 区分，移动文件或切换浏览器前先导出。

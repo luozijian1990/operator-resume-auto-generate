@@ -1,9 +1,13 @@
 ---
 name: mock-interview
-description: 扮演资深 SRE/云原生面试官，基于已有简历和目标 JD 进行实时模拟面试，过程中将每题题目、用户回答要点、卡壳原话、追问与评分实时落盘到 interviews/{date}-{jd-slug}.md。支持在提供公司信息且可联网时，先研究公司业务、行业场景与相关面经，再进行运维、DevOps、SRE 求职面试演练。
+description: 扮演资深 SRE/云原生面试官，基于已有简历和目标 JD 进行实时模拟面试，过程中将每题题目、用户回答要点、卡壳原话、追问与评分实时落盘到 interviews/{date}-{jd-slug}.md。支持在提供公司信息且可联网时，先研究公司业务、行业场景与相关面经，再进行运维、DevOps、SRE 求职面试演练。 支持按申请 ID 进行连续技术一面、经理或总监二面、HR 终面与晋级判断。
 ---
 
 # 模拟面试 Skill
+
+## 优先选择记录方式
+
+若给出申请 ID、请求连续面试、二面、HR 面或新岗位全流程，**先读同目录 rounds.md，并完全按它的存储、轮次和结束规则执行**。没有 ID 的新多轮可用仓库根目录的 .venv/bin/python，从 web/core.py 导入 create(company,position,jd,mode) 创建，默认 realistic，用户指定专项训练用 training。下文仅借用背景研究、匹配和技术提问方法。单场演练或续接 interviews/ 旧记录继续使用下文 v1，不重复写两套。
 
 ## 适用场景
 
