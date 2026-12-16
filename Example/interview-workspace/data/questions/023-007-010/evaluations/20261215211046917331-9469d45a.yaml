@@ -1,0 +1,14 @@
+question: 023-007-010
+attempt: 20261215211046917331-9469d45a
+scores:
+  accuracy: 28
+  coverage: 13
+  application: 13
+  boundaries: 5
+  expression: 8
+evidence: “按 job 的分布”方向正确。“暂停这个租户的整个采集任务”可能同时切断关键告警。
+strengths: 能关联无界标签和新增序列。
+gaps: 处置范围过大，缺少恢复验收和处置失败时的回退。
+next: 只针对一个异常指标止损，并说明如何验证其他租户仍能收到通知。
+score: 67
+reviewed: '2026-12-15T10:20:00+08:00'

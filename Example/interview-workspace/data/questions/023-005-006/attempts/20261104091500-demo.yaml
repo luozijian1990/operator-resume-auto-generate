@@ -1,0 +1,10 @@
+answer: 把落后的从库摘出读池，对比接收与执行进度，定位大事务，再核对追赶速度。
+note: 复测时注意：没有给出读池剩余容量门槛
+assisted: false
+revision: 1
+star: false
+grade: 3
+id: 20261104091500-demo
+submitted: '2026-11-04T09:15:00+08:00'
+application: brook-db
+question: 023-005-006

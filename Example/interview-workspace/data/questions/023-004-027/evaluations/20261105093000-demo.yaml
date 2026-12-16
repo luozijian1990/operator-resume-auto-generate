@@ -1,0 +1,14 @@
+question: 023-004-027
+attempt: 20261105093000-demo
+scores:
+  accuracy: 20
+  coverage: 11
+  application: 11
+  boundaries: 8
+  expression: 6
+strengths: 识别到需要干预，尚未证明方案可行。
+evidence: 原答：“先看网关日志，再联系上游。” 未区分拒绝连接和响应异常。
+gaps: 未区分拒绝连接和响应异常
+next: 在不扩大影响范围的前提下，补充一项现场验证和一项回退条件。
+score: 56
+reviewed: '2026-11-05T09:35:00+08:00'

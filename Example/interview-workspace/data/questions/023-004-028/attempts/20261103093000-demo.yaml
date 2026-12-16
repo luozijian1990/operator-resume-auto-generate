@@ -1,0 +1,10 @@
+answer: 我会先把网关超时从一分钟调到两分钟。
+note: 复测时注意：没有分解建连、等待首字节与读取阶段，可能放大积压
+assisted: false
+revision: 1
+star: true
+grade: 1
+id: 20261103093000-demo
+submitted: '2026-11-03T09:30:00+08:00'
+application: brook-db
+question: 023-004-028

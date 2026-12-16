@@ -1,0 +1,10 @@
+answer: 取相同参数复现计划，比较估算与实际行数，再用只读副本验证索引选择和尾延迟。
+note: 复测时注意：需要验证不同参数分布下的退化
+assisted: false
+revision: 1
+star: false
+grade: 3
+id: 20261106091500-demo
+submitted: '2026-11-06T09:15:00+08:00'
+application: brook-db
+question: 023-005-002

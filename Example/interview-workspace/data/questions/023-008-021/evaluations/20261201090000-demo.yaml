@@ -1,0 +1,14 @@
+question: 023-008-021
+attempt: 20261201090000-demo
+scores:
+  accuracy: 30
+  coverage: 17
+  application: 17
+  boundaries: 13
+  expression: 9
+strengths: 已经说明了具体的观察或处置动作。
+evidence: 原答：“对比失败流水线使用的库版本，固定到最近成功的版本，取三个项目试跑再恢复。” 补充版本兼容策略。
+gaps: 补充版本兼容策略
+next: 在不扩大影响范围的前提下，补充一项现场验证和一项回退条件。
+score: 86
+reviewed: '2026-12-01T09:05:00+08:00'

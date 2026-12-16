@@ -1,0 +1,14 @@
+question: 023-007-009
+attempt: 20261215210913470952-f631db7e
+scores:
+  accuracy: 32
+  coverage: 16
+  application: 17
+  boundaries: 11
+  expression: 9
+evidence: “只给同一故障域的派生通知设置短时静默”保留了业务信号。
+strengths: 能控制静默范围并安排到期负责人。
+gaps: 没有描述根告警恢复后仍存在的派生故障如何重新通知。
+next: 回放两个故障同时发生的情况，验证不同集群不会互相抑制。
+score: 85
+reviewed: '2026-12-13T10:35:00+08:00'

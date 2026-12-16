@@ -1,0 +1,10 @@
+answer: 比对生产与测试的镜像标签、命名空间凭证引用和拉取事件；先验证单副本。
+note: 复测时注意：未验证节点到仓库的连通性
+assisted: false
+revision: 1
+star: false
+grade: 2
+id: 20261129093000-demo
+submitted: '2026-11-29T09:30:00+08:00'
+application: loom-platform
+question: 023-003-006

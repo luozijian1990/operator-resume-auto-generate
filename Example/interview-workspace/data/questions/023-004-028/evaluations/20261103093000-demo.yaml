@@ -1,0 +1,14 @@
+question: 023-004-028
+attempt: 20261103093000-demo
+scores:
+  accuracy: 19
+  coverage: 11
+  application: 11
+  boundaries: 8
+  expression: 4
+strengths: 识别到需要干预，尚未证明方案可行。
+evidence: 原答：“我会先把网关超时从一分钟调到两分钟。” 没有分解建连、等待首字节与读取阶段，可能放大积压。
+gaps: 没有分解建连、等待首字节与读取阶段，可能放大积压
+next: 在不扩大影响范围的前提下，补充一项现场验证和一项回退条件。
+score: 53
+reviewed: '2026-11-03T09:35:00+08:00'

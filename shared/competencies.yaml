@@ -1,0 +1,27 @@
+技术基础:
+  系统资源: 'Linux|磁盘|CPU|负载|Load|根盘|Swap|内存|云盘'
+  网络链路: 'DNS|Nginx|TCP|连接超时|TLS|502|504|网络'
+  数据一致性: 'MySQL|Redis|主从|事务|数据丢失|PITR|数据库'
+  消息系统: 'Kafka|队列|SQS|消息'
+云原生:
+  发布恢复: 'Deployment|回滚|发布|滚动更新|蓝绿|灰度'
+  工作负载: '容器|Pod|CrashLoop|探针|OOMKilled|Docker'
+  调度与资源: '调度|Pending|亲和|Throttling|扩容'
+  集群治理: 'etcd|APIServer|Kubernetes|K8s|集群'
+  云与自动化: 'AWS|Terraform|Ansible|Jenkins|Python|Shell|CI/CD'
+可观测性:
+  指标采集: 'Exporter|Target down|采集|监控排障|抓取|ServiceMonitor'
+  告警治理: '告警|通知|抑制|Alertmanager'
+  日志与追踪: '日志|ELK|追踪|Trace'
+  监控容量: '高基数|指标爆炸|序列预算|TSDB'
+工程与架构:
+  故障定位: '排障|排查|故障|超时|OOM|延迟|异常|失败'
+  可用性设计: '切换|高可用|备份|恢复|容灾'
+  容量规划: '容量|高基数|积压|耗尽|撑满|扩缩容'
+  风险控制: '隔离|止损|回滚|高基数|风暴|数据丢失|权限|变更'
+业务与管理:
+  决策与收益: '业务决策|项目收益|成本|优先级|技术决策'
+  跨团队协作: '协作|推动|职责|协调|团队'
+表达与职业:
+  回答组织: '表达|项目陈述|沟通'
+  动机与预期: '职业|动机|岗位预期|稳定性意愿'

@@ -1,0 +1,10 @@
+answer: 挑一个最近备份在独立环境恢复，校验数据总数与关键订单。
+note: 复测时注意：没有核对可接受的数据损失窗口和实际恢复耗时
+assisted: false
+revision: 1
+star: false
+grade: 2
+id: 20261128091500-demo
+submitted: '2026-11-28T09:15:00+08:00'
+application: loom-platform
+question: 023-010-002

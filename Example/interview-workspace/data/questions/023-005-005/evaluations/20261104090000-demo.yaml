@@ -1,0 +1,14 @@
+question: 023-005-005
+attempt: 20261104090000-demo
+scores:
+  accuracy: 18
+  coverage: 10
+  application: 10
+  boundaries: 8
+  expression: 6
+strengths: 识别到需要干预，尚未证明方案可行。
+evidence: 原答：“先把连接数上限调高，让用户恢复连接。” 未区分慢事务、连接泄漏和突发流量，缺少资源判断。
+gaps: 未区分慢事务、连接泄漏和突发流量，缺少资源判断
+next: 在不扩大影响范围的前提下，补充一项现场验证和一项回退条件。
+score: 52
+reviewed: '2026-11-04T09:05:00+08:00'

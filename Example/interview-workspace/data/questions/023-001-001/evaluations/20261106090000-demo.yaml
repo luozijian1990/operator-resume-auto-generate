@@ -1,0 +1,14 @@
+question: 023-001-001
+attempt: 20261106090000-demo
+scores:
+  accuracy: 15
+  coverage: 8
+  application: 8
+  boundaries: 6
+  expression: 5
+strengths: 识别到需要干预，尚未证明方案可行。
+evidence: 原答：“先删日志文件腾空间，之后再说。” 可能存在打开句柄和继续写入。
+gaps: 可能存在打开句柄和继续写入
+next: 在不扩大影响范围的前提下，补充一项现场验证和一项回退条件。
+score: 42
+reviewed: '2026-11-06T09:05:00+08:00'

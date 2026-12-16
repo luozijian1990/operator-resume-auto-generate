@@ -1,0 +1,117 @@
+applications/beacon-observability/summary.md:
+  generated: '2026-12-15T16:03:00+08:00'
+  through: '2026-12-15T16:03:00+08:00'
+applications/beacon-observability/round-1.md:
+  generated: '2026-12-15T15:50:00+08:00'
+applications/beacon-observability/match.md:
+  generated: '2026-12-15T09:20:00+08:00'
+applications/beacon-observability/jd.md:
+  generated: '2026-12-15T09:00:00+08:00'
+applications/beacon-observability/research.md:
+  generated: '2026-12-15T10:50:00+08:00'
+applications/beacon-observability/practice/report.md:
+  generated: '2026-12-15T10:32:00+08:00'
+  through: '2026-12-15T10:32:00+08:00'
+applications/brook-db/summary.md:
+  generated: '2026-11-09T10:03:00+08:00'
+  through: '2026-11-09T10:03:00+08:00'
+applications/brook-db/round-1.md:
+  generated: '2026-11-09T09:50:00+08:00'
+applications/brook-db/match.md:
+  generated: '2026-11-03T08:20:00+08:00'
+applications/brook-db/jd.md:
+  generated: '2026-11-03T08:00:00+08:00'
+applications/brook-db/research.md:
+  generated: '2026-11-06T10:05:00+08:00'
+applications/brook-db/practice/report.md:
+  generated: '2026-11-06T09:47:00+08:00'
+  through: '2026-11-06T09:47:00+08:00'
+applications/loom-platform/summary.md:
+  generated: '2026-12-04T10:03:00+08:00'
+  through: '2026-12-04T10:03:00+08:00'
+applications/loom-platform/round-1.md:
+  generated: '2026-12-04T09:50:00+08:00'
+applications/loom-platform/match.md:
+  generated: '2026-11-28T08:20:00+08:00'
+applications/loom-platform/jd.md:
+  generated: '2026-11-28T08:00:00+08:00'
+applications/loom-platform/research.md:
+  generated: '2026-12-01T09:50:00+08:00'
+applications/loom-platform/practice/report.md:
+  generated: '2026-12-01T09:32:00+08:00'
+  through: '2026-12-01T09:32:00+08:00'
+applications/parcel-ops/summary.md:
+  generated: '2026-11-23T09:53:00+08:00'
+  through: '2026-11-23T09:53:00+08:00'
+applications/parcel-ops/round-1.md:
+  generated: '2026-11-22T09:50:00+08:00'
+applications/parcel-ops/match.md:
+  generated: '2026-11-16T08:20:00+08:00'
+applications/parcel-ops/jd.md:
+  generated: '2026-11-16T08:00:00+08:00'
+applications/parcel-ops/research.md:
+  generated: '2026-11-19T10:05:00+08:00'
+applications/parcel-ops/round-2.md:
+  generated: '2026-11-23T09:40:00+08:00'
+applications/parcel-ops/practice/report.md:
+  generated: '2026-11-19T09:47:00+08:00'
+  through: '2026-11-19T09:47:00+08:00'
+applications/tide-sre/summary.md:
+  generated: '2026-12-14T16:40:00+08:00'
+  through: '2026-12-14T16:40:00+08:00'
+  summary: 模拟通过 · 确认轮值安排，独立采集诊断仍需复测。
+applications/tide-sre/round-1.md:
+  generated: '2026-12-13T15:50:00+08:00'
+applications/tide-sre/match.md:
+  generated: '2026-12-10T14:15:00+08:00'
+  summary: 88 / 100 · 大促有依据，自动回滚设计仍缺实证。
+applications/tide-sre/workflow.md:
+  generated: '2026-12-15T20:00:00+08:00'
+applications/tide-sre/round-3.md:
+  generated: '2026-12-14T16:27:00+08:00'
+applications/tide-sre/jd.md:
+  generated: '2026-12-10T09:00:00+08:00'
+applications/tide-sre/research.md:
+  generated: '2026-12-13T11:05:00+08:00'
+  summary: 跨境电商结算，重点核实大促放量与交易保护。
+applications/tide-sre/round-2.md:
+  generated: '2026-12-14T10:40:00+08:00'
+applications/tide-sre/practice/report.md:
+  generated: '2026-12-13T10:47:00+08:00'
+  through: '2026-12-13T10:47:00+08:00'
+applications/tide-sre/preparation/04-diagnosis.md:
+  generated: '2026-12-10T12:00:00+08:00'
+  summary: 删除未验证的提速结论，明确变更审批责任。
+applications/tide-sre/preparation/02-materials.md:
+  generated: '2026-12-10T10:00:00+08:00'
+applications/tide-sre/preparation/10-handoff.md:
+  generated: '2026-12-13T19:00:00+08:00'
+applications/tide-sre/preparation/07-answers.md:
+  generated: '2026-12-11T19:00:00+08:00'
+applications/tide-sre/preparation/09-training.md:
+  generated: '2026-12-12T21:00:00+08:00'
+applications/tide-sre/preparation/01-original.md:
+  generated: '2026-12-10T09:00:00+08:00'
+applications/tide-sre/preparation/08-assessment.md:
+  generated: '2026-12-12T08:00:00+08:00'
+  summary: 2 个项目 · 60 题 · 均分 3.8/5。采集验证仍需补强。
+applications/tide-sre/preparation/05-optimized.md:
+  generated: '2026-12-10T13:00:00+08:00'
+  summary: 六年经验，重点呈现发布保障与监控采集职责。
+applications/tide-sre/preparation/03-selection.md:
+  generated: '2026-12-10T11:00:00+08:00'
+  summary: 五条素材中保留两个项目，合并重复的发布与演练经历。
+applications/tide-sre/preparation/06-questions.md:
+  generated: '2026-12-11T09:00:00+08:00'
+reports/2026-12-15-summary.md:
+  generated: '2026-12-15T21:00:00+08:00'
+  through: '2026-12-15T20:55:00+08:00'
+reports/2026-11-25-summary.md:
+  generated: '2026-11-25T20:00:00+08:00'
+  through: '2026-11-25T19:55:00+08:00'
+profile/能力档案-2026-11-25.md:
+  generated: '2026-11-25T20:00:00+08:00'
+  through: '2026-11-25T19:55:00+08:00'
+profile/能力档案.md:
+  generated: '2026-12-15T22:00:00+08:00'
+  through: '2026-12-15T21:55:00+08:00'

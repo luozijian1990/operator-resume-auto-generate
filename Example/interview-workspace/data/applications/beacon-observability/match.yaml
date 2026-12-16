@@ -1,0 +1,27 @@
+match_score: 68
+match_breakdown:
+  hard_skill_hit:
+    score: 21
+    weight: 25
+    note: 有采集、通知与标签清理经验
+  yoe_level_fit:
+    score: 13
+    weight: 15
+    note: 六年运维，有值班经历
+  scale_fit:
+    score: 9
+    weight: 15
+    note: 未说明托管指标规模
+  business_fit:
+    score: 10
+    weight: 15
+    note: 内部监控向外部租户迁移
+  bonus_hit:
+    score: 5
+    weight: 15
+    note: 没有独立容量规划证据
+  critical_gap:
+    score: 10
+    weight: 15
+    note: 租户隔离实践待验证
+match_recommendation: 可面试-需补强

@@ -1,0 +1,14 @@
+question: 023-005-002
+attempt: 20261106091500-demo
+scores:
+  accuracy: 30
+  coverage: 17
+  application: 17
+  boundaries: 13
+  expression: 9
+strengths: 已经说明了具体的观察或处置动作。
+evidence: 原答：“取相同参数复现计划，比较估算与实际行数，再用只读副本验证索引选择和尾延迟。” 需要验证不同参数分布下的退化。
+gaps: 需要验证不同参数分布下的退化
+next: 在不扩大影响范围的前提下，补充一项现场验证和一项回退条件。
+score: 86
+reviewed: '2026-11-06T09:20:00+08:00'

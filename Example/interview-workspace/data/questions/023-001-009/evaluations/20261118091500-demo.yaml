@@ -1,0 +1,14 @@
+question: 023-001-009
+attempt: 20261118091500-demo
+scores:
+  accuracy: 29
+  coverage: 17
+  application: 17
+  boundaries: 12
+  expression: 8
+strengths: 已经说明了具体的观察或处置动作。
+evidence: 原答：“把 await 和业务延迟按时间对齐，找写入最多的进程，核对云盘限额和队列。” 对照邻近节点排除应用变更。
+gaps: 对照邻近节点排除应用变更
+next: 在不扩大影响范围的前提下，补充一项现场验证和一项回退条件。
+score: 83
+reviewed: '2026-11-18T09:20:00+08:00'

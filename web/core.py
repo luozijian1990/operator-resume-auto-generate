@@ -12,6 +12,7 @@ from pathlib import Path
 from statistics import mean
 from uuid import uuid4
 
+import insights
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -113,7 +114,7 @@ def attach(path):
 def refs(a):
     plan = read(appdir(a) / "practice/plan.yaml", {})
     return {
-        q["id"]: dict(q, reason=g["reason"])
+        q["id"]: dict(q, reason=q.get("reason", g["reason"]))
         for g in plan.get("categories", [])
         for q in g["questions"]
     }
@@ -143,6 +144,11 @@ def save(a, qid, record, submit):
         "此题已在其他页面更新，请先复制输入并刷新",
     )
     record["revision"] += 1
+    record["updated"] = now()
+    if record["note"] != old.get("note", ""):
+        record["note_updated"] = record["updated"]
+    elif old.get("note_updated"):
+        record["note_updated"] = old["note_updated"]
     record["assisted"] |= old.get("assisted", False)
     if submit:
         check(record["answer"].strip(), "请先填写回答")
@@ -157,12 +163,14 @@ def save(a, qid, record, submit):
     return record
 
 
-def evaluate(payload):
+def evaluate(payload, application=None):
     q = ident(payload["question"])
     name = ident(payload["attempt"]) + ".yaml"
     folder = DATA / "questions" / q
     source = read(folder / "attempts" / name)
     check(source["question"] == q and source["id"] == payload["attempt"], "题号不匹配")
+    if application is not None:
+        check(source["application"] == application, "提交不属于指定申请")
     weights = {
         "accuracy": 35,
         "coverage": 20,
@@ -214,6 +222,12 @@ def finish(a, n, result):
         )
     for k in ("strengths", "concerns", "focus"):
         check(practice.nonempty(result[k]), f"缺少 {k}")
+    start_file = appdir(a) / f"interviews/start-{n}.yaml"
+    started = read(start_file, {}).get("started") or result.get("started")
+    if started:
+        value = datetime.fromisoformat(str(started))
+        check(value.tzinfo and value <= datetime.now().astimezone(), "面试开始时间无效")
+        result["started"] = value.isoformat()
     result.update(
         application=a,
         round=n,
@@ -247,12 +261,14 @@ def attempts():
 
 
 def profile(submissions=None, applications=None):
+    submissions = list(attempts()) if submissions is None else submissions
+    applications = list(records()) if applications is None else applications
     groups = defaultdict(list)
     interviews = defaultdict(list)
-    for t in attempts() if submissions is None else submissions:
+    for t in submissions:
         q = bank()[t["question"]]
         groups[q["topic"] if q["category"] == "场景题" else q["category"]].append(t)
-    for a in records() if applications is None else applications:
+    for a in applications:
         for r in a["rounds"]:
             if r["decision"] != "aborted":
                 for i, item in enumerate(r["qa"], 1):
@@ -284,7 +300,11 @@ def profile(submissions=None, applications=None):
                 for q, t in latest.items()
             ],
         }
-    return {"practice": result, "interviews": dict(interviews)}
+    return {
+        "practice": result,
+        "interviews": dict(interviews),
+        "dimensions": insights.summarize(submissions, applications, bank()),
+    }
 
 
 def round_stats(applications):
@@ -312,16 +332,28 @@ def round_stats(applications):
 
 
 def recommend(names, count):
+    snapshot = profile()
     stats = {
         e["question"]: e["score"]
-        for row in profile()["practice"].values()
+        for row in snapshot["practice"].values()
         for e in row["evidence"]
     }
     categories = [n.strip() for n in names.split(",")]
     candidates = [q for q in bank().values() if q["category"] in categories]
     check(candidates and count > 0, "请指定有效分类和题量")
     # Keep coverage, then prefer weak and untested material with a small review quota.
-    ordered = sorted(candidates, key=lambda q: stats.get(q["id"], 75))
+    weak = {
+        n
+        for n, x in snapshot["dimensions"].items()
+        if any(r["score"] <= 2 for r in x["rounds"])
+    }
+
+    def priority(q):
+        return stats.get(q["id"], 75) - (
+            8 if weak.intersection(insights.dimensions(q["title"])) else 0
+        )
+
+    ordered = sorted(candidates, key=priority)
     chosen = {}
     for cat in categories:
         first = next((q for q in ordered if q["category"] == cat), None)
@@ -342,6 +374,109 @@ def recommend(names, count):
     ]
 
 
+def pending(application=None):
+    if application:
+        read(appdir(application) / "application.yaml")
+    return [
+        {
+            "application": t["application"],
+            "question": t["question"],
+            "attempt": t["id"],
+            "assisted": t["assisted"],
+            "path": bank()[t["question"]]["path"],
+        }
+        for t in attempts()
+        if (application is None or t["application"] == application)
+        and not t["evaluation"]
+    ]
+
+
+def brief(application):
+    """Application-scoped evidence index. Never supply prior answers to the interviewer."""
+    folder = appdir(application)
+    meta = read(folder / "application.yaml")
+    check(meta["id"] == application, "申请目录与 ID 不一致")
+    plan = read(folder / "practice/plan.yaml", {})
+    if plan:
+        check(
+            plan["id"] == application
+            and plan["jd"].strip() == (folder / "jd.md").read_text().strip(),
+            "计划与当前申请不匹配",
+        )
+    questions_by_id = refs(application)
+    records_by_id = defaultdict(list)
+    for t in attempts():
+        if t["application"] == application:
+            records_by_id[t["question"]].append(t)
+    drills = []
+    for qid in dict.fromkeys([*questions_by_id, *records_by_id]):
+        items = sorted(records_by_id[qid], key=lambda t: t["submitted"])
+        graded = [t for t in items if not t["assisted"] and "score" in t["evaluation"]]
+        last = graded[-1] if graded else None
+        drills.append(
+            {
+                "question": qid,
+                "reason": questions_by_id.get(qid, {}).get("reason"),
+                "attempts": len(items),
+                "pending": sum(not t["evaluation"] for t in items),
+                "assisted": sum(t["assisted"] for t in items),
+                "last_independent": last["id"] if last else None,
+                "score": last["evaluation"]["score"] if last else None,
+                "gap": last["evaluation"]["gaps"] if last else None,
+                "self_grade": last["grade"] if last else None,
+            }
+        )
+    rounds = []
+    for n in (1, 2, 3):
+        r = read(folder / f"interviews/{n}.yaml", {})
+        rounds.append(
+            {
+                "round": n,
+                "decision": r.get("decision", "未进行"),
+                "focus": r.get("focus"),
+            }
+        )
+    return {
+        "application": application,
+        "mode": meta["mode"],
+        "files": sorted(
+            str(p.relative_to(folder)) for p in folder.rglob("*.md") if p.is_file()
+        ),
+        "planned": len(questions_by_id),
+        "answered": sum(bool(records_by_id[k]) for k in questions_by_id),
+        "drills": drills,
+        "rounds": rounds,
+        "risks": read(folder / "risks.yaml", []),
+    }
+
+
+def mark_start(application, n):
+    gate(application, n)
+    path = appdir(application) / f"interviews/start-{n}.yaml"
+    if not path.exists():
+        write(path, {"started": now()}, new=True)
+    return read(path)["started"]
+
+
+def stamp(key, through=None):
+    path = DATA / key
+    check(
+        path.is_file()
+        and path.suffix == ".md"
+        and path.resolve().is_relative_to(DATA.resolve())
+        and key == path.relative_to(DATA).as_posix(),
+        "无效的报告路径",
+    )
+    timeline = DATA / "timeline.yaml"
+    meta = read(timeline, {})
+    if through:
+        value = datetime.fromisoformat(through)
+        check(value.tzinfo and value <= datetime.now().astimezone(), "覆盖时间无效")
+        through = value.astimezone().isoformat()
+    meta[key] = {"generated": now(), "through": through}
+    write(timeline, meta)
+
+
 def cli():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -349,12 +484,19 @@ def cli():
         "attach": "file",
         "evaluate": "file",
         "pending": "",
+        "brief": "application",
         "profile": "",
         "recommend": "categories count",
+        "start": "application round",
+        "stamp": "key",
         "gate": "application round",
         "finish": "application round file",
     }.items():
         p = sub.add_parser(name)
+        if name == "stamp":
+            p.add_argument("--through")
+        if name in ("pending", "evaluate"):
+            p.add_argument("--application", type=ident)
         for key in fields.split():
             p.add_argument(key, type=int if key in ("round", "count") else str)
     args = parser.parse_args()
@@ -363,27 +505,25 @@ def cli():
     elif args.cmd == "pending":
         print(
             yaml.safe_dump(
-                [
-                    {
-                        "application": t["application"],
-                        "question": t["question"],
-                        "attempt": t["id"],
-                        "path": bank()[t["question"]]["path"],
-                    }
-                    for t in attempts()
-                    if not t["evaluation"]
-                ],
-                allow_unicode=True,
+                pending(args.application), allow_unicode=True, sort_keys=False
             )
         )
+    elif args.cmd == "brief":
+        print(
+            yaml.safe_dump(brief(args.application), allow_unicode=True, sort_keys=False)
+        )
     elif args.cmd == "evaluate":
-        evaluate(read(Path(args.file)))
+        evaluate(read(Path(args.file)), args.application)
     elif args.cmd == "profile":
         write(DATA / "profile/competencies.yaml", profile())
     elif args.cmd == "recommend":
         print(
             yaml.safe_dump(recommend(args.categories, args.count), allow_unicode=True)
         )
+    elif args.cmd == "start":
+        print(mark_start(args.application, args.round))
+    elif args.cmd == "stamp":
+        stamp(args.key, args.through)
     elif args.cmd == "gate":
         print(yaml.safe_dump(gate(args.application, args.round), allow_unicode=True))
     else:

@@ -1,0 +1,41 @@
+version: 1
+id: tide-sre
+company: 潮汐集市
+position: 高级 SRE 工程师
+jd: '负责跨境商城结算链路的发布与值班，维护约 80 个节点的 Kubernetes 集群。
+
+  要求五年以上运维经验，能处理滚动发布失败、Pod 无法调度和容器重启，能独立排查 Prometheus 采集故障。
+
+  推动大促前跨团队演练，控制告警风暴。参与过电商大促与自动化回滚设计者优先。'
+analysis: 先判断结算服务还能不能继续发布，再定位容器和调度故障。监控部分要求区分采集失败和业务失败，最后处理告警风暴。
+categories:
+- name: Kubernetes
+  reason: 发布卡住时，先解释如何保护正在下单的用户。
+  questions:
+  - id: 002-002-046
+    reason: 发布自查 · 技术第 10、13 题。区分回滚命令结束与业务恢复。
+    priority: P0
+    path: 002-K8s/002-Pod_工作负载与发布生命周期/046-Deployment_滚动更新卡住_stuck_rollout_时_如何系统性地排查.md
+  - id: 002-003-023
+    reason: 岗位要求 · Pod 调度失败。解释为什么平均利用率低仍无法调度。
+    priority: P1
+    path: 002-K8s/003-调度_资源_伸缩与容量管理/023-Pending_原因_资源不足与调度失败排查应该如何排查和验.md
+- name: Prometheus
+  reason: 确认链路上哪些指标仍然可信。
+  questions:
+  - id: 016-004-008
+    reason: 采集自查 · 技术第 2、5、9 题。验证监控链路中的证据边界。
+    priority: P0
+    path: 016-Prometheus/004-服务发现_Exporter_与接入实践/008-Target_down_或_Exporter_停止工作时如何排查和监控_.md
+- name: 场景题
+  reason: 跟着现场证据区分根因与伴随现象。
+  questions:
+  - id: 023-003-007
+    reason: 岗位要求 · 容器重启。检查能否用独立证据判断根因。
+    priority: P0
+    path: 023-场景题/003-Kubernetes_与容器/007-CrashLoopBackOff_是_OOM_还是探针误杀_.md
+  - id: 023-007-009
+    reason: 采集自查 · 业务第 12 题。明确哪些关键通知不能被噪声淹没。
+    priority: P0
+    path: 023-场景题/007-可观测性/009-告警风暴掩盖真正故障_.md
+created: '2026-12-13T09:10:00+08:00'

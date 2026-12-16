@@ -1,0 +1,47 @@
+version: 1
+id: brook-db
+company: 溪桥账务
+position: 数据库运维工程师
+jd: 负责结算写入、MySQL 复制切换与恢复演练。要求四年运维经验，能解释数据损失边界，熟悉 Linux、缓存与数据库连接治理。
+analysis: 核对账本写入与副本进度，先练数据库失效的边界。
+categories:
+- name: 场景题
+  reason: 核对账本写入与副本进度，先练数据库失效的边界。
+  questions:
+  - id: 023-001-002
+    priority: P0
+    path: 023-场景题/001-Linux_与系统/002-Load_90_但_CPU_仍空闲_.md
+  - id: 023-004-008
+    priority: P0
+    path: 023-场景题/004-网络与入口/008-CoreDNS_延迟导致全链路偶发超时_.md
+  - id: 023-004-028
+    priority: P0
+    path: 023-场景题/004-网络与入口/028-Nginx_504_与上游超时边界_.md
+  - id: 023-005-005
+    priority: P0
+    path: 023-场景题/005-MySQL/005-MySQL_连接数耗尽_.md
+  - id: 023-005-006
+    priority: P0
+    path: 023-场景题/005-MySQL/006-MySQL_主从延迟持续增长_.md
+  - id: 023-005-007
+    priority: P0
+    path: 023-场景题/005-MySQL/007-MySQL_故障切换后的数据丢失边界_.md
+  - id: 023-010-002
+    priority: P0
+    path: 023-场景题/010-综合故障与事故响应/002-备份存在但恢复演练失败_.md
+  - id: 023-003-004
+    priority: P1
+    path: 023-场景题/003-Kubernetes_与容器/004-容器_CPU_Throttling_但宿主机_CPU_不高_.md
+  - id: 023-004-027
+    priority: P1
+    path: 023-场景题/004-网络与入口/027-Nginx_502_是连接拒绝还是错误响应_.md
+  - id: 023-001-001
+    priority: P1
+    path: 023-场景题/001-Linux_与系统/001-Docker_日志撑满根盘_.md
+  - id: 023-005-002
+    priority: P1
+    path: 023-场景题/005-MySQL/002-MySQL_慢查询与错误索引选择_.md
+  - id: 023-006-004
+    priority: P1
+    path: 023-场景题/006-Redis/004-Redis_BGSAVE_Fork_延迟_.md
+created: '2026-11-03T08:40:00+08:00'

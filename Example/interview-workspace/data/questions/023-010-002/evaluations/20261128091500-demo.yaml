@@ -1,0 +1,14 @@
+question: 023-010-002
+attempt: 20261128091500-demo
+scores:
+  accuracy: 26
+  coverage: 15
+  application: 15
+  boundaries: 11
+  expression: 8
+strengths: 已经说明了具体的观察或处置动作。
+evidence: 原答：“挑一个最近备份在独立环境恢复，校验数据总数与关键订单。” 没有核对可接受的数据损失窗口和实际恢复耗时。
+gaps: 没有核对可接受的数据损失窗口和实际恢复耗时
+next: 在不扩大影响范围的前提下，补充一项现场验证和一项回退条件。
+score: 75
+reviewed: '2026-11-28T09:20:00+08:00'

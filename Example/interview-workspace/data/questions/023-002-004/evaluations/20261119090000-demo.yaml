@@ -1,0 +1,14 @@
+question: 023-002-004
+attempt: 20261119090000-demo
+scores:
+  accuracy: 18
+  coverage: 10
+  application: 10
+  boundaries: 8
+  expression: 5
+strengths: 识别到需要干预，尚未证明方案可行。
+evidence: 原答：“先缩短全局保留时间，再看磁盘能否释放。” 未核对分区倾斜和消费者积压，可能提前丢失所需数据。
+gaps: 未核对分区倾斜和消费者积压，可能提前丢失所需数据
+next: 在不扩大影响范围的前提下，补充一项现场验证和一项回退条件。
+score: 51
+reviewed: '2026-11-19T09:05:00+08:00'

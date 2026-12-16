@@ -1,0 +1,10 @@
+answer: 先看运行队列与 D 状态任务，结合磁盘等待、队列和具体进程定位。暂停单个批处理后对照请求延迟。
+note: 复测时注意：还需确认存储侧限速
+assisted: false
+revision: 1
+star: false
+grade: 3
+id: 20261116090000-demo
+submitted: '2026-11-16T09:00:00+08:00'
+application: parcel-ops
+question: 023-001-002

@@ -1,0 +1,12 @@
+answer: '先暂停继续放量，对照新旧版本的结算成功率。查看 Deployment 的条件和两个 ReplicaSet 的期望、就绪副本数，再看新 Pod 的事件和探针日志。
+
+  如果只有新版失败，确认数据库变更仍兼容旧版后回滚。最后用合成订单和分版本错误率确认恢复，再解除发布冻结。'
+note: 先保住旧副本，再判断发布卡在哪一步。回滚前要检查数据兼容性。
+grade: 3
+star: false
+assisted: false
+revision: 3
+id: 20261215210909689805-22e90981
+application: tide-sre
+question: 002-002-046
+submitted: '2026-12-13T09:30:00+08:00'

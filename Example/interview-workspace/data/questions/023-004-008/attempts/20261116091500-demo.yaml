@@ -1,0 +1,10 @@
+answer: 从相同 Pod 分别测集群内记录和外部记录，按节点比较 DNS 延迟与超时，核对缓存命中和上游耗时，先切一组流量验证。
+note: 复测时注意：缺少跨区复现
+assisted: false
+revision: 1
+star: false
+grade: 2
+id: 20261116091500-demo
+submitted: '2026-11-16T09:15:00+08:00'
+application: parcel-ops
+question: 023-004-008

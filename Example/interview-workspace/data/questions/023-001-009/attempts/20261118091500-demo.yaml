@@ -1,0 +1,10 @@
+answer: 把 await 和业务延迟按时间对齐，找写入最多的进程，核对云盘限额和队列。
+note: 复测时注意：对照邻近节点排除应用变更
+assisted: false
+revision: 1
+star: false
+grade: 2
+id: 20261118091500-demo
+submitted: '2026-11-18T09:15:00+08:00'
+application: parcel-ops
+question: 023-001-009

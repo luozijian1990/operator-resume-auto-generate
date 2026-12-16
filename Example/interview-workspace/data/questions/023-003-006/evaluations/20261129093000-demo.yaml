@@ -1,0 +1,14 @@
+question: 023-003-006
+attempt: 20261129093000-demo
+scores:
+  accuracy: 29
+  coverage: 16
+  application: 16
+  boundaries: 12
+  expression: 9
+strengths: 已经说明了具体的观察或处置动作。
+evidence: 原答：“比对生产与测试的镜像标签、命名空间凭证引用和拉取事件；先验证单副本。” 未验证节点到仓库的连通性。
+gaps: 未验证节点到仓库的连通性
+next: 在不扩大影响范围的前提下，补充一项现场验证和一项回退条件。
+score: 82
+reviewed: '2026-11-29T09:35:00+08:00'

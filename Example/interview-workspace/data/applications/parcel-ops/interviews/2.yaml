@@ -1,0 +1,27 @@
+decision: reject
+strengths: 指标合理，缺少可比较基线。
+concerns: 没有到达速率、单机吞吐与清空窗口。
+focus: 用具体到达速率和时限重算容量，安排一次联合演练。
+qa:
+- dimension: 容量规划
+  question: 一面用了日均量。今晚突然积压，怎么决定扩几台？
+  answer: 直接翻倍，明早再看积压。
+  reason: 没有到达速率、单机吞吐与清空窗口。
+  score: 2
+- dimension: 跨团队协作
+  question: 谁决定哪些分拨可以延迟？
+  answer: 各个服务负责人自行决定。
+  reason: 没有统一业务优先级。
+  score: 2
+- dimension: 项目收益
+  question: 如何说明扩容有效？
+  answer: 对照分拨截止前的完成量和超期订单数。
+  reason: 指标合理，缺少可比较基线。
+  score: 3
+application: parcel-ops
+round: 2
+role: 经理二面
+ended: '2026-11-23T09:35:00+08:00'
+source: mock
+score: 2.33
+started: '2026-11-23T09:00:00+08:00'

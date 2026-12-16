@@ -1,0 +1,10 @@
+answer: 先定位慢 webhook，临时把所有准入改成忽略失败。
+note: 复测时注意：没有划分必须执行的校验和允许降级的范围
+assisted: false
+revision: 1
+star: true
+grade: 1
+id: 20261130090000-demo
+submitted: '2026-11-30T09:00:00+08:00'
+application: loom-platform
+question: 023-003-015

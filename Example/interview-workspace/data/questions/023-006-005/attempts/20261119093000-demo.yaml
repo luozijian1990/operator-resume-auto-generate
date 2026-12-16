@@ -1,0 +1,10 @@
+answer: 先看重写期间的磁盘空间，再扩盘。
+note: 复测时注意：还需计算增长速度和临时文件峰值
+assisted: false
+revision: 1
+star: false
+grade: 2
+id: 20261119093000-demo
+submitted: '2026-11-19T09:30:00+08:00'
+application: parcel-ops
+question: 023-006-005

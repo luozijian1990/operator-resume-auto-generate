@@ -1,0 +1,10 @@
+answer: 先看新增序列按 job 的分布，确认是否引入 request_id 之类的无界标签。如果是，我会先暂停这个租户的整个采集任务，再让业务删除该标签，观察内存是否下降。
+note: 停采可能影响租户的重要告警。要练习按指标隔离。
+grade: 2
+star: false
+assisted: false
+revision: 2
+id: 20261215211046917331-9469d45a
+application: beacon-observability
+question: 023-007-010
+submitted: '2026-12-15T10:15:00+08:00'

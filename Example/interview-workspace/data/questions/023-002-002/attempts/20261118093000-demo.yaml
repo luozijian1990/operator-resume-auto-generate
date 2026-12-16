@@ -1,0 +1,10 @@
+answer: 我会先找落后副本，比较磁盘延迟和网络重传，保护仍在同步的副本。
+note: 复测时注意：没有说明写入确认级别对可用性的影响
+assisted: true
+revision: 1
+star: false
+grade: 3
+id: 20261118093000-demo
+submitted: '2026-11-18T09:30:00+08:00'
+application: parcel-ops
+question: 023-002-002

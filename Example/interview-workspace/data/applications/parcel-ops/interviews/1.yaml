@@ -1,0 +1,27 @@
+decision: pass
+strengths: 能分段定位。
+concerns: 没有拆峰值和处理速率。
+focus: 用具体到达速率和时限重算容量，安排一次联合演练。
+qa:
+- dimension: 网络链路
+  question: 如何判断分拨超时位置？
+  answer: 按请求关联上游耗时，拆建连和首字节，再核对数据库等待。
+  reason: 能分段定位。
+  score: 4
+- dimension: 数据一致性
+  question: 落后副本怎么办？
+  answer: 核算剩余容量，移出读池，再看接收与回放速度。
+  reason: 具备分流意识。
+  score: 4
+- dimension: 容量规划
+  question: 峰值怎么估？
+  answer: 先按日均量估个倍数。
+  reason: 没有拆峰值和处理速率。
+  score: 2
+application: parcel-ops
+round: 1
+role: 技术一面
+ended: '2026-11-22T09:45:00+08:00'
+source: mock
+score: 3.33
+started: '2026-11-22T09:00:00+08:00'

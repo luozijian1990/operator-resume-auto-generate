@@ -1,0 +1,27 @@
+decision: pass
+strengths: 恢复路径具体。
+concerns: 初步收窄范围，尚欠到期策略。
+focus: 经理面验证跨区容量和例外恢复条件。
+qa:
+- dimension: 发布恢复
+  question: 共享库升级后多团队失败？
+  answer: 先固定到可用版本，小范围回放，再按团队分批放开。
+  reason: 恢复路径具体。
+  score: 4
+- dimension: 风险控制
+  question: 能否暂时跳过准入？
+  answer: 只能讨论非关键规则，必须保留关键检查并由负责人确认。
+  reason: 初步收窄范围，尚欠到期策略。
+  score: 3
+- dimension: 职责边界
+  question: 谁能批准例外？
+  answer: 平台与业务负责人共同签字，我负责执行和记录。
+  reason: 边界明确。
+  score: 4
+application: loom-platform
+round: 1
+role: 技术一面
+ended: '2026-12-04T09:45:00+08:00'
+source: mock
+score: 3.67
+started: '2026-12-04T09:00:00+08:00'

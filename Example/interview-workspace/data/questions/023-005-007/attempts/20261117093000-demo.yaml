@@ -1,0 +1,10 @@
+answer: 先隔离旧主，核对各副本的已执行事务和业务提交凭证，无法确定差异时停写并请求业务确认可接受损失。
+note: 复测时注意：缺少回切演练证据
+assisted: false
+revision: 1
+star: false
+grade: 2
+id: 20261117093000-demo
+submitted: '2026-11-17T09:30:00+08:00'
+application: parcel-ops
+question: 023-005-007

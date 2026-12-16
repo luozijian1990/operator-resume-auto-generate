@@ -1,0 +1,27 @@
+match_score: 77
+match_breakdown:
+  hard_skill_hit:
+    score: 21
+    weight: 25
+    note: 简历含集群值班与发布经验，专项职责需另核实
+  yoe_level_fit:
+    score: 14
+    weight: 15
+    note: 六年运维，近三年维护零售平台
+  scale_fit:
+    score: 10
+    weight: 15
+    note: 已知规模为 72 节点，目标平台规模未提供
+  business_fit:
+    score: 11
+    weight: 15
+    note: 零售结算经验为主要行业依据
+  bonus_hit:
+    score: 9
+    weight: 15
+    note: 只计入已有的演练、监控和发布记录
+  critical_gap:
+    score: 12
+    weight: 15
+    note: 六年零售平台运维、72 节点、参与发布和监控治理。有高峰演练经验，分拨容量没有生产案例。
+match_recommendation: 推荐

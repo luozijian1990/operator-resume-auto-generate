@@ -1,0 +1,10 @@
+answer: 用请求 ID 关联上游日志，把建连和首字节耗时分开。对照慢查询，不统一放大超时，先限制慢接口并看队列。
+note: 复测时注意：需补偿对调用方的错误提示
+assisted: false
+revision: 1
+star: false
+grade: 2
+id: 20261116093000-demo
+submitted: '2026-11-16T09:30:00+08:00'
+application: parcel-ops
+question: 023-004-028

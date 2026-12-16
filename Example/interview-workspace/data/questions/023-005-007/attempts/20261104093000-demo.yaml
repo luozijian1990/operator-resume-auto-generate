@@ -1,0 +1,10 @@
+answer: 主库失效直接选延迟最小的副本切过去。
+note: 复测时注意：缺少旧主隔离和事务差异核查，无法界定丢失范围
+assisted: false
+revision: 1
+star: true
+grade: 1
+id: 20261104093000-demo
+submitted: '2026-11-04T09:30:00+08:00'
+application: brook-db
+question: 023-005-007

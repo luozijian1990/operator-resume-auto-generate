@@ -1,0 +1,14 @@
+question: 023-006-004
+attempt: 20261106093000-demo
+scores:
+  accuracy: 25
+  coverage: 14
+  application: 14
+  boundaries: 11
+  expression: 8
+strengths: 已经说明了具体的观察或处置动作。
+evidence: 原答：“把快照时间和延迟对齐，检查 fork 耗时及写入变化。” 需结合写时复制和内存压力验证。
+gaps: 需结合写时复制和内存压力验证
+next: 在不扩大影响范围的前提下，补充一项现场验证和一项回退条件。
+score: 72
+reviewed: '2026-11-06T09:35:00+08:00'

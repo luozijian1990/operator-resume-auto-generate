@@ -1,0 +1,14 @@
+question: 023-004-028
+attempt: 20261116093000-demo
+scores:
+  accuracy: 29
+  coverage: 17
+  application: 17
+  boundaries: 13
+  expression: 8
+strengths: 已经说明了具体的观察或处置动作。
+evidence: 原答：“用请求 ID 关联上游日志，把建连和首字节耗时分开。对照慢查询，不统一放大超时，先限制慢接口并看队列。” 需补偿对调用方的错误提示。
+gaps: 需补偿对调用方的错误提示
+next: 在不扩大影响范围的前提下，补充一项现场验证和一项回退条件。
+score: 84
+reviewed: '2026-11-16T09:35:00+08:00'

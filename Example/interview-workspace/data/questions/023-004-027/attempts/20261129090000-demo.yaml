@@ -1,0 +1,10 @@
+answer: 按上游地址关联错误日志和服务重启，区分连接被拒与无效响应，摘除单个异常实例验证。
+note: 复测时注意：补上摘除前剩余容量判断
+assisted: false
+revision: 1
+star: false
+grade: 3
+id: 20261129090000-demo
+submitted: '2026-11-29T09:00:00+08:00'
+application: loom-platform
+question: 023-004-027

@@ -1,0 +1,10 @@
+answer: 先核对上次退出原因和重启前内存曲线。137 不能单独定性。若事件有 Liveness probe failed 和 Killing，就用时间戳关联慢启动日志；若是 OOMKilled，再比对容器内存上限和节点压力。先用单副本验证启动探针，观察重启次数和请求延迟。
+note: 区分启动探针、存活探针和就绪探针。
+grade: 2
+star: false
+assisted: true
+revision: 2
+id: 20261215210912539383-10af2c8b
+application: tide-sre
+question: 023-003-007
+submitted: '2026-12-13T10:15:00+08:00'

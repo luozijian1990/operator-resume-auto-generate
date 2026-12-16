@@ -1,0 +1,27 @@
+decision: pass
+strengths: Q1 能用业务错误率判断影响，Q2 能根据调度事件缩小范围。
+concerns: Q3 把本机正常当成采集链路正常。Q1 说的是参与回滚，尚未核实谁有决策权。
+focus: 经理面核对值班权限、演练收益与监控失明下的放量决策。
+qa:
+- dimension: 发布恢复
+  question: 新副本已 Ready，结算失败率却上升，如何处置？追问：你能决定回滚吗？
+  answer: 先停止放量，按版本对照结算错误和订单量。核实数据兼容后请当班负责人批准回滚，我执行并用合成订单确认。上次我负责盯盘和操作，没有最终审批权。
+  score: 4
+  reason: 能区分技术就绪和业务恢复，明确职责；未交代审批人失联时的安排。
+- dimension: 调度排障
+  question: 集群 CPU 只有三成却调度失败，你如何证明原因？
+  answer: 取一个 Pending Pod 看事件和 PodScheduled，再对照每台候选节点的 requests 与 allocatable。如果有强亲和再看可选节点是否被限制到同一个区。
+  score: 4
+  reason: 能按节点验证假设，未覆盖存储约束。
+- dimension: 监控排障
+  question: 同事能在 Exporter 主机看到指标，但看板空了，怎样排查？
+  answer: 我会先看本机进程和指标返回，如果都正常就认为采集没问题，再去改看板的查询范围。
+  score: 2
+  reason: 缺少采集端验证，无法排除目标已被移除。
+application: tide-sre
+round: 1
+role: 技术一面
+ended: '2026-12-13T15:45:00+08:00'
+source: mock
+score: 3.33
+started: '2026-12-13T15:00:00+08:00'

@@ -1,0 +1,27 @@
+decision: hold
+strengths: Q1 能区分目标消失和抓取失败，并设计双副本对照。
+concerns: Q2、Q3 对止损范围和容量预算还没有可执行方案。
+focus: 先做单租户隔离演练，再核实扩大职责的准备情况。当前例子停在技术面。
+qa:
+- dimension: 监控排障
+  question: 一套 Prometheus 看得到目标，另一套没有，先查哪里？
+  answer: 先分别看两边的发现结果和实际目标，再比较重标记配置和分片归属。如果目标已分配给另一个分片，单边没有不能直接认定故障。
+  score: 4
+  reason: 指出分片归属，仍缺少具体恢复验证。
+- dimension: 租户隔离
+  question: 共享采集任务里只有一家租户推高基数，怎么止损？
+  answer: 想先停掉高基数的 job。但如果有其他租户共用这个 job，我还没想好用什么条件只限制这一家。
+  score: 2
+  reason: 能识别影响范围，未能给出隔离策略。
+- dimension: 容量规划
+  question: 平台扩容前，你需要哪些数据决定每个租户的预算？
+  answer: 我会按过去一周内存峰值预留余量。租户之间的活跃序列变化和样本速率没有拆过。
+  score: 2
+  reason: 内存峰值不足以推导每租户预算。
+application: beacon-observability
+round: 1
+role: 技术一面
+ended: '2026-12-15T15:45:00+08:00'
+source: mock
+score: 2.67
+started: '2026-12-15T15:00:00+08:00'

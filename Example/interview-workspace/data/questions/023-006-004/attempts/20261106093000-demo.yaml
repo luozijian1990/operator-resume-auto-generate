@@ -1,0 +1,10 @@
+answer: 把快照时间和延迟对齐，检查 fork 耗时及写入变化。
+note: 复测时注意：需结合写时复制和内存压力验证
+assisted: false
+revision: 1
+star: false
+grade: 2
+id: 20261106093000-demo
+submitted: '2026-11-06T09:30:00+08:00'
+application: brook-db
+question: 023-006-004

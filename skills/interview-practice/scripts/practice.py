@@ -1,5 +1,6 @@
 """Build the catalog, resolve a short JD selection, or render a saved plan."""
 import argparse
+from datetime import datetime
 import json
 from pathlib import Path
 import re
@@ -117,7 +118,9 @@ def resolve(plan, rows, draft):
             if draft:
                 ref.setdefault("path", q["path"])
             require(ref["path"] == q["path"], f"路径不匹配 {key}")
-            items.append(dict(q, priority=ref["priority"], reason=group["reason"], sections=answers(q["path"])))
+            reason = ref.get("reason", group["reason"])
+            require(nonempty(reason), f"题目选题依据为空 {key}")
+            items.append(dict(q, priority=ref["priority"], reason=reason, sections=answers(q["path"])))
     require(items, "计划为空")
     return items
 
@@ -137,6 +140,8 @@ def main():
         parser.error("需要 YAML 路径")
     plan = yaml.safe_load(args.file.read_text(encoding="utf8"))
     draft = args.action == "build"
+    if draft:
+        plan.setdefault("created", datetime.now().astimezone().isoformat())
     items = resolve(plan, rows, draft)
     if args.action == "check":
         print("OK", len(items))

@@ -1,0 +1,10 @@
+answer: 把连接跟踪使用量和上限对照，再看失败集中在哪些源。
+note: 复测时注意：缺少回收速率与流量增长的对照
+assisted: false
+revision: 1
+star: false
+grade: 2
+id: 20261119091500-demo
+submitted: '2026-11-19T09:15:00+08:00'
+application: parcel-ops
+question: 023-004-012

@@ -1,0 +1,14 @@
+question: 023-008-019
+attempt: 20261130093000-demo
+scores:
+  accuracy: 28
+  coverage: 16
+  application: 16
+  boundaries: 12
+  expression: 7
+strengths: 已经说明了具体的观察或处置动作。
+evidence: 原答：“按标签、执行器占用和队列原因分组，确认资源是否被同一个流水线占满。” 还要检查互斥锁和并发限制。
+gaps: 还要检查互斥锁和并发限制
+next: 在不扩大影响范围的前提下，补充一项现场验证和一项回退条件。
+score: 79
+reviewed: '2026-11-30T09:35:00+08:00'

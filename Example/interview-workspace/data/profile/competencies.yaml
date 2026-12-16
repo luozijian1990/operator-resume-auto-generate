@@ -1,0 +1,709 @@
+practice:
+  网络与入口:
+    submitted: 7
+    independent: 4
+    average: 82.2
+    mastered: 3
+    evidence:
+    - question: 023-004-008
+      attempt: 20261116091500-demo
+      score: 88
+      gaps: 缺少跨区复现
+    - question: 023-004-028
+      attempt: 20261116093000-demo
+      score: 84
+      gaps: 需补偿对调用方的错误提示
+    - question: 023-004-012
+      attempt: 20261119091500-demo
+      score: 72
+      gaps: 缺少回收速率与流量增长的对照
+    - question: 023-004-027
+      attempt: 20261129090000-demo
+      score: 85
+      gaps: 补上摘除前剩余容量判断
+  可观测性:
+    submitted: 2
+    independent: 2
+    average: 76
+    mastered: 1
+    evidence:
+    - question: 023-007-009
+      attempt: 20261215210913470952-f631db7e
+      score: 85
+      gaps: 没有描述根告警恢复后仍存在的派生故障如何重新通知。
+    - question: 023-007-010
+      attempt: 20261215211046917331-9469d45a
+      score: 67
+      gaps: 处置范围过大，缺少恢复验收和处置失败时的回退。
+  Kubernetes 与容器:
+    submitted: 6
+    independent: 4
+    average: 72
+    mastered: 2
+    evidence:
+    - question: 023-003-004
+      attempt: 20261128093000-demo
+      score: 84
+      gaps: 还需核算节点余量和回退条件
+    - question: 023-003-006
+      attempt: 20261129093000-demo
+      score: 82
+      gaps: 未验证节点到仓库的连通性
+    - question: 023-003-015
+      attempt: 20261130090000-demo
+      score: 54
+      gaps: 没有划分必须执行的校验和允许降级的范围
+    - question: 023-003-018
+      attempt: 20261130091500-demo
+      score: 68
+      gaps: 如何证明旧写入者已隔离仍不清楚
+  Kubernetes:
+    submitted: 2
+    independent: 2
+    average: 83
+    mastered: 1
+    evidence:
+    - question: 002-002-046
+      attempt: 20261215210909689805-22e90981
+      score: 90
+      gaps: 没有交代解除暂停与回滚的顺序，也未覆盖滚动策略限制。
+    - question: 002-003-023
+      attempt: 20261215210910572207-f85b73d5
+      score: 76
+      gaps: 缺少存储拓扑和调度成功后仍未启动的分支。
+  消息中间件:
+    submitted: 2
+    independent: 1
+    average: 51
+    mastered: 0
+    evidence:
+    - question: 023-002-004
+      attempt: 20261119090000-demo
+      score: 51
+      gaps: 未核对分区倾斜和消费者积压，可能提前丢失所需数据
+  Linux 与系统:
+    submitted: 5
+    independent: 3
+    average: 83
+    mastered: 3
+    evidence:
+    - question: 023-001-002
+      attempt: 20261116090000-demo
+      score: 84
+      gaps: 还需确认存储侧限速
+    - question: 023-001-001
+      attempt: 20261129091500-demo
+      score: 82
+      gaps: 没有验证已删除但仍被占用的文件
+    - question: 023-001-009
+      attempt: 20261118091500-demo
+      score: 83
+      gaps: 对照邻近节点排除应用变更
+  综合故障与事故响应:
+    submitted: 4
+    independent: 2
+    average: 79
+    mastered: 1
+    evidence:
+    - question: 023-010-002
+      attempt: 20261128091500-demo
+      score: 75
+      gaps: 没有核对可接受的数据损失窗口和实际恢复耗时
+    - question: 023-010-001
+      attempt: 20261128090000-demo
+      score: 83
+      gaps: 决策人缺席时的替补机制不清
+  MySQL:
+    submitted: 7
+    independent: 4
+    average: 84.2
+    mastered: 3
+    evidence:
+    - question: 023-005-005
+      attempt: 20261117090000-demo
+      score: 79
+      gaps: 没有说明限流解除条件
+    - question: 023-005-006
+      attempt: 20261117091500-demo
+      score: 89
+      gaps: 需要观察追平后的稳定性
+    - question: 023-005-007
+      attempt: 20261117093000-demo
+      score: 83
+      gaps: 缺少回切演练证据
+    - question: 023-005-002
+      attempt: 20261106091500-demo
+      score: 86
+      gaps: 需要验证不同参数分布下的退化
+  Redis:
+    submitted: 2
+    independent: 2
+    average: 70.5
+    mastered: 0
+    evidence:
+    - question: 023-006-004
+      attempt: 20261106093000-demo
+      score: 72
+      gaps: 需结合写时复制和内存压力验证
+    - question: 023-006-005
+      attempt: 20261119093000-demo
+      score: 69
+      gaps: 还需计算增长速度和临时文件峰值
+  Prometheus:
+    submitted: 2
+    independent: 1
+    average: 92
+    mastered: 1
+    evidence:
+    - question: 016-004-008
+      attempt: 20261215211045935636-7b73c820
+      score: 92
+      gaps: 尚未说明多个采集副本看到的目标不一致时怎么处理。
+  云平台与架构:
+    submitted: 1
+    independent: 1
+    average: 47
+    mastered: 0
+    evidence:
+    - question: 023-009-011
+      attempt: 20261201091500-demo
+      score: 47
+      gaps: 未核算副本预热速度与剩余区域容量
+  CI CD 与发布:
+    submitted: 2
+    independent: 1
+    average: 86
+    mastered: 1
+    evidence:
+    - question: 023-008-021
+      attempt: 20261201090000-demo
+      score: 86
+      gaps: 补充版本兼容策略
+interviews:
+  监控排障:
+  - source: beacon-observability/R1/Q1
+    score: 4
+  - source: tide-sre/R1/Q3
+    score: 2
+  租户隔离:
+  - source: beacon-observability/R1/Q2
+    score: 2
+  容量规划:
+  - source: beacon-observability/R1/Q3
+    score: 2
+  - source: parcel-ops/R1/Q3
+    score: 2
+  - source: parcel-ops/R2/Q1
+    score: 2
+  数据一致性:
+  - source: brook-db/R1/Q1
+    score: 1
+  - source: parcel-ops/R1/Q2
+    score: 4
+  系统资源:
+  - source: brook-db/R1/Q2
+    score: 2
+  恢复演练:
+  - source: brook-db/R1/Q3
+    score: 2
+  发布恢复:
+  - source: loom-platform/R1/Q1
+    score: 4
+  - source: tide-sre/R1/Q1
+    score: 4
+  风险控制:
+  - source: loom-platform/R1/Q2
+    score: 3
+  职责边界:
+  - source: loom-platform/R1/Q3
+    score: 4
+  - source: tide-sre/R2/Q1
+    score: 4
+  网络链路:
+  - source: parcel-ops/R1/Q1
+    score: 4
+  跨团队协作:
+  - source: parcel-ops/R2/Q2
+    score: 2
+  项目收益:
+  - source: parcel-ops/R2/Q3
+    score: 3
+  - source: tide-sre/R2/Q3
+    score: 3
+  调度排障:
+  - source: tide-sre/R1/Q2
+    score: 4
+  业务决策:
+  - source: tide-sre/R2/Q2
+    score: 4
+  职业动机:
+  - source: tide-sre/R3/Q1
+    score: 4
+  岗位预期:
+  - source: tide-sre/R3/Q2
+    score: 4
+  协作沟通:
+  - source: tide-sre/R3/Q3
+    score: 4
+dimensions:
+  系统资源:
+    group: 技术基础
+    rounds: []
+    ids:
+    - 20261103090000-demo
+    - 20261105091500-demo
+    - 20261106090000-demo
+    - 20261116090000-demo
+    - 20261118091500-demo
+    - 20261119090000-demo
+    - 20261119093000-demo
+    - 20261128093000-demo
+    - 20261129091500-demo
+    questions:
+    - 023-001-002
+    - 023-003-004
+    - 023-001-001
+    - 023-001-009
+    - 023-002-004
+    - 023-006-005
+    delayed: 3
+    average: 75.5
+    coverage: 有交叉证据
+    assisted: 0
+  网络链路:
+    group: 技术基础
+    rounds:
+    - app: parcel-ops
+      n: 1
+      index: 1
+      score: 4
+      dimension: 网络链路
+    ids:
+    - 20261103091500-demo
+    - 20261103093000-demo
+    - 20261105093000-demo
+    - 20261116091500-demo
+    - 20261116093000-demo
+    - 20261119091500-demo
+    - 20261129090000-demo
+    questions:
+    - 023-004-008
+    - 023-004-028
+    - 023-004-012
+    - 023-004-027
+    delayed: 2
+    average: 82.2
+    coverage: 有交叉证据
+    assisted: 1
+  数据一致性:
+    group: 技术基础
+    rounds: []
+    ids:
+    - 20261104090000-demo
+    - 20261104091500-demo
+    - 20261104093000-demo
+    - 20261106091500-demo
+    - 20261106093000-demo
+    - 20261117090000-demo
+    - 20261117091500-demo
+    - 20261117093000-demo
+    questions:
+    - 023-005-005
+    - 023-005-006
+    - 023-005-007
+    - 023-005-002
+    - 023-006-004
+    delayed: 3
+    average: 81.8
+    coverage: 有交叉证据
+    assisted: 0
+  消息系统:
+    group: 技术基础
+    rounds: []
+    ids:
+    - 20261118093000-demo
+    - 20261119090000-demo
+    - 20261130093000-demo
+    questions:
+    - 023-002-004
+    delayed: 0
+    average: 51
+    coverage: 样本有限
+    assisted: 2
+  发布恢复:
+    group: 云原生
+    rounds:
+    - app: loom-platform
+      n: 1
+      index: 1
+      score: 4
+      dimension: 发布恢复
+    - app: tide-sre
+      n: 1
+      index: 1
+      score: 4
+      dimension: 发布恢复
+    ids:
+    - 20261215210909689805-22e90981
+    questions:
+    - 002-002-046
+    delayed: 0
+    average: 90
+    coverage: 样本有限
+    assisted: 0
+  工作负载:
+    group: 云原生
+    rounds: []
+    ids:
+    - 20261105091500-demo
+    - 20261106090000-demo
+    - 20261128093000-demo
+    - 20261129091500-demo
+    - 20261215210912539383-10af2c8b
+    questions:
+    - 023-003-004
+    - 023-001-001
+    delayed: 2
+    average: 83
+    coverage: 有交叉证据
+    assisted: 1
+  调度与资源:
+    group: 云原生
+    rounds:
+    - app: tide-sre
+      n: 1
+      index: 2
+      score: 4
+      dimension: 调度排障
+    ids:
+    - 20261105091500-demo
+    - 20261128093000-demo
+    - 20261215210910572207-f85b73d5
+    questions:
+    - 023-003-004
+    - 002-003-023
+    delayed: 1
+    average: 80
+    coverage: 有交叉证据
+    assisted: 0
+  集群治理:
+    group: 云原生
+    rounds: []
+    ids:
+    - 20261130090000-demo
+    questions:
+    - 023-003-015
+    delayed: 0
+    average: 54
+    coverage: 样本有限
+    assisted: 0
+  云与自动化:
+    group: 云原生
+    rounds: []
+    ids:
+    - 20261130093000-demo
+    questions: []
+    delayed: 0
+    average: null
+    coverage: 样本有限
+    assisted: 1
+  指标采集:
+    group: 可观测性
+    rounds:
+    - app: beacon-observability
+      n: 1
+      index: 1
+      score: 4
+      dimension: 监控排障
+    - app: tide-sre
+      n: 1
+      index: 3
+      score: 2
+      dimension: 监控排障
+    ids:
+    - 20261215210911538464-6dc4fb7a
+    - 20261215211045935636-7b73c820
+    questions:
+    - 016-004-008
+    delayed: 0
+    average: 92
+    coverage: 样本有限
+    assisted: 0
+  告警治理:
+    group: 可观测性
+    rounds: []
+    ids:
+    - 20261215210913470952-f631db7e
+    questions:
+    - 023-007-009
+    delayed: 0
+    average: 85
+    coverage: 样本有限
+    assisted: 0
+  日志与追踪:
+    group: 可观测性
+    rounds: []
+    ids:
+    - 20261106090000-demo
+    - 20261129091500-demo
+    questions:
+    - 023-001-001
+    delayed: 1
+    average: 82
+    coverage: 样本有限
+    assisted: 0
+  监控容量:
+    group: 可观测性
+    rounds: []
+    ids:
+    - 20261215211046917331-9469d45a
+    questions:
+    - 023-007-010
+    delayed: 0
+    average: 67
+    coverage: 样本有限
+    assisted: 0
+  故障定位:
+    group: 工程与架构
+    rounds:
+    - app: beacon-observability
+      n: 1
+      index: 1
+      score: 4
+      dimension: 监控排障
+    - app: tide-sre
+      n: 1
+      index: 2
+      score: 4
+      dimension: 调度排障
+    - app: tide-sre
+      n: 1
+      index: 3
+      score: 2
+      dimension: 监控排障
+    ids:
+    - 20261103091500-demo
+    - 20261103093000-demo
+    - 20261104091500-demo
+    - 20261104093000-demo
+    - 20261105090000-demo
+    - 20261106093000-demo
+    - 20261116091500-demo
+    - 20261116093000-demo
+    - 20261117091500-demo
+    - 20261117093000-demo
+    - 20261118090000-demo
+    - 20261118093000-demo
+    - 20261128090000-demo
+    - 20261128091500-demo
+    - 20261129093000-demo
+    - 20261130091500-demo
+    - 20261201090000-demo
+    - 20261201091500-demo
+    - 20261215210909689805-22e90981
+    - 20261215210910572207-f85b73d5
+    - 20261215210911538464-6dc4fb7a
+    - 20261215210912539383-10af2c8b
+    - 20261215210913470952-f631db7e
+    - 20261215211045935636-7b73c820
+    - 20261215211046917331-9469d45a
+    questions:
+    - 023-004-008
+    - 023-004-028
+    - 023-005-006
+    - 023-005-007
+    - 023-010-002
+    - 023-006-004
+    - 023-010-001
+    - 023-003-006
+    - 023-003-018
+    - 023-008-021
+    - 023-009-011
+    - 002-002-046
+    - 002-003-023
+    - 016-004-008
+    - 023-007-009
+    - 023-007-010
+    delayed: 6
+    average: 79.2
+    coverage: 有交叉证据
+    assisted: 2
+  可用性设计:
+    group: 工程与架构
+    rounds:
+    - app: brook-db
+      n: 1
+      index: 3
+      score: 2
+      dimension: 恢复演练
+    - app: loom-platform
+      n: 1
+      index: 1
+      score: 4
+      dimension: 发布恢复
+    - app: tide-sre
+      n: 1
+      index: 1
+      score: 4
+      dimension: 发布恢复
+    ids:
+    - 20261104093000-demo
+    - 20261105090000-demo
+    - 20261117093000-demo
+    - 20261128091500-demo
+    - 20261215210909689805-22e90981
+    questions:
+    - 023-005-007
+    - 023-010-002
+    - 002-002-046
+    delayed: 2
+    average: 82.7
+    coverage: 有交叉证据
+    assisted: 0
+  容量规划:
+    group: 工程与架构
+    rounds:
+    - app: beacon-observability
+      n: 1
+      index: 3
+      score: 2
+      dimension: 容量规划
+    - app: parcel-ops
+      n: 1
+      index: 3
+      score: 2
+      dimension: 容量规划
+    - app: parcel-ops
+      n: 2
+      index: 1
+      score: 2
+      dimension: 容量规划
+    ids:
+    - 20261104090000-demo
+    - 20261106090000-demo
+    - 20261117090000-demo
+    - 20261119093000-demo
+    - 20261129091500-demo
+    - 20261130093000-demo
+    - 20261201091500-demo
+    - 20261215211046917331-9469d45a
+    questions:
+    - 023-005-005
+    - 023-001-001
+    - 023-006-005
+    - 023-009-011
+    - 023-007-010
+    delayed: 2
+    average: 68.8
+    coverage: 有交叉证据
+    assisted: 1
+  风险控制:
+    group: 工程与架构
+    rounds:
+    - app: beacon-observability
+      n: 1
+      index: 2
+      score: 2
+      dimension: 租户隔离
+    ids:
+    - 20261104093000-demo
+    - 20261117093000-demo
+    - 20261215210913470952-f631db7e
+    - 20261215211046917331-9469d45a
+    questions:
+    - 023-005-007
+    - 023-007-009
+    - 023-007-010
+    delayed: 1
+    average: 78.3
+    coverage: 有交叉证据
+    assisted: 0
+  决策与收益:
+    group: 业务与管理
+    rounds:
+    - app: parcel-ops
+      n: 2
+      index: 3
+      score: 3
+      dimension: 项目收益
+    - app: tide-sre
+      n: 2
+      index: 2
+      score: 4
+      dimension: 业务决策
+    - app: tide-sre
+      n: 2
+      index: 3
+      score: 3
+      dimension: 项目收益
+    ids: []
+    questions: []
+    delayed: 0
+    average: null
+    coverage: 样本有限
+    assisted: 0
+  跨团队协作:
+    group: 业务与管理
+    rounds:
+    - app: loom-platform
+      n: 1
+      index: 3
+      score: 4
+      dimension: 职责边界
+    - app: parcel-ops
+      n: 2
+      index: 2
+      score: 2
+      dimension: 跨团队协作
+    - app: tide-sre
+      n: 2
+      index: 1
+      score: 4
+      dimension: 职责边界
+    - app: tide-sre
+      n: 3
+      index: 3
+      score: 4
+      dimension: 协作沟通
+    ids:
+    - 20261118090000-demo
+    - 20261128090000-demo
+    questions:
+    - 023-010-001
+    delayed: 1
+    average: 83
+    coverage: 样本有限
+    assisted: 0
+  回答组织:
+    group: 表达与职业
+    rounds:
+    - app: tide-sre
+      n: 3
+      index: 3
+      score: 4
+      dimension: 协作沟通
+    ids: []
+    questions: []
+    delayed: 0
+    average: null
+    coverage: 样本有限
+    assisted: 0
+  动机与预期:
+    group: 表达与职业
+    rounds:
+    - app: tide-sre
+      n: 3
+      index: 1
+      score: 4
+      dimension: 职业动机
+    - app: tide-sre
+      n: 3
+      index: 2
+      score: 4
+      dimension: 岗位预期
+    ids: []
+    questions: []
+    delayed: 0
+    average: null
+    coverage: 样本有限
+    assisted: 0

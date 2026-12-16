@@ -1,0 +1,10 @@
+answer: 看 up 是否为 0，再登录主机检查 Exporter 进程和端口，从本机请求 /metrics。如果没有响应就重启进程，等监控恢复。
+note: 要从采集端验证，另外确认目标有没有从服务发现中消失。
+grade: 3
+star: true
+assisted: false
+revision: 2
+id: 20261215210911538464-6dc4fb7a
+application: tide-sre
+question: 016-004-008
+submitted: '2026-12-13T10:00:00+08:00'

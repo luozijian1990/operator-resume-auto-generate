@@ -1,0 +1,14 @@
+question: 023-006-005
+attempt: 20261119093000-demo
+scores:
+  accuracy: 24
+  coverage: 14
+  application: 14
+  boundaries: 10
+  expression: 7
+strengths: 已经说明了具体的观察或处置动作。
+evidence: 原答：“先看重写期间的磁盘空间，再扩盘。” 还需计算增长速度和临时文件峰值。
+gaps: 还需计算增长速度和临时文件峰值
+next: 在不扩大影响范围的前提下，补充一项现场验证和一项回退条件。
+score: 69
+reviewed: '2026-11-19T09:35:00+08:00'

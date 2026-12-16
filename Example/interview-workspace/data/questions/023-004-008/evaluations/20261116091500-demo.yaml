@@ -1,0 +1,14 @@
+question: 023-004-008
+attempt: 20261116091500-demo
+scores:
+  accuracy: 31
+  coverage: 18
+  application: 18
+  boundaries: 13
+  expression: 8
+strengths: 已经说明了具体的观察或处置动作。
+evidence: 原答：“从相同 Pod 分别测集群内记录和外部记录，按节点比较 DNS 延迟与超时，核对缓存命中和上游耗时，先切一组流量验证。” 缺少跨区复现。
+gaps: 缺少跨区复现
+next: 在不扩大影响范围的前提下，补充一项现场验证和一项回退条件。
+score: 88
+reviewed: '2026-11-16T09:20:00+08:00'

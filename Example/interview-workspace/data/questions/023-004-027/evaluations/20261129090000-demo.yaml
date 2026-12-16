@@ -1,0 +1,14 @@
+question: 023-004-027
+attempt: 20261129090000-demo
+scores:
+  accuracy: 30
+  coverage: 17
+  application: 17
+  boundaries: 13
+  expression: 8
+strengths: 已经说明了具体的观察或处置动作。
+evidence: 原答：“按上游地址关联错误日志和服务重启，区分连接被拒与无效响应，摘除单个异常实例验证。” 补上摘除前剩余容量判断。
+gaps: 补上摘除前剩余容量判断
+next: 在不扩大影响范围的前提下，补充一项现场验证和一项回退条件。
+score: 85
+reviewed: '2026-11-29T09:05:00+08:00'

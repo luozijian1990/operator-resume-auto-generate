@@ -1,0 +1,14 @@
+question: 023-001-002
+attempt: 20261103090000-demo
+scores:
+  accuracy: 17
+  coverage: 10
+  application: 10
+  boundaries: 7
+  expression: 4
+strengths: 识别到需要干预，尚未证明方案可行。
+evidence: 原答：“我会先扩 CPU 配额，观察 load 是否降低。” CPU 空闲时先按不可中断任务、存储等待拆分，不能直接归因算力。
+gaps: CPU 空闲时先按不可中断任务、存储等待拆分，不能直接归因算力
+next: 在不扩大影响范围的前提下，补充一项现场验证和一项回退条件。
+score: 48
+reviewed: '2026-11-03T09:05:00+08:00'

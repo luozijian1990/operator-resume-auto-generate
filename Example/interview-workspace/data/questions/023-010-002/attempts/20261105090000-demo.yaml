@@ -1,0 +1,10 @@
+answer: 定期从备份恢复并检查能否启动。
+note: 复测时注意：缺少业务一致性和恢复目标
+assisted: false
+revision: 1
+star: true
+grade: 1
+id: 20261105090000-demo
+submitted: '2026-11-05T09:00:00+08:00'
+application: brook-db
+question: 023-010-002

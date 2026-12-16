@@ -1,0 +1,14 @@
+question: 023-005-007
+attempt: 20261104093000-demo
+scores:
+  accuracy: 16
+  coverage: 9
+  application: 9
+  boundaries: 7
+  expression: 4
+strengths: 识别到需要干预，尚未证明方案可行。
+evidence: 原答：“主库失效直接选延迟最小的副本切过去。” 缺少旧主隔离和事务差异核查，无法界定丢失范围。
+gaps: 缺少旧主隔离和事务差异核查，无法界定丢失范围
+next: 在不扩大影响范围的前提下，补充一项现场验证和一项回退条件。
+score: 45
+reviewed: '2026-11-04T09:35:00+08:00'

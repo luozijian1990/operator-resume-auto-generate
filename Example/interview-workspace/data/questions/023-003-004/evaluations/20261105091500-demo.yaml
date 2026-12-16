@@ -1,0 +1,14 @@
+question: 023-003-004
+attempt: 20261105091500-demo
+scores:
+  accuracy: 15
+  coverage: 9
+  application: 9
+  boundaries: 7
+  expression: 4
+strengths: 识别到需要干预，尚未证明方案可行。
+evidence: 原答：“宿主机空闲说明资源足够，先让研发检查程序。” 忽略容器独立配额。
+gaps: 忽略容器独立配额
+next: 在不扩大影响范围的前提下，补充一项现场验证和一项回退条件。
+score: 44
+reviewed: '2026-11-05T09:20:00+08:00'

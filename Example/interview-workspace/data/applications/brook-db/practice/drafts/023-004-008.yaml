@@ -1,0 +1,8 @@
+answer: ''
+note: 复测时注意：没有隔离域名解析、上游和网络延迟，重启会丢现场
+assisted: false
+revision: 1
+star: true
+grade: 1
+updated: '2026-11-03T09:15:00+08:00'
+note_updated: '2026-11-03T09:14:00+08:00'

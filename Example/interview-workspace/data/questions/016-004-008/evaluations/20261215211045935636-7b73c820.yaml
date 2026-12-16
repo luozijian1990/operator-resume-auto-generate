@@ -1,0 +1,14 @@
+question: 016-004-008
+attempt: 20261215211045935636-7b73c820
+scores:
+  accuracy: 34
+  coverage: 19
+  application: 19
+  boundaries: 11
+  expression: 9
+evidence: “先分清 up=0 和查不到序列”修正了上次的漏项。“指标新鲜度”比端口可访问更接近真实恢复。
+strengths: 由采集端逐层验证，再核对预期清单。
+gaps: 尚未说明多个采集副本看到的目标不一致时怎么处理。
+next: 对比两副本的配置、发现结果与最近一次抓取。
+score: 92
+reviewed: '2026-12-15T10:05:00+08:00'

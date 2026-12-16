@@ -1,0 +1,14 @@
+question: 023-005-007
+attempt: 20261117093000-demo
+scores:
+  accuracy: 29
+  coverage: 17
+  application: 17
+  boundaries: 12
+  expression: 8
+strengths: 已经说明了具体的观察或处置动作。
+evidence: 原答：“先隔离旧主，核对各副本的已执行事务和业务提交凭证，无法确定差异时停写并请求业务确认可接受损失。” 缺少回切演练证据。
+gaps: 缺少回切演练证据
+next: 在不扩大影响范围的前提下，补充一项现场验证和一项回退条件。
+score: 83
+reviewed: '2026-11-17T09:35:00+08:00'

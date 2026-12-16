@@ -1,0 +1,10 @@
+answer: 指定一个现场协调人和唯一操作人，先停止并行变更，记录最近动作并按影响逆序验证。
+note: 复测时注意：决策人缺席时的替补机制不清
+assisted: false
+revision: 1
+star: false
+grade: 3
+id: 20261128090000-demo
+submitted: '2026-11-28T09:00:00+08:00'
+application: loom-platform
+question: 023-010-001

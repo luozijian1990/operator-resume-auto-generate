@@ -1,0 +1,14 @@
+question: 023-003-007
+attempt: 20261215210912539383-10af2c8b
+scores:
+  accuracy: 33
+  coverage: 17
+  application: 17
+  boundaries: 11
+  expression: 9
+evidence: “137 不能单独定性”正确，用事件和资源曲线交叉验证。本次已看参考内容。
+strengths: 能提出单副本验证。
+gaps: 没说明如何排除节点驱逐。
+next: 独立复述退出原因、节点事件和日志的核对顺序。
+score: 87
+reviewed: '2026-12-13T10:20:00+08:00'

@@ -1,0 +1,10 @@
+answer: 先看活跃连接和等待锁，按来源识别连接池泄漏，限制异常实例新建连接并验证存量事务。
+note: 复测时注意：没有说明限流解除条件
+assisted: false
+revision: 1
+star: false
+grade: 2
+id: 20261117090000-demo
+submitted: '2026-11-17T09:00:00+08:00'
+application: parcel-ops
+question: 023-005-005

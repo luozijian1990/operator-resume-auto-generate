@@ -1,0 +1,14 @@
+question: 023-005-005
+attempt: 20261117090000-demo
+scores:
+  accuracy: 28
+  coverage: 16
+  application: 16
+  boundaries: 12
+  expression: 7
+strengths: 已经说明了具体的观察或处置动作。
+evidence: 原答：“先看活跃连接和等待锁，按来源识别连接池泄漏，限制异常实例新建连接并验证存量事务。” 没有说明限流解除条件。
+gaps: 没有说明限流解除条件
+next: 在不扩大影响范围的前提下，补充一项现场验证和一项回退条件。
+score: 79
+reviewed: '2026-11-17T09:05:00+08:00'

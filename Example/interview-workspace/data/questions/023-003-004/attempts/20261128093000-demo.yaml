@@ -1,0 +1,10 @@
+answer: 看容器限流时间与延迟是否同步，按版本对照，挑一个副本调高限额观察。
+note: 复测时注意：还需核算节点余量和回退条件
+assisted: false
+revision: 1
+star: false
+grade: 2
+id: 20261128093000-demo
+submitted: '2026-11-28T09:30:00+08:00'
+application: loom-platform
+question: 023-003-004

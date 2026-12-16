@@ -1,0 +1,14 @@
+question: 016-004-008
+attempt: 20261215210911538464-6dc4fb7a
+scores:
+  accuracy: 25
+  coverage: 9
+  application: 11
+  boundaries: 5
+  expression: 8
+evidence: “从本机请求 /metrics”只能证明本机可访问。自评已掌握，但回答漏掉了目标从服务发现中消失的情况。
+strengths: 能检查进程、端口与指标端点。
+gaps: 没区分 up 为零和序列消失，重启前缺少采集端证据。
+next: 同一目标昨天存在，今天查不到 up，怎样区分发现与抓取故障？
+score: 58
+reviewed: '2026-12-13T10:05:00+08:00'

@@ -1,0 +1,14 @@
+question: 023-010-001
+attempt: 20261118090000-demo
+scores:
+  accuracy: 18
+  coverage: 10
+  application: 10
+  boundaries: 8
+  expression: 5
+strengths: 识别到需要干预，尚未证明方案可行。
+evidence: 原答：“我会先安排各小组同时试各自的恢复办法，再同步结果。” 并行操作会破坏因果判断。
+gaps: 并行操作会破坏因果判断
+next: 在不扩大影响范围的前提下，补充一项现场验证和一项回退条件。
+score: 51
+reviewed: '2026-11-18T09:05:00+08:00'

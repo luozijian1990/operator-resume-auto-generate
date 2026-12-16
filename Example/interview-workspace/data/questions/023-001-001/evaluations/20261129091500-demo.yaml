@@ -1,0 +1,14 @@
+question: 023-001-001
+attempt: 20261129091500-demo
+scores:
+  accuracy: 29
+  coverage: 16
+  application: 16
+  boundaries: 12
+  expression: 9
+strengths: 已经说明了具体的观察或处置动作。
+evidence: 原答：“先列根盘占用最大的容器日志，隔离写入异常的实例，再在一台节点验证轮转和磁盘回落。” 没有验证已删除但仍被占用的文件。
+gaps: 没有验证已删除但仍被占用的文件
+next: 在不扩大影响范围的前提下，补充一项现场验证和一项回退条件。
+score: 82
+reviewed: '2026-11-29T09:20:00+08:00'

@@ -1,0 +1,14 @@
+question: 023-003-004
+attempt: 20261128093000-demo
+scores:
+  accuracy: 29
+  coverage: 17
+  application: 17
+  boundaries: 13
+  expression: 8
+strengths: 已经说明了具体的观察或处置动作。
+evidence: 原答：“看容器限流时间与延迟是否同步，按版本对照，挑一个副本调高限额观察。” 还需核算节点余量和回退条件。
+gaps: 还需核算节点余量和回退条件
+next: 在不扩大影响范围的前提下，补充一项现场验证和一项回退条件。
+score: 84
+reviewed: '2026-11-28T09:35:00+08:00'

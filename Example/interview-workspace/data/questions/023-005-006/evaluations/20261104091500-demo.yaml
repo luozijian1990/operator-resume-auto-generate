@@ -1,0 +1,14 @@
+question: 023-005-006
+attempt: 20261104091500-demo
+scores:
+  accuracy: 28
+  coverage: 16
+  application: 16
+  boundaries: 12
+  expression: 9
+strengths: 已经说明了具体的观察或处置动作。
+evidence: 原答：“把落后的从库摘出读池，对比接收与执行进度，定位大事务，再核对追赶速度。” 没有给出读池剩余容量门槛。
+gaps: 没有给出读池剩余容量门槛
+next: 在不扩大影响范围的前提下，补充一项现场验证和一项回退条件。
+score: 81
+reviewed: '2026-11-04T09:20:00+08:00'

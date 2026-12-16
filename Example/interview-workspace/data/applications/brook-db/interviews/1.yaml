@@ -1,0 +1,27 @@
+decision: reject
+strengths: 不能证明瓶颈。
+concerns: 缺少隔离，存在双写风险。
+focus: 先验证单写约束，再进入故障转移演练。
+qa:
+- dimension: 数据一致性
+  question: 怎么证明旧主已经不能再写？
+  answer: 选延迟最低的副本，切完再联系旧主。
+  reason: 缺少隔离，存在双写风险。
+  score: 1
+- dimension: 系统资源
+  question: Load 高一定要扩 CPU 吗？
+  answer: 我主要看负载，没细分等待。
+  reason: 不能证明瓶颈。
+  score: 2
+- dimension: 恢复演练
+  question: 备份怎么验收？
+  answer: 恢复到空环境后看数据库能否启动。
+  reason: 独立恢复合理，缺少账本校验。
+  score: 2
+application: brook-db
+round: 1
+role: 技术一面
+ended: '2026-11-09T09:45:00+08:00'
+source: mock
+score: 1.67
+started: '2026-11-09T09:00:00+08:00'

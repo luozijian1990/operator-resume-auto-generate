@@ -1,0 +1,47 @@
+version: 1
+id: loom-platform
+company: 织云协作
+position: 平台运维工程师
+jd: 负责研发协作平台集群、持续交付和容灾演练，要求三年以上运维经验。重点关注准入策略、工作负载故障和可用区容量。
+analysis: 以控制变更影响面为主，最后练习共享组件升级。
+categories:
+- name: 场景题
+  reason: 以控制变更影响面为主，最后练习共享组件升级。
+  questions:
+  - id: 023-010-001
+    priority: P0
+    path: 023-场景题/010-综合故障与事故响应/001-事故中多个团队同时操作扩大故障_.md
+  - id: 023-010-002
+    priority: P0
+    path: 023-场景题/010-综合故障与事故响应/002-备份存在但恢复演练失败_.md
+  - id: 023-003-004
+    priority: P0
+    path: 023-场景题/003-Kubernetes_与容器/004-容器_CPU_Throttling_但宿主机_CPU_不高_.md
+  - id: 023-004-027
+    priority: P0
+    path: 023-场景题/004-网络与入口/027-Nginx_502_是连接拒绝还是错误响应_.md
+  - id: 023-001-001
+    priority: P0
+    path: 023-场景题/001-Linux_与系统/001-Docker_日志撑满根盘_.md
+  - id: 023-003-006
+    priority: P0
+    path: 023-场景题/003-Kubernetes_与容器/006-ImagePullBackOff_仅生产命名空间失败_.md
+  - id: 023-003-015
+    priority: P0
+    path: 023-场景题/003-Kubernetes_与容器/015-Admission_Webhook_拖慢_APIServer_.md
+  - id: 023-003-018
+    priority: P1
+    path: 023-场景题/003-Kubernetes_与容器/018-StatefulSet_故障接管与副本数据安全_.md
+  - id: 023-008-019
+    priority: P1
+    path: 023-场景题/008-CI_CD_与发布/019-Jenkins_队列积压但_Agent_看似在线_.md
+  - id: 023-008-021
+    priority: P1
+    path: 023-场景题/008-CI_CD_与发布/021-共享库升级让大量_Pipeline_失败_.md
+  - id: 023-009-011
+    priority: P1
+    path: 023-场景题/009-云平台与架构/011-多可用区容量不足导致故障转移失败_.md
+  - id: 023-003-038
+    priority: P1
+    path: 023-场景题/003-Kubernetes_与容器/038-etcd_fsync_变慢但尚未_NOSPACE_.md
+created: '2026-11-28T08:40:00+08:00'

@@ -1,0 +1,14 @@
+- name: 扩容依据
+  first:
+  - 1
+  - 3
+  next:
+  - 2
+  - 1
+  state: 风险加重 · 仍以固定倍数代替吞吐测算
+- name: 优先级归属
+  first:
+  - 2
+  - 2
+  next: null
+  state: 未解决 · 缺统一调度责任人

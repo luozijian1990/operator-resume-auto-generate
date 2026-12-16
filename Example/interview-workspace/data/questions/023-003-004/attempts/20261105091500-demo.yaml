@@ -1,0 +1,10 @@
+answer: 宿主机空闲说明资源足够，先让研发检查程序。
+note: 复测时注意：忽略容器独立配额
+assisted: false
+revision: 1
+star: true
+grade: 1
+id: 20261105091500-demo
+submitted: '2026-11-05T09:15:00+08:00'
+application: brook-db
+question: 023-003-004

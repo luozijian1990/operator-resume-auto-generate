@@ -1,0 +1,27 @@
+match_score: 88
+match_breakdown:
+  hard_skill_hit:
+    score: 24
+    weight: 25
+    note: 覆盖 K8s、发布和采集
+  yoe_level_fit:
+    score: 14
+    weight: 15
+    note: 六年经验且参与跨团队演练
+  scale_fit:
+    score: 14
+    weight: 15
+    note: 72 节点与约 80 节点接近
+  business_fit:
+    score: 13
+    weight: 15
+    note: 同为零售结算，未展示跨境经验
+  bonus_hit:
+    score: 8
+    weight: 15
+    note: 大促演练有证据，自动回滚设计未验证
+  critical_gap:
+    score: 15
+    weight: 15
+    note: 无明确必备空白
+match_recommendation: 推荐

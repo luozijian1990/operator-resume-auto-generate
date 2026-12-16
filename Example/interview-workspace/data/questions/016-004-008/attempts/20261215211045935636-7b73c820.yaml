@@ -1,0 +1,12 @@
+answer: '先分清 up=0 和查不到序列。前者查 Targets 的最后抓取错误，从 Prometheus 所在网络验证解析、端口、TLS 和 /metrics 返回码。后者对照预期实例清单、服务发现和 relabel 丢弃规则。
+
+  只修正有证据的环节。恢复后跨两个抓取周期核对目标数量、up 和关键指标新鲜度，再确认告警恢复。'
+note: 单靠 up=0 捕获不到消失的目标；补充预期清单对账。
+grade: 3
+star: true
+assisted: false
+revision: 2
+id: 20261215211045935636-7b73c820
+application: beacon-observability
+question: 016-004-008
+submitted: '2026-12-15T10:00:00+08:00'

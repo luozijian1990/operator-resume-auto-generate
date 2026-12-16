@@ -1,0 +1,14 @@
+question: 023-002-002
+attempt: 20261118093000-demo
+scores:
+  accuracy: 26
+  coverage: 15
+  application: 15
+  boundaries: 11
+  expression: 7
+strengths: 已经说明了具体的观察或处置动作。
+evidence: 原答：“我会先找落后副本，比较磁盘延迟和网络重传，保护仍在同步的副本。” 没有说明写入确认级别对可用性的影响。
+gaps: 没有说明写入确认级别对可用性的影响
+next: 在不扩大影响范围的前提下，补充一项现场验证和一项回退条件。
+score: 74
+reviewed: '2026-11-18T09:35:00+08:00'

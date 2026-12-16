@@ -1,0 +1,10 @@
+answer: 先确认旧节点状态和卷挂载，再决定是否接管。
+note: 复测时注意：如何证明旧写入者已隔离仍不清楚
+assisted: false
+revision: 1
+star: false
+grade: 2
+id: 20261130091500-demo
+submitted: '2026-11-30T09:15:00+08:00'
+application: loom-platform
+question: 023-003-018

@@ -1,21 +1,55 @@
-# 运维 / SRE 求职工作流
+# 运维 / SRE 求职训练工作台
 
-> 面向运维、DevOps、SRE 和平台工程岗位的 AI Skill 工作流：从简历分析、生成与优化、项目自查，到 JD 模拟面试，再到单题表达训练、跨场复盘和补课计划。
+**让系统随着你的使用，越来越了解你。**
 
-用真实经历写简历，通过项目自查梳理自己的业务理解和技术实践，再用目标 JD 检验匹配度、用结构化面试记录发现反复出现的短板，形成可以重复运行的训练流程。
+把一份招聘要求（JD）带进来，选择有证据的项目、练习薄弱题、完成技术面、经理面和 HR 面。下一次换岗位时，你能带走上一次的原答、面试官的疑虑，以及哪些问题已经通过复测的记录。
 
-## 你可以用它做什么
+[快速开始](#快速开始) · [四阶段完整案例](Example/interview-workspace/data/applications/tide-sre/workflow.md) · [示例目录](Example/README.md) · [跨岗位复盘](Example/interview-workspace/data/reports/2026-12-15-summary.md) · [能力档案](Example/interview-workspace/data/profile/能力档案.md)
 
-- 没有现成简历：从真实经历中整理出可用于求职的项目描述
-- 已有简历，只想看看优缺点：独立分析原文、STAR、贡献与成果依据，不要求 JD，不自动改写
-- 已有简历，需要改写或岗位对齐：诊断并优化表达，或评估目标 JD 匹配度
-- 简历模板感太强：降低 AI 腔，同时保护事实、职责边界和 ATS 关键词
-- 简历已完成：不结合 JD，生成项目自查题，填写回答后评估项目熟悉程度
-- 准备面试：针对简历和目标 JD 进行递进式模拟面试
-- 面试过几轮：聚合多场表现，识别反复出现的短板并生成补课优先级
+[![面试工作台概览，继续练习、待办和近期岗位](Example/interview-workspace/screenshots/home.png)](Example/interview-workspace/screenshots/home.png)
 
-> [!IMPORTANT]
-> 项目不会替你编造技术栈、项目规模、量化指标或职责。缺少事实时，Skill 会追问、保守表达或标记缺口，而不是自动补齐一个“更好看”的故事。
+## 为什么要保留每一次回答
+
+林舟在简历上写了负责监控采集，自评也选了“已掌握”。但[第一次回答](Example/interview-workspace/data/questions/016-004-008/attempts/20261215210911538464-6dc4fb7a.yaml)只检查了目标主机，没确认采集端能否看到指标。练习得了 58 分，技术一面又在同一个判断上失分。
+
+两天后换了一份 JD，[第二次回答](Example/interview-workspace/data/questions/016-004-008/attempts/20261215211045935636-7b73c820.yaml)补上目标清单、抓取错误和恢复验证，得了 92 分。接下来有两个问题值得追问。一周后还能独立回答吗？换成多个租户共用一套采集任务，能否只处理异常租户？
+
+这个虚构案例展示了历史记录怎样改变下一次准备。它也说明一道高分题能证明的范围很有限。
+
+## 整体设计思路
+
+| 想弄清的问题 | 工作台如何提供依据 |
+|---|---|
+| 这个岗位适合我吗？ | 把 JD 拆成具体要求，回到原始项目材料核对个人动作、规模和职责边界。缺少的经验保留为待验证项。 |
+| 面试前最值得练什么？ | 将项目自查、历史低分、只有参考后回答的题和未解决的面试疑虑对照新 JD，优先选择相关问题。 |
+| 哪个判断影响了面试结果？ | 逐轮保存原答和反馈，追踪后续追问是否澄清了疑虑。技术、经理和 HR 分开评价。 |
+| 练习以后有进步吗？ | 对比同题独立作答、间隔复测和换场景表现。档案快照标出覆盖范围、样本量和新证据。 |
+
+**Web 负责练习和阅读。** 浏览器按需加载列表、原答与报告。日常答题、记笔记和回看历史无需调用模型。
+
+**Python 负责保存和计算。** Markdown 与 YAML 留在本地。题号将同一道题的多次提交串起来，申请 ID 将同一岗位的简历、题单与面试关联起来。原答和评分分开保存，报告可以重新生成。
+
+**Skill 负责理解和判断。** 你主动调用时，AI 根据授权材料分析技术水平、项目经历、知识盲区、表达习惯和不同岗位的面试表现。系统通过读取记录延续上下文，不依赖模型永久记忆。使用外部 AI 时，所选材料可能由对应工具处理。
+
+## 看一次完整训练
+
+示例有 5 份申请、42 次专项提交和 8 轮模拟面试。主线另含 60 道书面自查。运行 `./Example/interview-workspace/preview.sh` 后打开[流程图](http://127.0.0.1:8766/#report/tide-sre)，在临时副本中体验。点击下图可看原图。
+
+| 四阶段求职流程 | 节点摘要与详情 |
+|---|---|
+| [![四阶段求职流程](Example/interview-workspace/screenshots/flow.png)](Example/interview-workspace/screenshots/flow.png) | [![节点摘要与详情](Example/interview-workspace/screenshots/drawer.png)](Example/interview-workspace/screenshots/drawer.png) |
+
+| 独立作答与辅助面板 | 同题两次回答对比 |
+|---|---|
+| [![独立作答与辅助面板](Example/interview-workspace/screenshots/practice.png)](Example/interview-workspace/screenshots/practice.png) | [![同题两次回答对比](Example/interview-workspace/screenshots/review.png)](Example/interview-workspace/screenshots/review.png) |
+
+| 模拟面试时间与结果 | 跨轮疑虑追踪 |
+|---|---|
+| [![模拟面试时间与结果](Example/interview-workspace/screenshots/interviews.png)](Example/interview-workspace/screenshots/interviews.png) | [![跨轮疑虑追踪](Example/interview-workspace/screenshots/interview.png)](Example/interview-workspace/screenshots/interview.png) |
+
+| 跨岗位复盘 | 档案快照与复测 |
+|---|---|
+| [![跨岗位复盘](Example/interview-workspace/screenshots/reader.png)](Example/interview-workspace/screenshots/reader.png) | [![档案快照与复测](Example/interview-workspace/screenshots/profile.png)](Example/interview-workspace/screenshots/profile.png) |
 
 ## 工作流
 
@@ -54,11 +88,17 @@
 
 1. 点“新增岗位”，粘贴完整 JD。真实流程按技术、经理、HR 顺序晋级，专项训练允许跳轮。已有离线计划可从首页导入；只导入计划，不读取浏览器中的旧自评或笔记。
 2. 复制页面提供的岗位 ID，在 AI 助手中说“使用 $interview-practice 为已有岗位 <ID> 选 30 道题并挂载计划”。也可直接给 Skill 一份新 JD，自动生成申请。刷新页面开始练习。
-3. 输入回答或笔记，等待“已保存到本地”。提交后原回答冻结，草稿清空，笔记保留。提交前展开本页辅助材料会标为参考后作答。其他岗位同题历史默认折叠。不要将未提交草稿当成已评分记录。
+3. 在中间作答，右侧切换参考答案、历史回答、笔记和 AI 评价。窄屏下入口固定在题目上方。只看折叠目录不影响独立作答。查看参考正文、历史原答、已有笔记或评分内容会标记为参考后作答。等待“已保存到本地”后可切题，提交后原答冻结，笔记保留。
 4. 在助手中说“使用 $interview-practice-review 批改岗位 <ID> 的待评回答”，随后刷新查看分数。用“$mock-interview 对岗位 <ID> 开始一面，使用我指定的简历”，下次可继续二面或 HR 面。只使用模拟判断。
-5. 用“$interview-summary 复盘岗位 <ID>”或“$interview-summary 对比历史各轮表现”，再用“$competency-profile 更新我的能力档案”。刷新后在能力趋势与复盘页查看。
+5. 用“$interview-summary 复盘岗位 <ID>”或“$interview-summary 对比历史各轮表现”，再用“$competency-profile 更新我的能力档案”。刷新后在能力档案与面试复盘页查看。
 
 网页不自动调用模型。运行 Skill 时由所用 AI 工具读取必要材料。浏览器版数据写入 `data/`，本机明文保存，无登录，适用于可信单人环境。备份时同时保留题库、data、原有 interviews 和离线计划。数据布局见[训练契约](shared/training.md)。验证命令为 `.venv/bin/python -m unittest discover -s web -v`。
+
+### 时间和历史范围
+
+列表默认查询最近 30 个自然日，支持 7 天、90 天、半年、全部和自定义日期。岗位与计划按最近活动筛选，默认保留未结束的申请。回答按提交时间，面试按结束时间。翻页后进入详情再返回会恢复原来的条件和位置。错题、收藏、未批改待办、全局搜索和同题历史可以跨越默认窗口。
+
+首页的统计区分近期活动和长期待办。能力覆盖使用全量证据，复测趋势可单独筛选。旧材料没有可靠的生成时间会显示“时间未记录”，可在全部时间查看。面试起止跨度含停顿。报告按统计截止时间提示之后新增的回答、评分与面试，点击按钮即可复制更新指令。
 
 ### 独立使用 Skill
 
@@ -166,14 +206,15 @@ resume-generator / resume-optimizer
 
 `resume-project-questions` 是可选的项目自查环节，不要求 JD；准备度建议不构成模拟面试的强制门槛，也不替代 JD 匹配度评分。题单、用户回答及独立评估报告保存在 `resumes/project-prep/`，不会写入模拟面试记录。
 
-`interview-answer-coach` 是可选的单题纵向复盘，也可以接在项目自查评估之后，按核心问题和具体缺口选题。它从原题单读取完整回答，评估报告只辅助定位；表达压缩可展开，知识或实操缺口需补课练习，事实矛盾先核实。内置的面试口语检查减少客套开场、空泛总结和机械三段式，保留技术细节、职责边界和事实证据。它不是 `interview-summary` 的前置条件；两者都可以直接读取 `interviews/`。`interview-summary` 至少需要两场已完成的面试记录。
+`interview-answer-coach` 是可选的单题纵向复盘，也可以接在项目自查评估之后，按核心问题和具体缺口选题。它从原题单读取完整回答，评估报告只辅助定位；表达压缩可展开，知识或实操缺口需补课练习，事实矛盾先核实。内置的面试口语检查减少客套开场、空泛总结和机械三段式，保留技术细节、职责边界和事实证据。它不是 `interview-summary` 的前置条件；两者都可以直接读取 `interviews/`。`interview-summary` 可以单独复盘一个岗位，旧版跨场聚合需要至少两场已完成的面试。
 
 ## 产出示例
 
-仓库中的示例均使用虚构候选人“张三”，可以先看结果，再决定从哪个 Skill 开始：
+以下示例使用虚构候选人，可按训练目标查看对应产出。
 
 | 产出 | 示例 |
 | --- | --- |
+| 本地练习室完整流程 | [五份 JD、42 次作答、8 轮模拟与能力档案](Example/interview-workspace/README.md) |
 | 独立简历分析（含虚构输入） | [示例-简历分析_陈同学.md](Example/示例-简历分析_陈同学.md) |
 | 技术演进视角简历 | [示例-简历_张三-技术视角.md](Example/示例-简历_张三-技术视角.md) |
 | 业务痛点视角简历 | [示例-简历_张三-业务痛点视角.md](Example/示例-简历_张三-业务痛点视角.md) |

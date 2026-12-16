@@ -1,0 +1,14 @@
+question: 002-002-046
+attempt: 20261215210909689805-22e90981
+scores:
+  accuracy: 33
+  coverage: 17
+  application: 18
+  boundaries: 13
+  expression: 9
+evidence: “分版本错误率”把故障定位和恢复验收连起来。“先暂停”需要说明暂停期间如何执行回滚。
+strengths: 区分旧副本保护与数据兼容检查。
+gaps: 没有交代解除暂停与回滚的顺序，也未覆盖滚动策略限制。
+next: 如果发布已暂停，如何恢复控制器推进并验证回滚版本？
+score: 90
+reviewed: '2026-12-13T09:35:00+08:00'

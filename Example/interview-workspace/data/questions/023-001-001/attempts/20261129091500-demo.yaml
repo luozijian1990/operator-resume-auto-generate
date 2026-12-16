@@ -1,0 +1,10 @@
+answer: 先列根盘占用最大的容器日志，隔离写入异常的实例，再在一台节点验证轮转和磁盘回落。
+note: 复测时注意：没有验证已删除但仍被占用的文件
+assisted: false
+revision: 1
+star: false
+grade: 3
+id: 20261129091500-demo
+submitted: '2026-11-29T09:15:00+08:00'
+application: loom-platform
+question: 023-001-001

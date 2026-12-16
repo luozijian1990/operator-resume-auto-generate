@@ -1,0 +1,14 @@
+question: 023-003-018
+attempt: 20261130091500-demo
+scores:
+  accuracy: 24
+  coverage: 14
+  application: 14
+  boundaries: 10
+  expression: 6
+strengths: 已经说明了具体的观察或处置动作。
+evidence: 原答：“先确认旧节点状态和卷挂载，再决定是否接管。” 如何证明旧写入者已隔离仍不清楚。
+gaps: 如何证明旧写入者已隔离仍不清楚
+next: 在不扩大影响范围的前提下，补充一项现场验证和一项回退条件。
+score: 68
+reviewed: '2026-11-30T09:20:00+08:00'

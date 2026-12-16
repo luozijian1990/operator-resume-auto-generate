@@ -1,0 +1,14 @@
+question: 023-003-015
+attempt: 20261130090000-demo
+scores:
+  accuracy: 19
+  coverage: 11
+  application: 11
+  boundaries: 8
+  expression: 5
+strengths: 识别到需要干预，尚未证明方案可行。
+evidence: 原答：“先定位慢 webhook，临时把所有准入改成忽略失败。” 没有划分必须执行的校验和允许降级的范围。
+gaps: 没有划分必须执行的校验和允许降级的范围
+next: 在不扩大影响范围的前提下，补充一项现场验证和一项回退条件。
+score: 54
+reviewed: '2026-11-30T09:05:00+08:00'

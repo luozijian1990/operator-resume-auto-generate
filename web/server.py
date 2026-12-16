@@ -1,9 +1,13 @@
 import argparse
+import re
 import threading
 import webbrowser
+from html import escape
 from pathlib import Path
 
+import browse
 import core as c
+import mistune
 import uvicorn
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
@@ -11,6 +15,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
+app.include_router(browse.router)
 lock = threading.Lock()
 
 
@@ -80,8 +85,27 @@ def home():
     }
     apps = sorted(c.records(), key=lambda a: a["created"], reverse=True)
     entries = list(c.attempts())
+    for a in apps:
+        d = c.appdir(a["id"])
+        a["jd"] = (d / "jd.md").read_text()
+        a["current"] = c.read(d / "practice/current.yaml", {}).get("question")
+        a["plan"] = [q["id"] for q in c.questions(a["id"])]
+        a["stars"] = [
+            p.stem
+            for p in (d / "practice/drafts").glob("*.yaml")
+            if c.read(p).get("star")
+        ]
+        a["match"] = c.read(d / "match.yaml", {}).get("match_score")
+        a["risks"] = c.read(d / "risks.yaml", [])
+        a["activity"] = max(
+            [a["created"]]
+            + [t["submitted"] for t in entries if t["application"] == a["id"]]
+            + [r["ended"] for r in a["rounds"]]
+        )
+    apps.sort(key=lambda a: a["activity"], reverse=True)
     return {
         "notes": notes,
+        "catalog": {k: [q["title"], q["category"]] for k, q in c.bank().items()},
         "apps": apps,
         "legacy": legacy,
         "stats": c.round_stats(apps),
@@ -116,10 +140,21 @@ def detail(a: str):
     }
 
 
+def table_classes(html):
+    return re.sub(
+        r'<(td|th) style="text-align:(right|center|left)">',
+        r'<\1 class="align-\2">',
+        html,
+    )
+
+
 @app.get("/api/question/{qid}")
 def question(qid: str):
     c.check(qid in c.bank(), "无效题号")
-    return c.practice.answers(c.bank()[qid]["path"])
+    return [
+        [heading, table_classes(html)]
+        for heading, html in c.practice.answers(c.bank()[qid]["path"])
+    ]
 
 
 @app.post("/api/current/{a}/{qid}")
@@ -134,6 +169,26 @@ def current(a: str, qid: str):
 def save(a: str, qid: str, body: Draft, submit: bool = False):
     with lock:
         return c.save(a, qid, body.model_dump(), submit)
+
+
+class ReportRenderer(c.practice.Offline):
+    def link(self, text, url, title=None):
+        if re.fullmatch(r"[./\w-]+\.(?:yaml|md)(?:#Q[0-9]+)?", url):
+            return f'<a href="{escape(url, quote=True)}">{text}</a>'
+        return super().link(text, url, title)
+
+
+class Document(BaseModel):
+    source: str = Field(max_length=500000)
+
+
+@app.post("/api/markdown")
+def markdown(doc: Document):
+    return table_classes(
+        mistune.create_markdown(
+            renderer=ReportRenderer(escape=True), plugins=["table", "strikethrough"]
+        )(doc.source)
+    )
 
 
 app.mount("/", StaticFiles(directory=Path(__file__).parent / "static", html=True))

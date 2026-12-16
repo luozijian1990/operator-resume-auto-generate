@@ -1,0 +1,10 @@
+answer: 先看 PodScheduled 和调度事件。资源不足就对比各节点的可分配量与已申请量；有选择器或污点约束就检查节点标签与容忍。扩容后要验证 Pod 是否进入 Ready。
+note: 补查 PVC 绑定和分区约束。
+grade: 2
+star: false
+assisted: false
+revision: 2
+id: 20261215210910572207-f85b73d5
+application: tide-sre
+question: 002-003-023
+submitted: '2026-12-13T09:45:00+08:00'

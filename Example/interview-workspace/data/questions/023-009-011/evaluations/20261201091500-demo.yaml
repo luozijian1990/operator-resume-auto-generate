@@ -1,0 +1,14 @@
+question: 023-009-011
+attempt: 20261201091500-demo
+scores:
+  accuracy: 16
+  coverage: 9
+  application: 9
+  boundaries: 7
+  expression: 6
+strengths: 识别到需要干预，尚未证明方案可行。
+evidence: 原答：“把故障区全部请求转到另一区。” 未核算副本预热速度与剩余区域容量。
+gaps: 未核算副本预热速度与剩余区域容量
+next: 在不扩大影响范围的前提下，补充一项现场验证和一项回退条件。
+score: 47
+reviewed: '2026-12-01T09:20:00+08:00'

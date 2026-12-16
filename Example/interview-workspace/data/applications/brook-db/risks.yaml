@@ -1,0 +1,6 @@
+- name: 旧主写入隔离
+  first:
+  - 1
+  - 1
+  next: null
+  state: 关键风险 · 切换前无法证明单写

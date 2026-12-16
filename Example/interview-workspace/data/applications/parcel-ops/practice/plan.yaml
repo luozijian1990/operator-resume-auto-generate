@@ -1,0 +1,47 @@
+version: 1
+id: parcel-ops
+company: 飞梭物流
+position: 稳定性工程师
+jd: 负责分拨高峰的调度链路稳定性。要求五年经验，掌握消息积压、慢请求、数据库连接与应急协同。必须能提出高峰容量预算。
+analysis: 复测慢请求链路和连接问题，再追问限流决策。
+categories:
+- name: 场景题
+  reason: 复测慢请求链路和连接问题，再追问限流决策。
+  questions:
+  - id: 023-001-002
+    priority: P0
+    path: 023-场景题/001-Linux_与系统/002-Load_90_但_CPU_仍空闲_.md
+  - id: 023-004-008
+    priority: P0
+    path: 023-场景题/004-网络与入口/008-CoreDNS_延迟导致全链路偶发超时_.md
+  - id: 023-004-028
+    priority: P0
+    path: 023-场景题/004-网络与入口/028-Nginx_504_与上游超时边界_.md
+  - id: 023-005-005
+    priority: P0
+    path: 023-场景题/005-MySQL/005-MySQL_连接数耗尽_.md
+  - id: 023-005-006
+    priority: P0
+    path: 023-场景题/005-MySQL/006-MySQL_主从延迟持续增长_.md
+  - id: 023-005-007
+    priority: P0
+    path: 023-场景题/005-MySQL/007-MySQL_故障切换后的数据丢失边界_.md
+  - id: 023-010-001
+    priority: P0
+    path: 023-场景题/010-综合故障与事故响应/001-事故中多个团队同时操作扩大故障_.md
+  - id: 023-001-009
+    priority: P1
+    path: 023-场景题/001-Linux_与系统/009-云盘_await_升高导致应用慢_.md
+  - id: 023-002-002
+    priority: P1
+    path: 023-场景题/002-消息中间件/002-Kafka_ISR_持续缩小与生产延迟_.md
+  - id: 023-002-004
+    priority: P1
+    path: 023-场景题/002-消息中间件/004-Kafka_磁盘满与_Retention_失效_.md
+  - id: 023-004-012
+    priority: P1
+    path: 023-场景题/004-网络与入口/012-conntrack_表满导致新连接丢失_.md
+  - id: 023-006-005
+    priority: P1
+    path: 023-场景题/006-Redis/005-AOF_Rewrite_撑满磁盘_.md
+created: '2026-11-16T08:40:00+08:00'

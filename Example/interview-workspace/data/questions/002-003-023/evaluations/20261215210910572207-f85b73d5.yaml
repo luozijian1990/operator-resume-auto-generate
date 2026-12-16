@@ -1,0 +1,14 @@
+question: 002-003-023
+attempt: 20261215210910572207-f85b73d5
+scores:
+  accuracy: 30
+  coverage: 14
+  application: 16
+  boundaries: 8
+  expression: 8
+evidence: “对比各节点的可分配量与已申请量”正确，把补查 PVC 写进笔记却没有纳入回答。
+strengths: 知道聚合利用率无法证明单节点可调度。
+gaps: 缺少存储拓扑和调度成功后仍未启动的分支。
+next: Pod 已分配节点仍 Pending 时，给出两条事件线索。
+score: 76
+reviewed: '2026-12-13T09:50:00+08:00'

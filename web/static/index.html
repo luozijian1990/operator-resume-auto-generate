@@ -2,25 +2,59 @@
 <html lang="zh-CN">
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>面试练习室</title>
+  <title>面试工作台</title>
   <link rel="stylesheet" href="/style.css" />
-  <header>
-    <div class="line">
-      <a href="#home" class="brand"
-        ><svg viewBox="0 0 32 32" width="31" aria-hidden="true">
-          <path fill="#a0e2c2" d="M1 26 14 3l5 9-8 14z" />
-          <path fill="#ffb070" d="m15 26 8-14 8 14z" /></svg
-        >面试练习室</a
-      >
-      <nav>
-        <a href="#home">岗位</a><a href="#history">回答记录</a
-        ><a href="#profile">能力趋势</a><a href="#reports">复盘</a>
-      </nav>
-      <button id="theme">深色</button>
+  <aside id="rail">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" width="30" aria-hidden="true">
+        <rect fill="#4058de" width="32" height="32" rx="9" />
+        <path
+          d="M8 10h16M8 16h10M8 22h6"
+          stroke="white"
+          stroke-width="3"
+          stroke-linecap="round"
+        /></svg
+      >面试工作台
     </div>
-  </header>
-  <div id="status" role="status"></div>
-  <main></main>
+    <button id="find">搜索工作台 <kbd>⌘ K</kbd></button>
+    <nav></nav>
+    <div class="bottom">
+      <button id="theme">深色</button><button id="help">快捷键</button>
+    </div>
+  </aside>
+  <div id="frame">
+    <header class="line">
+      <div class="row">
+        <button id="menu" aria-label="折叠导航">☰</button
+        ><span id="crumb"></span>
+      </div>
+      <span id="tools" class="row"></span>
+    </header>
+    <div id="status" role="status"></div>
+    <main></main>
+  </div>
+  <dialog id="lookup">
+    <div class="line">
+      <input
+        type="search"
+        id="query"
+        aria-label="全局搜索"
+        placeholder="搜索岗位、题库、回答、笔记、面试和报告"
+      /><button id="dismiss">关闭</button>
+    </div>
+    <div id="hits"></div>
+  </dialog>
+  <dialog id="keys">
+    <form method="dialog">
+      <button class="right">关闭</button>
+      <h2>键盘操作</h2>
+      <p>⌘ / Ctrl + K　全局搜索</p>
+      <p>← →　上一题或下一题</p>
+      <p>1 / 2 / 3　不会、模糊、已掌握</p>
+      <p>A　查看标准答案</p>
+      <p>Esc　关闭弹窗或退出专注</p>
+    </form>
+  </dialog>
   <dialog id="create">
     <form id="application">
       <h2>新增目标岗位</h2>
@@ -42,4 +76,9 @@
     </form>
   </dialog>
   <script src="/app.js"></script>
+  <script src="/views.js"></script>
+  <dialog id="drawer" aria-labelledby="drawerTitle"></dialog>
+  <script src="/timeline.js"></script>
+  <script src="/flow.js"></script>
+  <script src="/reader.js"></script>
 </html>

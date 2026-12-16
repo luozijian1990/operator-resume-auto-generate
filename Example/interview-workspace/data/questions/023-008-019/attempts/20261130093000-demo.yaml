@@ -1,0 +1,10 @@
+answer: 按标签、执行器占用和队列原因分组，确认资源是否被同一个流水线占满。
+note: 复测时注意：还要检查互斥锁和并发限制
+assisted: true
+revision: 1
+star: false
+grade: 3
+id: 20261130093000-demo
+submitted: '2026-11-30T09:30:00+08:00'
+application: loom-platform
+question: 023-008-019

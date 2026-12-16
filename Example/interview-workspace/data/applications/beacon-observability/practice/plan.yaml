@@ -1,0 +1,22 @@
+version: 1
+id: beacon-observability
+company: 栈灯云
+position: 可观测性平台工程师
+jd: '为多租户应用提供托管监控，值班范围包括 Prometheus 采集故障、内存异常与通知治理。
+
+  要求四年以上运维经验，能定位高基数问题，说明租户隔离与降级边界。具备大规模指标平台容量规划和自动化治理经验优先。'
+analysis: 上一岗位的采集排查缺少目标消失的证据，安排独立复测。增加指标基数与租户隔离场景，暂不重复已达标的发布题。
+categories:
+- name: Prometheus
+  reason: 重新回答采集异常，尤其注意目标消失。
+  questions:
+  - id: 016-004-008
+    priority: P0
+    path: 016-Prometheus/004-服务发现_Exporter_与接入实践/008-Target_down_或_Exporter_停止工作时如何排查和监控_.md
+- name: 场景题
+  reason: 租户突发流量不能拖垮其他团队的监控。
+  questions:
+  - id: 023-007-010
+    priority: P0
+    path: 023-场景题/007-可观测性/010-Prometheus_高基数导致_OOM_.md
+created: '2026-12-15T09:40:00+08:00'

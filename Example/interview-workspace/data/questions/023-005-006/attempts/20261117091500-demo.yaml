@@ -1,0 +1,10 @@
+answer: 先摘除慢副本，确认剩余容量。用复制位置区分接收慢和回放慢，按积压减少速度估算追平时间，回接前抽查订单。
+note: 复测时注意：需要观察追平后的稳定性
+assisted: false
+revision: 1
+star: false
+grade: 3
+id: 20261117091500-demo
+submitted: '2026-11-17T09:15:00+08:00'
+application: parcel-ops
+question: 023-005-006

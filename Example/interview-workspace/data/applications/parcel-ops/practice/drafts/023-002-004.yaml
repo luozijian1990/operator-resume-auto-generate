@@ -1,0 +1,8 @@
+answer: ''
+note: 复测时注意：未核对分区倾斜和消费者积压，可能提前丢失所需数据
+assisted: false
+revision: 1
+star: true
+grade: 3
+updated: '2026-11-19T09:00:00+08:00'
+note_updated: '2026-11-19T08:59:00+08:00'
