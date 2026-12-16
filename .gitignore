@@ -34,6 +34,9 @@ coaching/*
 coaching/*
 !coaching/SCHEMA.md
 
+# WorkBuddy 本地工作记忆（个人笔记，不入库；skills 软链入口保留入库）
+/.workbuddy/memory/
+
 # 本地刷题计划、岗位原文与完整题库备份
 /interview-practice/
 /.interview-backup/

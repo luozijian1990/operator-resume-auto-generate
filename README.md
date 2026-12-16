@@ -67,18 +67,18 @@
 
 | Skill | 什么时候用 | 主要产出 |
 | --- | --- | --- |
-| `resume-analyzer` | 已有简历，只分析优点与不足，或拆解参考简历写法 | 有原文依据的独立报告、优先补充事实；无需 JD、不改写 |
-| `resume-project-selector` | 有完整 JD，需要从真实项目素材中选择组合 | 项目组合、顺序与表达重点建议 |
-| `resume-generator` | 没有简历，需要从经历开始整理 | 技术演进、业务痛点两种视角的项目描述 |
-| `resume-optimizer` | 已有简历，明确需要优化改写或 JD 匹配诊断 | 诊断报告、用户确认后的优化版简历 |
-| `resume-humanizer` | 简历太模板化、太像 AI | 风险诊断、用户确认后的去 AI 版简历 |
-| `resume-project-questions` | 简历完成后自查项目，或已填好自查回答 | 四级 Markdown 双视角题单、逐题评分与准备度建议；不涉及 JD |
+| [`resume-analyzer`](skills/resume-analyzer/SKILL.md) | 已有简历，只分析优点与不足，或拆解参考简历写法 | 有原文依据的独立报告、优先补充事实；无需 JD、不改写 |
+| [`resume-project-selector`](skills/resume-project-selector/SKILL.md) | 有完整 JD，需要从真实项目素材中选择组合 | 项目组合、顺序与表达重点建议 |
+| [`resume-generator`](skills/resume-generator/SKILL.md) | 没有简历，需要从经历开始整理 | 技术演进、业务痛点两种视角的项目描述 |
+| [`resume-optimizer`](skills/resume-optimizer/SKILL.md) | 已有简历，明确需要优化改写或 JD 匹配诊断 | 诊断报告、用户确认后的优化版简历 |
+| [`resume-humanizer`](skills/resume-humanizer/SKILL.md) | 简历太模板化、太像 AI | 风险诊断、用户确认后的去 AI 版简历 |
+| [`resume-project-questions`](skills/resume-project-questions/SKILL.md) | 简历完成后自查项目，或已填好自查回答 | 四级 Markdown 双视角题单、逐题评分与准备度建议；不涉及 JD |
 | [`interview-practice`](skills/interview-practice/SKILL.md) | 根据 JD 选题，分专题备考 | 带原始 JD 的离线刷题页和 YAML 计划 |
 | [`interview-practice-review`](skills/interview-practice-review/SKILL.md) | 批改待评回答 | 分项评分、理解偏差与岗位练习报告 |
 | [`competency-profile`](skills/competency-profile/SKILL.md) | 查看长期变化 | 可追溯的能力档案和复测建议 |
-| `mock-interview` | 技术面、部门经理面、HR 面 | 单场演练或按申请连续面试、模拟晋级结论 |
-| `interview-answer-coach` | 某道回答讲不清、项目自查后需要训练，或复盘已有面试题 | 已覆盖/合理展开/真正缺失、30/90 秒表达版本、面试口语去模板化 |
-| `interview-summary` | 按岗位回顾各轮，或聚合多次面试 | 单轮、单岗位和跨岗位复盘 |
+| [`mock-interview`](skills/mock-interview/SKILL.md) | 技术面、部门经理面、HR 面 | 单场演练或按申请连续面试、模拟晋级结论 |
+| [`interview-answer-coach`](skills/interview-answer-coach/SKILL.md) | 某道回答讲不清、项目自查后需要训练，或复盘已有面试题 | 已覆盖/合理展开/真正缺失、30/90 秒表达版本、面试口语去模板化 |
+| [`interview-summary`](skills/interview-summary/SKILL.md) | 按岗位回顾各轮，或聚合多次面试 | 单轮、单岗位和跨岗位复盘 |
 
 ## 快速开始
 
@@ -323,10 +323,11 @@ operation-resume-auto-generate/
 ├── docs/                     # 流程图 Archify 源文件、SVG 与更新说明
 ├── .codex-plugin/plugin.json # Codex 插件入口，自动发现 skills/
 ├── .agent/skills/             # Gemini / Antigravity 入口
-└── .claude/skills/            # Claude 入口
+├── .claude/skills/            # Claude 入口
+└── .workbuddy/skills/         # WorkBuddy 项目级入口
 ```
 
-`skills/` 是唯一维护位置。Codex 插件从该目录发现 Skill；保留的 `.agent/skills/` 与 `.claude/skills/` 通过符号链接提供兼容入口。
+`skills/` 是唯一维护位置。Codex 插件从该目录发现 Skill；保留的 `.agent/skills/`、`.claude/skills/` 与 `.workbuddy/skills/` 通过符号链接提供兼容入口。
 
 ## AI 工具适配
 
@@ -335,6 +336,7 @@ operation-resume-auto-generate/
 | Claude Code / Claude.ai | `.claude/skills/` |
 | Codex | `.codex-plugin/plugin.json` → `skills/` |
 | Gemini / Antigravity | `.agent/skills/` |
+| WorkBuddy | `.workbuddy/skills/`（项目级，工作区内自动加载） |
 | 不支持 Skill 协议的工具 | 直接将 `skills/*/SKILL.md` 作为提示词使用 |
 
 仓库根目录中的 `resume-prompt.md` 和 `interview-prompt.md` 是早期单文件提示词，主要用于兼容不支持 Skill 协议的工具。新流程以 `skills/` 中的版本为准。
