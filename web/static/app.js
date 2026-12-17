@@ -304,7 +304,7 @@ async function show(id, submitted = null) {
               text(t.evaluation.next),
           )
           .join("")
-      : "尚无评分，提交后可用 $interview-practice-review 批改。"
+      : "尚无评分，提交后可用 $sre-interview-practice-review 批改。"
   }</section>
   </div></aside></div>`;
   $("answer").value = d.answer;
@@ -458,7 +458,7 @@ async function practice(id) {
     main.innerHTML +=
       '<section class="panel"><h2>下一步 · 生成练习</h2>复制给 AI 助手' +
       text(
-        "使用 $interview-practice 为已有岗位 " +
+        "使用 $sre-interview-practice 为已有岗位 " +
           app.id +
           " 按本地 JD 选题并挂载计划。",
       ) +

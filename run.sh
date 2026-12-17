@@ -12,7 +12,7 @@ if [ ! -x .venv/bin/python ]; then
 fi
 [ -x .venv/bin/python ] || { echo "需要 Python 3.10 或更新版本"; exit 1; }
 if ! .venv/bin/python -c 'import fastapi, uvicorn, yaml, mistune, httpx' 2>/dev/null ||
-   [ web/requirements.txt -nt .venv/.installed ] || [ skills/interview-practice/requirements.txt -nt .venv/.installed ]; then
+   [ web/requirements.txt -nt .venv/.installed ] || [ skills/sre-interview-practice/requirements.txt -nt .venv/.installed ]; then
   .venv/bin/python -m pip install -r web/requirements.txt
   touch .venv/.installed
 fi

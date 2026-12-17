@@ -1,0 +1,4 @@
+interface:
+  display_name: "刷题批改"
+  short_description: "批改新提交的原始回答，识别理解偏差并生成岗位练习报告"
+  default_prompt: "使用 $sre-interview-practice-review 批改尚未评分的回答。"

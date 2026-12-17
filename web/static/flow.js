@@ -135,7 +135,7 @@ function showFlow(a) {
             r.strengths +
             "\n\n" +
             r.focus
-        : allowed?"使用 $mock-interview 继续 " + a.id + " 第 " + n + " 轮":"可以继续查看岗位复盘，未参加的轮次不计入得分。",
+        : allowed?"使用 $sre-mock-interview 继续 " + a.id + " 第 " + n + " 轮":"可以继续查看岗位复盘，未参加的轮次不计入得分。",
     );
   });
   const reportNodes = [doc("summary.md", "岗位复盘", "根据已完成轮次复盘")];

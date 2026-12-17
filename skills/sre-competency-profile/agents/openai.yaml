@@ -1,0 +1,4 @@
+interface:
+  display_name: "个人能力档案"
+  short_description: "结合历史刷题与多轮面试证据，评估能力变化和下一步训练重点"
+  default_prompt: "使用 $sre-competency-profile 更新我的长期能力档案。"

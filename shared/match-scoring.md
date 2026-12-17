@@ -1,6 +1,6 @@
 # 简历-JD 匹配度评分契约
 
-本文件是 `mock-interview` 与 `resume-optimizer` 共用的 6 维匹配度评分来源。任何 skill 需要计算简历和 JD 的匹配度时，都引用本文件，不复制另一套规则。
+本文件是 `sre-mock-interview` 与 `sre-resume-optimizer` 共用的 6 维匹配度评分来源。任何 skill 需要计算简历和 JD 的匹配度时，都引用本文件，不复制另一套规则。
 
 ## 输入
 

@@ -4,8 +4,8 @@
 
 | 文件类型 | 命名 | 写入方 | 语义 |
 |---|---|---|---|
-| **记录文件** | `{YYYY-MM-DD}-{jd-slug}.md` | `mock-interview` | 一场面试的原始记录（front matter + 每题 Q&A）；**一旦 `status: completed` 即冻结，永不被其他 skill 改写** |
-| **聚合文件** | `{YYYY-MM-DD}-summary.md`（同名加 `-v2` / `-v3`） | `interview-summary` | 跨场聚合复盘（吃 N 个记录文件，输出 1 份能力画像 + 补课计划） |
+| **记录文件** | `{YYYY-MM-DD}-{jd-slug}.md` | `sre-mock-interview` | 一场面试的原始记录（front matter + 每题 Q&A）；**一旦 `status: completed` 即冻结，永不被其他 skill 改写** |
+| **聚合文件** | `{YYYY-MM-DD}-summary.md`（同名加 `-v2` / `-v3`） | `sre-interview-summary` | 跨场聚合复盘（吃 N 个记录文件，输出 1 份能力画像 + 补课计划） |
 
 未来任何写 `interviews/` 的 skill 都严格遵循本契约。**字段名是契约，不要随意改名；只能加新字段，不能改语义。**
 
@@ -13,7 +13,7 @@
 
 ---
 
-## 第一部分 · 记录文件 Schema（mock-interview 写）
+## 第一部分 · 记录文件 Schema（sre-mock-interview 写）
 
 ### 命名
 
@@ -52,19 +52,19 @@
 ## Q2 · ...
 ```
 
-**记录文件没有"面试总结"段**——总结一律由 interview-summary 写到独立的聚合文件，不回写记录文件。
+**记录文件没有"面试总结"段**——总结一律由 sre-interview-summary 写到独立的聚合文件，不回写记录文件。
 
 ### 可选的面试背景依据
 
 新记录可在正文标题后、Q1 前写 `## 面试背景依据`，保存检索日期、执行情况及未执行原因、来源标题与链接、材料日期、支持的事实或面经线索，以及推断和假设边界。此段是出题来源，不是候选人回答或面试总结；不计入题数、维度评分、层次通过率或能力证据。旧记录没有此段仍然有效，不补写已冻结记录，也不新增 front matter 字段。
 
-### Front Matter 字段（全部由 mock-interview 维护）
+### Front Matter 字段（全部由 sre-mock-interview 维护）
 
 | 字段 | 类型 | 说明 |
 |---|---|---|
 | `schema_version` | string | 固定为 `"v1"` |
 | `interview_id` | string | 与文件名一致（不含 `.md`），如 `2026-05-11-bytedance-sre-p6` |
-| `source` | string | `mock`（mock-interview 产出）/ `real`（未来 real-interview-import 产出）。当前默认 `mock` |
+| `source` | string | `mock`（sre-mock-interview 产出）/ `real`（未来 real-interview-import 产出）。当前默认 `mock` |
 | `date` | string (YYYY-MM-DD) | 面试日期 |
 | `jd_slug` | string | 公司+岗位+级别的 slug |
 | `jd_company` | string | 公司名 |
@@ -82,7 +82,7 @@
 | `status` | string | `in_progress` / `completed` / `aborted` |
 | `question_count` | int | 已记录的提问数，每题 +1 |
 
-**关键不变量**：以下字段一旦 `status: completed` 即冻结，interview-summary 不会回写任何分析字段（如 overall_score）到记录文件——分析字段都在聚合文件里。
+**关键不变量**：以下字段一旦 `status: completed` 即冻结，sre-interview-summary 不会回写任何分析字段（如 overall_score）到记录文件——分析字段都在聚合文件里。
 
 ### `match_breakdown` 结构
 
@@ -100,7 +100,7 @@ match_breakdown:
 
 `match_score` = 6 个 `score` 字段之和。
 
-### 阈值规则（mock-interview 启动时判定）
+### 阈值规则（sre-mock-interview 启动时判定）
 
 - `match_score ≥ 75`：`match_recommendation = "推荐"`，正常开始
 - `60 ≤ match_score < 75`：`match_recommendation = "可面试-需补强"`，展示报告后让用户确认
@@ -131,7 +131,7 @@ match_breakdown:
 **本题评分**：{1-5}/5（{简短理由，应体现层次表现，如 "L1 OK，L2 起卡，L3 断"}）
 ```
 
-**层次定义**（参考 mock-interview 钻孔式三层）：
+**层次定义**（参考 sre-mock-interview 钻孔式三层）：
 
 | 层 | 主题 | 考察意图 |
 |---|---|---|
@@ -150,7 +150,7 @@ match_breakdown:
 
 ---
 
-## 第二部分 · 聚合文件 Schema（interview-summary 写）
+## 第二部分 · 聚合文件 Schema（sre-interview-summary 写）
 
 ### 命名
 
@@ -267,8 +267,8 @@ match_breakdown:
 
 ### W1 · 工具选择
 
-- 记录文件实时追加题目：用 **Edit 工具**做末尾追加（mock-interview）
-- 聚合文件首次创建：用 **Write 工具**一次性写入完整文件（interview-summary）
+- 记录文件实时追加题目：用 **Edit 工具**做末尾追加（sre-mock-interview）
+- 聚合文件首次创建：用 **Write 工具**一次性写入完整文件（sre-interview-summary）
 - 写入失败先 Read 整文件取实际内容重试一次；二次失败立即停止并告知用户
 
 ### W2 · Front Matter 字段写入
@@ -279,8 +279,8 @@ match_breakdown:
 
 ### W3 · 文件边界
 
-- **记录文件只由 mock-interview（未来还有 real-interview-import）写**
-- **聚合文件只由 interview-summary 写**
+- **记录文件只由 sre-mock-interview（未来还有 real-interview-import）写**
+- **聚合文件只由 sre-interview-summary 写**
 - 任何 skill 都不得跨文件类型写入。聚合文件不再 append 到记录文件，记录文件不再被回填分析字段
 
 ### W4 · 记录文件冻结规则

@@ -16,7 +16,7 @@ import insights
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "skills/interview-practice/scripts"))
+sys.path.insert(0, str(ROOT / "skills/sre-interview-practice/scripts"))
 import practice
 
 DATA = Path(os.environ.get("TRAINING_DATA", ROOT / "data")).resolve()

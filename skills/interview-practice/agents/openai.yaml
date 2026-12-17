@@ -1,4 +1,0 @@
-interface:
-  display_name: "JD 面试刷题"
-  short_description: "根据岗位描述从运维题库选题，生成离线刷题页面与复习计划"
-  default_prompt: "请用 $interview-practice 根据我的 JD 生成分类刷题计划与离线 HTML。"

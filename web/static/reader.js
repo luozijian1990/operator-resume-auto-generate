@@ -354,14 +354,14 @@ async function reader(key, inline = false) {
   if (changed)
     $("copyUpdate").onclick = async (ev) => {
       const prompt = key.startsWith("profile/")
-        ? "使用 $competency-profile 更新能力档案"
+        ? "使用 $sre-competency-profile 更新能力档案"
         : key.startsWith("reports/")
-          ? "使用 $interview-summary 更新跨岗位复盘"
+          ? "使用 $sre-interview-summary 更新跨岗位复盘"
           : key.includes("/practice/")
-            ? "使用 $interview-practice-review 更新岗位 " +
+            ? "使用 $sre-interview-practice-review 更新岗位 " +
               applicationId +
               " 练习报告"
-            : "使用 $interview-summary 更新岗位 " + applicationId + " 复盘";
+            : "使用 $sre-interview-summary 更新岗位 " + applicationId + " 复盘";
       await navigator.clipboard.writeText(prompt);
       ev.target.textContent = "已复制";
     };

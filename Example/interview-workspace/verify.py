@@ -9,7 +9,7 @@ from statistics import mean
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / "web"))
-sys.path.insert(0, str(ROOT / "skills/resume-project-questions/scripts"))
+sys.path.insert(0, str(ROOT / "skills/sre-resume-project-questions/scripts"))
 import core
 from check_questionnaire import check
 

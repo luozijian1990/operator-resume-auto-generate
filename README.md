@@ -63,22 +63,22 @@
 
 流程图维护：[Archify 源文件](docs/job-search-workflow.workflow.json) · [自适应主题 SVG](docs/job-search-workflow.svg) · [更新说明](docs/workflow-diagram.md)。README 使用浅色、深色两份 SVG，更新时需一起导出。
 
-十二个 Skill 可以独立使用，也可以串成完整流程：
+十二个 Skill 统一使用 `sre-` 前缀，可以独立使用，也可以串成完整流程：
 
 | Skill | 什么时候用 | 主要产出 |
 | --- | --- | --- |
-| [`resume-analyzer`](skills/resume-analyzer/SKILL.md) | 已有简历，只分析优点与不足，或拆解参考简历写法 | 有原文依据的独立报告、优先补充事实；无需 JD、不改写 |
-| [`resume-project-selector`](skills/resume-project-selector/SKILL.md) | 有完整 JD，需要从真实项目素材中选择组合 | 项目组合、顺序与表达重点建议 |
-| [`resume-generator`](skills/resume-generator/SKILL.md) | 没有简历，需要从经历开始整理 | 技术演进、业务痛点两种视角的项目描述 |
-| [`resume-optimizer`](skills/resume-optimizer/SKILL.md) | 已有简历，明确需要优化改写或 JD 匹配诊断 | 诊断报告、用户确认后的优化版简历 |
-| [`resume-humanizer`](skills/resume-humanizer/SKILL.md) | 简历太模板化、太像 AI | 风险诊断、用户确认后的去 AI 版简历 |
-| [`resume-project-questions`](skills/resume-project-questions/SKILL.md) | 简历完成后自查项目，或已填好自查回答 | 四级 Markdown 双视角题单、逐题评分与准备度建议；不涉及 JD |
-| [`interview-practice`](skills/interview-practice/SKILL.md) | 根据 JD 选题，分专题备考 | 带原始 JD 的离线刷题页和 YAML 计划 |
-| [`interview-practice-review`](skills/interview-practice-review/SKILL.md) | 批改待评回答 | 分项评分、理解偏差与岗位练习报告 |
-| [`competency-profile`](skills/competency-profile/SKILL.md) | 查看长期变化 | 可追溯的能力档案和复测建议 |
-| [`mock-interview`](skills/mock-interview/SKILL.md) | 技术面、部门经理面、HR 面 | 单场演练或按申请连续面试、模拟晋级结论 |
-| [`interview-answer-coach`](skills/interview-answer-coach/SKILL.md) | 某道回答讲不清、项目自查后需要训练，或复盘已有面试题 | 已覆盖/合理展开/真正缺失、30/90 秒表达版本、面试口语去模板化 |
-| [`interview-summary`](skills/interview-summary/SKILL.md) | 按岗位回顾各轮，或聚合多次面试 | 单轮、单岗位和跨岗位复盘 |
+| [`sre-resume-analyzer`](skills/sre-resume-analyzer/SKILL.md) | 已有简历，只分析优点与不足，或拆解参考简历写法 | 有原文依据的独立报告、优先补充事实；无需 JD、不改写 |
+| [`sre-resume-project-selector`](skills/sre-resume-project-selector/SKILL.md) | 有完整 JD，需要从真实项目素材中选择组合 | 项目组合、顺序与表达重点建议 |
+| [`sre-resume-generator`](skills/sre-resume-generator/SKILL.md) | 没有简历，需要从经历开始整理 | 技术演进、业务痛点两种视角的项目描述 |
+| [`sre-resume-optimizer`](skills/sre-resume-optimizer/SKILL.md) | 已有简历，明确需要优化改写或 JD 匹配诊断 | 诊断报告、用户确认后的优化版简历 |
+| [`sre-resume-humanizer`](skills/sre-resume-humanizer/SKILL.md) | 简历太模板化、太像 AI | 风险诊断、用户确认后的去 AI 版简历 |
+| [`sre-resume-project-questions`](skills/sre-resume-project-questions/SKILL.md) | 简历完成后自查项目，或已填好自查回答 | 四级 Markdown 双视角题单、逐题评分与准备度建议；不涉及 JD |
+| [`sre-interview-practice`](skills/sre-interview-practice/SKILL.md) | 根据 JD 选题，分专题备考 | 带原始 JD 的离线刷题页和 YAML 计划 |
+| [`sre-interview-practice-review`](skills/sre-interview-practice-review/SKILL.md) | 批改待评回答 | 分项评分、理解偏差与岗位练习报告 |
+| [`sre-competency-profile`](skills/sre-competency-profile/SKILL.md) | 查看长期变化 | 可追溯的能力档案和复测建议 |
+| [`sre-mock-interview`](skills/sre-mock-interview/SKILL.md) | 技术面、部门经理面、HR 面 | 单场演练或按申请连续面试、模拟晋级结论 |
+| [`sre-interview-answer-coach`](skills/sre-interview-answer-coach/SKILL.md) | 某道回答讲不清、项目自查后需要训练，或复盘已有面试题 | 已覆盖/合理展开/真正缺失、30/90 秒表达版本、面试口语去模板化 |
+| [`sre-interview-summary`](skills/sre-interview-summary/SKILL.md) | 按岗位回顾各轮，或聚合多次面试 | 单轮、单岗位和跨岗位复盘 |
 
 ## 快速开始
 
@@ -87,10 +87,10 @@
 在完整仓库根目录运行 `./run.sh`。首次自动选择 Python 3.10+，在项目内创建 `.venv` 并安装依赖，之后复用。可用 `PYTHON=python3.12 ./run.sh` 指定解释器。默认自动打开 [本地页面](http://127.0.0.1:8765)，可用 `./run.sh --no-browser --port 8766` 换端口。Ctrl+C 停止服务。仅安装依赖用 `./run.sh --setup`。
 
 1. 点“新增岗位”，粘贴完整 JD。真实流程按技术、经理、HR 顺序晋级，专项训练允许跳轮。已有离线计划可从首页导入；只导入计划，不读取浏览器中的旧自评或笔记。
-2. 复制页面提供的岗位 ID，在 AI 助手中说“使用 $interview-practice 为已有岗位 <ID> 选 30 道题并挂载计划”。也可直接给 Skill 一份新 JD，自动生成申请。刷新页面开始练习。
+2. 复制页面提供的岗位 ID，在 AI 助手中说“使用 $sre-interview-practice 为已有岗位 <ID> 选 30 道题并挂载计划”。也可直接给 Skill 一份新 JD，自动生成申请。刷新页面开始练习。
 3. 在中间作答，右侧切换参考答案、历史回答、笔记和 AI 评价。窄屏下入口固定在题目上方。只看折叠目录不影响独立作答。查看参考正文、历史原答、已有笔记或评分内容会标记为参考后作答。等待“已保存到本地”后可切题，提交后原答冻结，笔记保留。
-4. 在助手中说“使用 $interview-practice-review 批改岗位 <ID> 的待评回答”，随后刷新查看分数。用“$mock-interview 对岗位 <ID> 开始一面，使用我指定的简历”，下次可继续二面或 HR 面。只使用模拟判断。
-5. 用“$interview-summary 复盘岗位 <ID>”或“$interview-summary 对比历史各轮表现”，再用“$competency-profile 更新我的能力档案”。刷新后在能力档案与面试复盘页查看。
+4. 在助手中说“使用 $sre-interview-practice-review 批改岗位 <ID> 的待评回答”，随后刷新查看分数。用“$sre-mock-interview 对岗位 <ID> 开始一面，使用我指定的简历”，下次可继续二面或 HR 面。只使用模拟判断。
+5. 用“$sre-interview-summary 复盘岗位 <ID>”或“$sre-interview-summary 对比历史各轮表现”，再用“$sre-competency-profile 更新我的能力档案”。刷新后在能力档案与面试复盘页查看。
 
 网页不自动调用模型。运行 Skill 时由所用 AI 工具读取必要材料。浏览器版数据写入 `data/`，本机明文保存，无登录，适用于可信单人环境。备份时同时保留题库、data、原有 interviews 和离线计划。数据布局见[训练契约](shared/training.md)。验证命令为 `.venv/bin/python -m unittest discover -s web -v`。
 
@@ -106,7 +106,7 @@
 
 ### 按 JD 离线刷题
 
-在完整仓库中使用 [interview-practice](skills/interview-practice/SKILL.md)，例如“根据下面的 JD，从题库选 30 道题，重点练 Kubernetes 调度和告警降噪”，随后贴上 JD。Skill 从[题库索引](interview-markdown/index.md)选题并生成 `interview-practice/<计划 ID>/plan.yaml` 和 `index.html`。首次生成需要 Python 3、PyYAML 和 Mistune。
+在完整仓库中使用 [sre-interview-practice](skills/sre-interview-practice/SKILL.md)，例如“根据下面的 JD，从题库选 30 道题，重点练 Kubernetes 调度和告警降噪”，随后贴上 JD。Skill 从[题库索引](interview-markdown/index.md)选题并生成 `interview-practice/<计划 ID>/plan.yaml` 和 `index.html`。首次生成需要 Python 3、PyYAML 和 Mistune。
 
 双击 HTML 即可练习。用左右键切题，A 展开或收起标准答案，1、2、3 分别标记不会、模糊、已掌握，再按一次取消。进度与笔记保存在当前浏览器，移动文件前先导出 JSON。JD 原文内嵌在页面中，请妥善保管。
 
@@ -115,7 +115,7 @@
 只想分析已有简历时：
 
 ```text
-使用 resume-analyzer 分析 resumes/my-resume.md。
+使用 sre-resume-analyzer 分析 resumes/my-resume.md。
 指出值得保留的优点、优先处理的不足，并引用原文说明原因和补充方向。
 不结合 JD，不改写简历。
 ```
@@ -139,26 +139,26 @@
 想先检查自己能否讲清简历项目时：
 
 ```text
-使用 resume-project-questions，基于 resumes/my-resume.md 的项目明细出题，不结合 JD。
+使用 sre-resume-project-questions，基于 resumes/my-resume.md 的项目明细出题，不结合 JD。
 每个项目业务、技术视角各 15 题，输出四级 Markdown，留出回答位置。
 ```
 
 填写后继续：
 
 ```text
-使用 resume-project-questions，评估我填写的 resumes/project-prep/项目问题.md。
+使用 sre-resume-project-questions，评估我填写的 resumes/project-prep/项目问题.md。
 原简历是 resumes/my-resume.md。请逐题评分，生成独立报告，建议我是否可以进入 JD 模拟面试。
 ```
 
 某题需要帮助时：
 
 ```text
-使用 interview-answer-coach，辅导 resumes/project-prep/项目问题.md 中
+使用 sre-interview-answer-coach，辅导 resumes/project-prep/项目问题.md 中
 “项目原名 / 技术视角 / 第 3 题”，原简历是 resumes/my-resume.md。
 读取题目和我的完整回答，判断是没讲清、需要补课还是事实待澄清，再给训练建议。
 ```
 
-训练后用自己的话重新回答，保留旧回答，并将新版题单交给 `resume-project-questions` 重新评估。coach 的推荐版本不会直接计入评分。
+训练后用自己的话重新回答，保留旧回答，并将新版题单交给 `sre-resume-project-questions` 重新评估。coach 的推荐版本不会直接计入评分。
 
 想直接练面试时：
 
@@ -181,22 +181,22 @@
 ### 3. 继续下一环
 
 ```text
-已有简历 → resume-analyzer → 优点与不足报告（可独立结束）
+已有简历 → sre-resume-analyzer → 优点与不足报告（可独立结束）
                                   ↓ 用户选择优化
-resume-generator / resume-optimizer
+sre-resume-generator / sre-resume-optimizer
                  ↓
-       [resume-humanizer]
+       [sre-resume-humanizer]
                  ↓
-   [resume-project-questions]
+   [sre-resume-project-questions]
       出题 → 填写 → 回答评估
-                 ↔ [interview-answer-coach]
+                 ↔ [sre-interview-answer-coach]
                     选题诊断与训练；用户重答后回到自查评估
                  ↓
-          mock-interview × N
+          sre-mock-interview × N
                  ↓
        ┌─────────┴─────────┐
        ↓                   ↓
-[interview-answer-coach]  interview-summary
+[sre-interview-answer-coach]  sre-interview-summary
        ↓                   ↓
    表达训练              能力补课
        └─────────┬─────────┘
@@ -204,9 +204,9 @@ resume-generator / resume-optimizer
         补课后再次模拟面试
 ```
 
-`resume-project-questions` 是可选的项目自查环节，不要求 JD；准备度建议不构成模拟面试的强制门槛，也不替代 JD 匹配度评分。题单、用户回答及独立评估报告保存在 `resumes/project-prep/`，不会写入模拟面试记录。
+`sre-resume-project-questions` 是可选的项目自查环节，不要求 JD；准备度建议不构成模拟面试的强制门槛，也不替代 JD 匹配度评分。题单、用户回答及独立评估报告保存在 `resumes/project-prep/`，不会写入模拟面试记录。
 
-`interview-answer-coach` 是可选的单题纵向复盘，也可以接在项目自查评估之后，按核心问题和具体缺口选题。它从原题单读取完整回答，评估报告只辅助定位；表达压缩可展开，知识或实操缺口需补课练习，事实矛盾先核实。内置的面试口语检查减少客套开场、空泛总结和机械三段式，保留技术细节、职责边界和事实证据。它不是 `interview-summary` 的前置条件；两者都可以直接读取 `interviews/`。`interview-summary` 可以单独复盘一个岗位，旧版跨场聚合需要至少两场已完成的面试。
+`sre-interview-answer-coach` 是可选的单题纵向复盘，也可以接在项目自查评估之后，按核心问题和具体缺口选题。它从原题单读取完整回答，评估报告只辅助定位；表达压缩可展开，知识或实操缺口需补课练习，事实矛盾先核实。内置的面试口语检查减少客套开场、空泛总结和机械三段式，保留技术细节、职责边界和事实证据。它不是 `sre-interview-summary` 的前置条件；两者都可以直接读取 `interviews/`。`sre-interview-summary` 可以单独复盘一个岗位，旧版跨场聚合需要至少两场已完成的面试。
 
 ## 产出示例
 
@@ -241,14 +241,14 @@ resume-generator / resume-optimizer
 
 ### 先了解简历写得怎样
 
-`resume-analyzer` 同时分析优点与不足，每项引用原文说明依据。STAR 用于检查背景、目标、行动与结果的联系，不要求每条四段式或所有成果都带数字。报告区分明确问题、证据不足与待核实事项；“简历未体现”不等于“候选人不会”。报告本身即完整产出，不自动进入改写、项目自查或面试。
+`sre-resume-analyzer` 同时分析优点与不足，每项引用原文说明依据。STAR 用于检查背景、目标、行动与结果的联系，不要求每条四段式或所有成果都带数字。报告区分明确问题、证据不足与待核实事项；“简历未体现”不等于“候选人不会”。报告本身即完整产出，不自动进入改写、项目自查或面试。
 
 ### 先检查能否讲清自己的项目
 
-`resume-project-questions` 不引入 JD，依据项目背景、职责、实施和成果生成业务、技术双视角问题。仅列在技术栈中、项目明细没有展开的工具不单独出题；默认每视角 15 题，材料不足时补充信息或减少题数。
+`sre-resume-project-questions` 不引入 JD，依据项目背景、职责、实施和成果生成业务、技术双视角问题。仅列在技术栈中、项目明细没有展开的工具不单独出题；默认每视角 15 题，材料不足时补充信息或减少题数。
 
 题单使用“清单 → 项目 → 视角 → 问题”四级 Markdown，每题下方留出回答位置。填写后生成独立评估报告，区分已评分、未回答、待澄清和题目不适用，并结合核心问题给出准备度建议。该建议不等于 JD 匹配度，也不会自动启动或阻止模拟面试。
-如果回答主要是表达压缩或模板化，可以把指定题目交给 `interview-answer-coach`；它只重排和展开已有内容，不补造经历。
+如果回答主要是表达压缩或模板化，可以把指定题目交给 `sre-interview-answer-coach`；它只重排和展开已有内容，不补造经历。
 
 ### 用多场数据识别真正的短板
 
@@ -256,7 +256,7 @@ resume-generator / resume-optimizer
 
 ### 用 L1 / L2 / L3 判断能力深度
 
-`mock-interview` 按三层逐步追问：
+`sre-mock-interview` 按三层逐步追问：
 
 | 层级 | 关注点 | 判断内容 |
 | --- | --- | --- |
@@ -272,7 +272,7 @@ resume-generator / resume-optimizer
 
 ### 统一匹配度与数据契约
 
-`resume-optimizer` 和 `mock-interview` 共用 [简历-JD 匹配度评分契约](shared/match-scoring.md)，避免不同 Skill 使用不同口径。面试记录与跨场总结则统一遵循 [面试数据契约](interviews/SCHEMA.md)，确保历史数据可以持续聚合。
+`sre-resume-optimizer` 和 `sre-mock-interview` 共用 [简历-JD 匹配度评分契约](shared/match-scoring.md)，避免不同 Skill 使用不同口径。面试记录与跨场总结则统一遵循 [面试数据契约](interviews/SCHEMA.md)，确保历史数据可以持续聚合。
 
 ## 真实性与隐私边界
 
@@ -292,18 +292,18 @@ resume-generator / resume-optimizer
 ```text
 operation-resume-auto-generate/
 ├── skills/                    # 十二个 Skill 的唯一维护目录
-│   ├── resume-analyzer/
-│   ├── resume-project-selector/
-│   ├── resume-generator/
-│   ├── resume-optimizer/
-│   ├── resume-humanizer/
-│   ├── resume-project-questions/
-│   ├── competency-profile/
-│   ├── interview-practice-review/
-│   ├── interview-practice/
-│   ├── mock-interview/
-│   ├── interview-answer-coach/
-│   └── interview-summary/
+│   ├── sre-resume-analyzer/
+│   ├── sre-resume-project-selector/
+│   ├── sre-resume-generator/
+│   ├── sre-resume-optimizer/
+│   ├── sre-resume-humanizer/
+│   ├── sre-resume-project-questions/
+│   ├── sre-competency-profile/
+│   ├── sre-interview-practice-review/
+│   ├── sre-interview-practice/
+│   ├── sre-mock-interview/
+│   ├── sre-interview-answer-coach/
+│   └── sre-interview-summary/
 ├── web/                       # 本地服务、页面、训练数据工具和测试
 ├── data/                      # 本地私有训练记录，Git 忽略
 ├── run.sh                     # 创建项目虚拟环境并启动
