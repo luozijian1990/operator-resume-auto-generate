@@ -23,6 +23,12 @@
 ./Example/interview-workspace/preview.sh
 ```
 
+Windows CMD / PowerShell 使用：
+
+```bat
+.\Example\interview-workspace\preview.bat
+```
+
 示例固定以 **2026 年 12 月 16 日** 为观察日。时间为虚构教学安排，保留原提交 ID 用于关联，以记录内的事件时间为准。近 30 天默认展示 27 次提交，切到全部可查 42 次。可对照 [11 月档案](data/profile/能力档案-2026-11-25.md) 查看随后新增的证据。
 
 [打开岗位流程图](http://127.0.0.1:8766/#report/tide-sre) · [回答时间与分页](http://127.0.0.1:8766/#history) · [历史快照](http://127.0.0.1:8766/#profile)
@@ -42,6 +48,13 @@
 ```sh
 ./run.sh --setup
 .venv/bin/python Example/interview-workspace/verify.py
+```
+
+Windows CMD / PowerShell 使用：
+
+```bat
+.\run.bat --setup
+.\.venv\Scripts\python.exe Example\interview-workspace\verify.py
 ```
 
 验证脚本对照投递版、自查题单、原答和评分表，在临时目录重放专项提交、按已有分项重新计分并逐轮验证晋级，再检查跨岗位统计与档案。它不调用模型重新回答或重新做主观评分。

@@ -1,6 +1,6 @@
 # 示例入口
 
-**先读 [林舟 × 潮汐集市高级 SRE · 完整申请](interview-workspace/data/applications/tide-sre/workflow.md)**。从原始简历开始，跟同一个人完成一次岗位准备、三轮面试和复盘。想直接操作，在仓库根目录执行 `./Example/interview-workspace/preview.sh`，打开[四阶段工作台](http://127.0.0.1:8766/#read/applications%2Ftide-sre%2Fworkflow.md)。
+**先读 [林舟 × 潮汐集市高级 SRE · 完整申请](interview-workspace/data/applications/tide-sre/workflow.md)**。从原始简历开始，跟同一个人完成一次岗位准备、三轮面试和复盘。想直接操作，在仓库根目录执行 `./Example/interview-workspace/preview.sh`（Windows 使用 `.\Example\interview-workspace\preview.bat`），打开[四阶段工作台](http://127.0.0.1:8766/#read/applications%2Ftide-sre%2Fworkflow.md)。
 
 ## 一份申请，四个阶段
 

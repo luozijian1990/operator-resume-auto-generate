@@ -33,7 +33,7 @@
 
 ## 看一次完整训练
 
-示例有 5 份申请、42 次专项提交和 8 轮模拟面试。主线另含 60 道书面自查。运行 `./Example/interview-workspace/preview.sh` 后打开[流程图](http://127.0.0.1:8766/#report/tide-sre)，在临时副本中体验。点击下图可看原图。
+示例有 5 份申请、42 次专项提交和 8 轮模拟面试。主线另含 60 道书面自查。运行 `./Example/interview-workspace/preview.sh`（Windows 使用 `.\Example\interview-workspace\preview.bat`）后打开[流程图](http://127.0.0.1:8766/#report/tide-sre)，在临时副本中体验。点击下图可看原图。
 
 | 四阶段求职流程 | 节点摘要与详情 |
 |---|---|
@@ -84,7 +84,7 @@
 
 ### 本地面试练习室
 
-在完整仓库根目录运行 `./run.sh`。首次自动选择 Python 3.10+，在项目内创建 `.venv` 并安装依赖，之后复用。可用 `PYTHON=python3.12 ./run.sh` 指定解释器。默认自动打开 [本地页面](http://127.0.0.1:8765)，可用 `./run.sh --no-browser --port 8766` 换端口。Ctrl+C 停止服务。仅安装依赖用 `./run.sh --setup`。
+在完整仓库根目录运行 `./run.sh`（macOS / Linux）或 `.\run.bat`（Windows CMD / PowerShell）。首次自动选择 Python 3.10+，在项目内创建 `.venv` 并安装依赖，之后复用。可用 `PYTHON=python3.12 ./run.sh` 指定解释器；Windows 可在 CMD 中先执行 `set "PYTHON=C:\Python312\python.exe"`，或在 PowerShell 中执行 `$env:PYTHON='C:\Python312\python.exe'`。默认自动打开 [本地页面](http://127.0.0.1:8765)，可用 `./run.sh --no-browser --port 8766` 换端口。Ctrl+C 停止服务。仅安装依赖用 `./run.sh --setup`。Windows 使用相同参数，例如 `.\run.bat --no-browser --port 8766` 或 `.\run.bat --setup`。
 
 1. 点“新增岗位”，粘贴完整 JD。真实流程按技术、经理、HR 顺序晋级，专项训练允许跳轮。已有离线计划可从首页导入；只导入计划，不读取浏览器中的旧自评或笔记。
 2. 复制页面提供的岗位 ID，在 AI 助手中说“使用 $sre-interview-practice 为已有岗位 <ID> 选 30 道题并挂载计划”。也可直接给 Skill 一份新 JD，自动生成申请。刷新页面开始练习。
@@ -307,6 +307,7 @@ operation-resume-auto-generate/
 ├── web/                       # 本地服务、页面、训练数据工具和测试
 ├── data/                      # 本地私有训练记录，Git 忽略
 ├── run.sh                     # 创建项目虚拟环境并启动
+├── run.bat                    # Windows 环境安装与启动
 ├── interview-markdown/        # 题库与 index.md
 ├── interview-practice/        # 本地计划与离线页面，Git 忽略
 ├── Project-Skills/            # 44 个运维能力分级模型
