@@ -1,7 +1,13 @@
 "use strict";
 const links = [
-  ["home", "概览", "M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"],
+  ["career", "求职概览", "M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"],
   ["market", "招聘分析", "M12 2 22 9 18 21H6L2 9z M12 2v10l6 9 M12 12 2 9 M12 12l10-3 M12 12l-6 9", "求职"],
+  ["trends","批次与投递","M3 20h18 M5 17v-6 M12 17V4 M19 17V8"],
+  ["preferences","求职画像","M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M4 21a8 7 0 0 1 16 0","个人资料"],
+  ["projects","项目素材库","M3 6h7l2 2h9v12H3z M3 11h18"],
+  ["resumes","简历管理","M5 3h14v18H5z M8 8h8 M8 12h8 M8 16h5"],
+  ["growth","能力差距","M3 18l6-9 5 4 7-10 M4 21h17"],
+  ["home","练习概览","M3 12 12 4l9 8 M5 11v10h14V11","面试"],
   ["jobs", "岗位管理", "M3 7h18v13H3z M8 7V4h8v3 M3 12h18 M12 11v3"],
   ["interviews", "面试记录", "M3 4h18v13H9l-5 4v-4H3z M7 9h10 M7 13h6"],
   ["plans", "刷题计划", "M5 4h14v17H5z M9 2h6v4H9z M9 11h6 M9 15h6", "训练"],
@@ -193,7 +199,7 @@ function home() {
       )
       .join("") +
     (a
-      ? `<div class="duo"><section class="continue"><div class="row">${icon(links[3][2])} 继续练习 <small> /　${e(a.company)} · ${e(a.position)}</small></div><h2>${e(qname(q))}</h2><div class="line"><span>${pct(count(a), a.total)}</span>${btn("继续练习 →", "app/" + a.id + "/" + q)}</div></section><section><h2>待处理</h2>${todo("等待批改", data.pending, "history/pending")}${todo("独立作答低于 80 分", data.weakTotal, "errors")}${todo("可继续面试", next.length, next.length === 1 ? "report/" + next[0] : "interviews")}</section></div>`
+      ? `<div class="duo"><section class="continue"><div class="row">${icon(links.find(x=>x[0]==="plans")[2])} 继续练习 <small> /　${e(a.company)} · ${e(a.position)}</small></div><h2>${e(qname(q))}</h2><div class="line"><span>${pct(count(a), a.total)}</span>${btn("继续练习 →", "app/" + a.id + "/" + q)}</div></section><section><h2>待处理</h2>${todo("等待批改", data.pending, "history/pending")}${todo("独立作答低于 80 分", data.weakTotal, "errors")}${todo("可继续面试", next.length, next.length === 1 ? "report/" + next[0] : "interviews")}</section></div>`
       : '<section class="continue"><h2>添加第一份岗位描述</h2><p>保存 JD 后，用岗位 ID 生成专属题单。也可以从已有计划导入。</p></section>') +
     heading("近期岗位", link("jobs", "全部岗位 →")) +
     listJobs(data.apps.slice(0, 5)) +

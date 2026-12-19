@@ -129,3 +129,9 @@ Windows CMD / PowerShell 使用：
 <img src="screenshots/flow-mobile.png" width="390" alt="手机上的岗位流程">
 
 <img src="screenshots/mobile.png" width="390" alt="手机宽度下分行排列的复测记录">
+
+## 从求职概览开始
+
+预览器调用 [career_demo.py](career_demo.py)，读取林舟的五段虚构素材所对应的录入示范。发布记录和大促预演合并，集群规模作为背景。另保留采集检查项目和标签清理草稿。演示中的上海与岗位方向偏好为教学设定，不是用户意愿。打开 [求职概览](http://127.0.0.1:8766/#career) 查看基础版与可观测性方向版。预览的资料和状态在退出时丢弃。
+
+如有本地私有的 shanghai-ops 分析，可按 [分析说明](../../shared/recruiting/workflow.md) 显式加载。此时额外生成两个目标岗位版本。公开示例不包含私有招聘数据。

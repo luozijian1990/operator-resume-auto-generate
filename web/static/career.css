@@ -1,0 +1,255 @@
+#career {
+  display: grid;
+  gap: 16px;
+}
+#cv-body {
+  min-width: 0;
+}
+.cv-card,
+.cv-form,
+.cv-hero {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 22px;
+  margin: 14px 0;
+  min-width: 0;
+}
+.cv-card p,
+.cv-hero p {
+  margin: 10px 0;
+}
+.cv-hero {
+  background: var(--light);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  border: none;
+  padding: 26px;
+}
+.cv-hero h2 {
+  margin-top: 8px;
+  font-size: 24px;
+}
+.cv-grid,
+.cv-form,
+.cv-split,
+.cv-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.cv-stats {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 18px;
+}
+.cv-stats a {
+  padding: 14px 18px;
+  background: var(--soft);
+  border-radius: 10px;
+  font-size: 14px;
+}
+.cv-stats b {
+  display: block;
+  font-size: 28px;
+  color: var(--ink);
+}
+.cv-grid .cv-card {
+  margin-bottom: 0;
+}
+.cv-card h2 {
+  margin-bottom: 16px;
+}
+.cv-card h3 {
+  font-size: 17px;
+}
+.cv-split {
+  grid-template-columns: minmax(175px, 26%) minmax(0, 1fr);
+  margin: 20px 0;
+  gap: 25px;
+}
+.cv-split > div:first-child a {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+.cv-split > div:first-child a.active {
+  background: var(--light);
+  color: var(--blue);
+}
+.cv-split .text {
+  padding: 12px 0;
+  line-height: 1.95;
+}
+.cv-form label,
+.cv-form legend,
+#career .row label {
+  font-size: 14px;
+  color: var(--muted);
+}
+.cv-form :is(input:not([type="checkbox"]), select, textarea),
+#career .row select {
+  display: block;
+  width: 100%;
+  margin: 7px 0 0;
+  color: var(--ink);
+}
+#career .row label {
+  max-width: 100%;
+  min-width: 0;
+}
+.cv-form label,
+#career .row label {
+  margin: 0;
+}
+.cv-form fieldset {
+  margin: 0;
+  container-type: inline-size;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  min-width: 0;
+}
+.cv-form .wide {
+  grid-column: 1/-1;
+}
+.cv-form .cv-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  cursor: pointer;
+  color: var(--ink);
+}
+.cv-check input[type="checkbox"] {
+  margin: 0;
+  padding: 0;
+  accent-color: var(--blue);
+  cursor: pointer;
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+#career .row {
+  gap: 12px;
+}
+#career .cv-form fieldset .row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px 12px;
+}
+#career .cv-form fieldset .cv-check {
+  color: var(--ink);
+}
+@container (max-width: 535px) {
+  #career .cv-form fieldset .row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 8px;
+  }
+}
+@container (max-width: 205px) {
+  #career .cv-form fieldset .row {
+    grid-template-columns: 1fr;
+  }
+}
+#career details {
+  margin-top: 12px;
+}
+#career .text {
+  white-space: pre-wrap;
+}
+#career button {
+  align-self: end;
+}
+#rail {
+  padding-top: 14px;
+}
+#rail .brand {
+  padding-bottom: 14px;
+}
+#rail nav small {
+  margin-top: 12px;
+}
+#rail nav a {
+  padding: 7px 10px;
+}
+@media (max-width: 720px) {
+  .cv-grid,
+  .cv-form,
+  .cv-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cv-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .cv-card,
+  .cv-hero,
+  .cv-form {
+    padding: 15px;
+  }
+  .cv-grid {
+    gap: 0;
+  }
+}
+#cv-paper {
+  margin: 16px 0 22px;
+  padding: clamp(16px, 3vw, 38px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-size: 15px;
+  line-height: 1.85;
+  background: var(--paper);
+}
+#cv-paper h1 {
+  font-size: 24px;
+  letter-spacing: 0;
+}
+#cv-paper h2 {
+  font-size: 17px;
+  color: var(--blue);
+  margin: 24px 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+}
+#cv-paper h3 {
+  margin-top: 18px;
+  font-size: 16px;
+}
+#cv-paper ul {
+  margin: 8px 0;
+  padding-left: 1.25em;
+}
+#cv-paper li {
+  margin: 4px 0;
+}
+#cv-paper li::marker {
+  color: var(--blue);
+}
+@media print {
+  body:has(#cv-paper) #career > :not(#cv-body),
+  body:has(#cv-paper) #cv-body > :not(.cv-split),
+  body:has(#cv-paper) .cv-split > div:first-child,
+  body:has(#cv-paper) .cv-split > div:last-child > :not(#cv-paper) {
+    display: none !important;
+  }
+  #career:has(#cv-paper),
+  #career .cv-split {
+    display: block;
+    margin: 0;
+  }
+  #cv-paper {
+    border: none;
+    padding: 0;
+    background: white;
+    color: black;
+    font-size: 11pt;
+  }
+  #cv-paper h2,
+  #cv-paper h3 {
+    break-after: avoid;
+  }
+}

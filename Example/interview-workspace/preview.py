@@ -31,5 +31,7 @@ with tempfile.TemporaryDirectory(prefix="interview-example-") as temp:
             dest = core.DATA / "recruiting" / report.parent.name
             dest.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(report, dest / report.name)
+    import career_demo
+    career_demo.seed()
     print(f"示例预览 http://127.0.0.1:{args.port}  ·  Ctrl+C 退出", flush=True)
     uvicorn.run(server.app, host="127.0.0.1", port=args.port, proxy_headers=False)

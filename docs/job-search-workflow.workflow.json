@@ -2,220 +2,153 @@
   "schema_version": 2,
   "diagram_type": "workflow",
   "meta": {
-    "title": "运维 / SRE 求职训练闭环",
+    "title": "从市场研究到面试验证",
     "locale": "zh-CN",
-    "quality_profile": "showcase",
-    "legend": {
-      "mode": "hidden"
-    }
+    "quality_profile": "showcase"
   },
   "lanes": [
     {
-      "id": "analysis_stage",
-      "label": "已有简历 · 独立分析（无 JD）"
+      "id": "lane0",
+      "label": "求职方向"
     },
     {
-      "id": "resume_stage",
-      "label": "简历与项目准备"
+      "id": "lane1",
+      "label": "经历与简历"
     },
     {
-      "id": "interview_stage",
-      "label": "模拟面试与原始记录"
-    },
-    {
-      "id": "review_stage",
-      "label": "表达训练与能力补课"
-    },
-    {
-      "id": "repeat_stage",
-      "label": "再次面试验证"
+      "id": "lane2",
+      "label": "投递与成长"
     }
   ],
   "mainPath": [
-    "resume_work",
-    "humanize_work",
-    "project_check",
-    "jd_mock",
-    "raw_records",
-    "cross_review",
-    "study_work",
-    "repeat_mock"
+    "market",
+    "goal",
+    "inventory",
+    "resume",
+    "target",
+    "interview"
   ],
   "nodes": [
     {
-      "id": "resume_analyze",
-      "lane": "analysis_stage",
+      "id": "market",
+      "lane": "lane0",
       "col": 0,
-      "type": "backend",
-      "label": "简历分析",
-      "sublabel": "只分析，不改写",
-      "width": 185
+      "label": "市场认知",
+      "sublabel": "多来源岗位样本",
+      "type": "external",
+      "width": 176
     },
     {
-      "id": "analysis_report",
-      "lane": "analysis_stage",
+      "id": "goal",
+      "lane": "lane0",
       "col": 1,
+      "label": "求职画像",
+      "sublabel": "目标与硬性限制",
       "type": "frontend",
-      "label": "优点与不足报告",
-      "sublabel": "原文依据 · 补充方向 · 可结束",
-      "width": 185
+      "width": 176
     },
     {
-      "id": "resume_work",
-      "lane": "resume_stage",
-      "col": 0,
-      "type": "backend",
-      "label": "简历生成 / 优化",
-      "sublabel": "整理真实经历与项目",
-      "width": 185
-    },
-    {
-      "id": "humanize_work",
-      "lane": "resume_stage",
+      "id": "inventory",
+      "lane": "lane1",
       "col": 1,
-      "type": "backend",
-      "label": "简历去模板化（可选）",
-      "sublabel": "保护事实与职责边界",
-      "width": 185
-    },
-    {
-      "id": "project_check",
-      "lane": "resume_stage",
-      "col": 2,
-      "type": "backend",
-      "label": "项目自查（可选，无 JD）",
-      "sublabel": "出题 → 填写 → 回答评估",
-      "width": 185
-    },
-    {
-      "id": "jd_mock",
-      "lane": "interview_stage",
-      "col": 2,
-      "type": "backend",
-      "label": "模拟面试",
-      "sublabel": "简历 + 完整 JD",
-      "width": 185
-    },
-    {
-      "id": "raw_records",
-      "lane": "interview_stage",
-      "col": 3,
+      "label": "盘点项目",
+      "sublabel": "经历与个人贡献",
       "type": "database",
-      "label": "原始面试记录",
-      "sublabel": "interviews/",
-      "width": 185
+      "width": 176
     },
     {
-      "id": "single_coach",
-      "lane": "review_stage",
+      "id": "resume",
+      "lane": "lane1",
       "col": 2,
+      "label": "设计简历",
+      "sublabel": "基础版与方向版",
       "type": "backend",
-      "label": "单题回答辅导（可选）",
-      "sublabel": "展开思路与表达训练",
-      "width": 185
+      "width": 176
     },
     {
-      "id": "cross_review",
-      "lane": "review_stage",
-      "col": 3,
-      "type": "backend",
-      "label": "跨场聚合复盘",
-      "sublabel": "至少 2 场 · 聚合原始记录",
-      "width": 185
-    },
-    {
-      "id": "study_work",
-      "lane": "review_stage",
-      "col": 4,
+      "id": "target",
+      "lane": "lane2",
+      "col": 2,
+      "label": "精准投递",
+      "sublabel": "岗位深析与定制",
       "type": "frontend",
-      "label": "针对性补课",
-      "sublabel": "P0 / P1 / P2 优先级",
-      "width": 185
+      "width": 176
     },
     {
-      "id": "repeat_mock",
-      "lane": "repeat_stage",
-      "col": 4,
+      "id": "interview",
+      "lane": "lane2",
+      "col": 3,
+      "label": "面试与复盘",
+      "sublabel": "独立复测与验证",
       "type": "backend",
-      "label": "再次模拟面试",
-      "sublabel": "验证表达与能力改进",
-      "width": 185
+      "width": 176
+    },
+    {
+      "id": "learning",
+      "lane": "lane1",
+      "col": 3,
+      "label": "能力补强",
+      "sublabel": "按缺口安排练习",
+      "type": "messagebus",
+      "width": 176
+    },
+    {
+      "id": "record",
+      "lane": "lane0",
+      "col": 3,
+      "label": "能力档案",
+      "sublabel": "汇总历史证据",
+      "type": "database",
+      "width": 176
     }
   ],
   "edges": [
     {
-      "from": "resume_analyze",
-      "to": "analysis_report"
+      "id": "path1",
+      "from": "market",
+      "to": "goal",
+      "variant": "emphasis"
     },
     {
-      "from": "analysis_report",
-      "to": "resume_work",
-      "label": "用户选择优化",
-      "role": "branch",
+      "id": "path2",
+      "from": "goal",
+      "to": "inventory",
+      "variant": "emphasis"
+    },
+    {
+      "id": "path3",
+      "from": "inventory",
+      "to": "resume",
+      "variant": "emphasis"
+    },
+    {
+      "id": "path4",
+      "from": "resume",
+      "to": "target",
+      "variant": "emphasis"
+    },
+    {
+      "id": "path5",
+      "from": "target",
+      "to": "interview",
+      "variant": "emphasis"
+    },
+    {
+      "id": "side5",
+      "from": "resume",
+      "to": "learning",
       "variant": "dashed"
     },
     {
-      "from": "resume_work",
-      "to": "humanize_work"
-    },
-    {
-      "from": "humanize_work",
-      "to": "project_check"
-    },
-    {
-      "from": "project_check",
-      "to": "jd_mock",
-      "label": "自主选择进入"
-    },
-    {
-      "from": "jd_mock",
-      "to": "raw_records",
-      "label": "逐层记录"
-    },
-    {
-      "from": "project_check",
-      "to": "single_coach",
-      "label": "选题诊断与训练",
-      "role": "branch",
+      "id": "side6",
+      "from": "learning",
+      "to": "interview",
       "variant": "dashed"
     },
     {
-      "from": "raw_records",
-      "to": "cross_review",
-      "label": "多场原始证据"
-    },
-    {
-      "from": "raw_records",
-      "to": "single_coach",
-      "label": "单题原始回答",
-      "role": "branch"
-    },
-    {
-      "from": "cross_review",
-      "to": "study_work"
-    },
-    {
-      "from": "study_work",
-      "to": "repeat_mock"
-    },
-    {
-      "from": "single_coach",
-      "to": "repeat_mock",
-      "label": "练习后再验证",
-      "role": "branch"
-    },
-    {
-      "from": "repeat_mock",
-      "to": "raw_records",
-      "label": "积累新记录",
-      "variant": "dashed",
-      "role": "return"
-    },
-    {
-      "from": "single_coach",
-      "to": "project_check",
-      "label": "用户重答后复评",
-      "role": "return",
+      "id": "side7",
+      "from": "record",
+      "to": "learning",
       "variant": "dashed"
     }
   ]

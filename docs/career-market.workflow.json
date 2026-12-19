@@ -1,0 +1,149 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "从浏览记录到目标市场",
+    "locale": "zh-CN",
+    "quality_profile": "showcase"
+  },
+  "lanes": [
+    {
+      "id": "lane0",
+      "label": "采集"
+    },
+    {
+      "id": "lane1",
+      "label": "清洗与范围"
+    },
+    {
+      "id": "lane2",
+      "label": "标签与比较"
+    }
+  ],
+  "mainPath": [
+    "intake",
+    "batch",
+    "clean",
+    "overall",
+    "target",
+    "gap"
+  ],
+  "nodes": [
+    {
+      "id": "intake",
+      "lane": "lane0",
+      "col": 0,
+      "label": "浏览招聘网站",
+      "sublabel": "BOSS或其他来源",
+      "type": "external",
+      "width": 176
+    },
+    {
+      "id": "batch",
+      "lane": "lane0",
+      "col": 1,
+      "label": "统一记录",
+      "sublabel": "按来源保留标识",
+      "type": "database",
+      "width": 176
+    },
+    {
+      "id": "clean",
+      "lane": "lane1",
+      "col": 1,
+      "label": "复核原文",
+      "sublabel": "去重与噪音分类",
+      "type": "backend",
+      "width": 176
+    },
+    {
+      "id": "overall",
+      "lane": "lane1",
+      "col": 2,
+      "label": "整体市场",
+      "sublabel": "按研究范围统计",
+      "type": "backend",
+      "width": 176
+    },
+    {
+      "id": "target",
+      "lane": "lane2",
+      "col": 2,
+      "label": "目标市场",
+      "sublabel": "应用个人硬条件",
+      "type": "frontend",
+      "width": 176
+    },
+    {
+      "id": "gap",
+      "lane": "lane2",
+      "col": 3,
+      "label": "能力对比",
+      "sublabel": "区分四类差距",
+      "type": "backend",
+      "width": 176
+    },
+    {
+      "id": "profile",
+      "lane": "lane2",
+      "col": 1,
+      "label": "求职画像",
+      "sublabel": "续期或变更",
+      "type": "database",
+      "width": 176
+    },
+    {
+      "id": "versions",
+      "lane": "lane1",
+      "col": 3,
+      "label": "历史批次",
+      "sublabel": "复核样本可比性",
+      "type": "database",
+      "width": 176
+    }
+  ],
+  "edges": [
+    {
+      "id": "path1",
+      "from": "intake",
+      "to": "batch",
+      "variant": "emphasis"
+    },
+    {
+      "id": "path2",
+      "from": "batch",
+      "to": "clean",
+      "variant": "emphasis"
+    },
+    {
+      "id": "path3",
+      "from": "clean",
+      "to": "overall",
+      "variant": "emphasis"
+    },
+    {
+      "id": "path4",
+      "from": "overall",
+      "to": "target",
+      "variant": "emphasis"
+    },
+    {
+      "id": "path5",
+      "from": "target",
+      "to": "gap",
+      "variant": "emphasis"
+    },
+    {
+      "id": "side5",
+      "from": "profile",
+      "to": "target",
+      "variant": "dashed"
+    },
+    {
+      "id": "side6",
+      "from": "overall",
+      "to": "versions",
+      "variant": "dashed"
+    }
+  ]
+}

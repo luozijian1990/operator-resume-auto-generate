@@ -1,6 +1,10 @@
-# 运维 / SRE 求职训练工作台
+# 运维 / SRE 求职工作台
 
-**让系统随着你的使用，越来越了解你。**
+**先看市场在招什么人，再决定自己的哪些经历值得写。**
+
+[新版流程与使用说明](shared/career.md) · [求职画像模板](skills/sre-career-profile/references/profile.md) · [项目盘点模板](skills/sre-project-inventory/references/projects.md) · [能力模型索引](Project-Skills/README.md)
+
+运行工作台后从「求职概览」开始。导入岗位、确认意向、盘点经历，按岗位选择有依据的项目和技能。已拿到面试邀请时也可以直接进入岗位管理。
 
 把一份招聘要求（JD）带进来，选择有证据的项目、练习薄弱题、完成技术面、经理面和 HR 面。下一次换岗位时，你能带走上一次的原答、面试官的疑虑，以及哪些问题已经通过复测的记录。
 
@@ -54,19 +58,23 @@
 ## 工作流
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/luozijian1990/operator-resume-auto-generate/main/docs/job-search-workflow-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/luozijian1990/operator-resume-auto-generate/main/docs/job-search-workflow-light.svg">
-  <img alt="运维 / SRE 求职训练闭环" src="https://raw.githubusercontent.com/luozijian1990/operator-resume-auto-generate/main/docs/job-search-workflow-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/job-search-workflow-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/job-search-workflow-light.svg">
+  <img alt="从市场研究到面试验证" src="docs/job-search-workflow-light.svg">
 </picture>
 
-图中的简历分析是独立入口：读取已有简历，输出优点与不足报告后即可结束；仅当用户选择优化时才连接到简历优化，不是后续流程的必经步骤。项目自查和单题辅导均为可选环节。单题辅导可读取自查题单中的原回答，也可读取原始面试记录；跨场复盘只聚合原始面试记录，辅导报告不作为其输入。自查辅导后由用户重新作答，再生成新版评估。
+[市场与画像](docs/career-market.svg) · [项目与简历](docs/career-resume.svg) · [投递与验证](docs/career-interview.svg)
+
+总图展示常见路径。简历分析可以独立完成，学习与投递可以同时推进。项目自查和单题辅导均可跳过，复盘只聚合原始问答。
 
 流程图维护：[Archify 源文件](docs/job-search-workflow.workflow.json) · [自适应主题 SVG](docs/job-search-workflow.svg) · [更新说明](docs/workflow-diagram.md)。README 使用浅色、深色两份 SVG，更新时需一起导出。
 
-十六个 Skill 统一使用 `sre-` 前缀，可以独立使用，也可以串成完整流程：
+十八个 Skill 统一使用 `sre-` 前缀，可以独立使用，也可以串成完整流程：
 
 | Skill | 什么时候用 | 主要产出 |
 | --- | --- | --- |
+| [`sre-career-profile`](skills/sre-career-profile/SKILL.md) | 初次求职、修改或续期 | 有效期、偏好和硬性条件 |
+| [`sre-project-inventory`](skills/sre-project-inventory/SKILL.md) | 盘点零散素材，深挖重点项目 | 项目库、证据边界和候选顺序 |
 | [`sre-job-market-analysis`](skills/sre-job-market-analysis/SKILL.md) | 分析浏览样本 | 岗位清洗、技能统计与雷达图 |
 | [`sre-application-ranker`](skills/sre-application-ranker/SKILL.md) | 比较候选岗位 | 投递优先级、门槛与待确认问题 |
 | [`sre-job-deep-dive`](skills/sre-job-deep-dive/SKILL.md) | 针对一份 JD 准备 | 简历证据、相似岗位面试与复测 |
@@ -299,13 +307,15 @@ sre-resume-generator / sre-resume-optimizer
 
 ```text
 operation-resume-auto-generate/
-├── skills/                    # 十六个 Skill 的唯一维护目录
+├── skills/                    # 十八个 Skill 的唯一维护目录
 │   ├── sre-resume-analyzer/
 │   ├── sre-resume-project-selector/
 │   ├── sre-resume-generator/
 │   ├── sre-resume-optimizer/
 │   ├── sre-resume-humanizer/
 │   ├── sre-resume-project-questions/
+│   ├── sre-career-profile/
+│   ├── sre-project-inventory/
 │   ├── sre-job-market-analysis/
 │   ├── sre-application-ranker/
 │   ├── sre-job-deep-dive/
@@ -322,7 +332,7 @@ operation-resume-auto-generate/
 ├── run.bat                    # Windows 环境安装与启动
 ├── interview-markdown/        # 题库与 index.md
 ├── interview-practice/        # 本地计划与离线页面，Git 忽略
-├── Project-Skills/            # 44 个运维能力分级模型
+├── Project-Skills/            # 44 份原有模型与 16 张现代工程能力卡
 ├── Example/                   # 虚构候选人的端到端产出示例
 ├── Example.md                 # 10 个运维项目模板
 ├── shared/
@@ -358,7 +368,7 @@ operation-resume-auto-generate/
 
 - [求职闭环流程](求职闭环流程.md)：从 JD 研究、简历改写到模拟面试和补课的完整思路
 - [项目模板](Example.md)：10 类运维项目及其指标口径
-- [能力模型](Project-Skills/)：44 个能力方向的 1–5 级描述
+- [能力模型](Project-Skills/)：组织成熟度与个人工程证据分开核对
 - [匹配度评分契约](shared/match-scoring.md)：简历与 JD 的 6 维评分规则
 - [面试数据契约](interviews/SCHEMA.md)：记录文件、聚合文件及写入约束
 - [Skill 源码](skills/)：各流程的完整触发条件、检查点和输出规范
@@ -377,4 +387,4 @@ npx skills add luozijian1990/operator-resume-auto-generate
 npx skills add .
 ```
 
-插件清单位于 `.codex-plugin/plugin.json`，其中通过 `skills/` 发现全部十六个 Skill；同一份 Skill 定义可供 Codex 与 Claude 使用。
+插件清单位于 `.codex-plugin/plugin.json`，其中通过 `skills/` 发现全部十八个 Skill；同一份 Skill 定义可供 Codex 与 Claude 使用。

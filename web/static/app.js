@@ -44,7 +44,10 @@ async function api(path, body) {
         },
   );
   if (!response.ok)
-    throw Error((await response.json().catch(() => ({}))).detail || "服务异常");
+    {
+      const detail=(await response.json().catch(()=>({}))).detail;
+      throw Error(Array.isArray(detail)?detail.map(v=>v.loc.slice(1).join(".")+" "+v.msg).join(" · "):detail||"服务异常");
+    }
   return response.json();
 }
 function fail(error) {

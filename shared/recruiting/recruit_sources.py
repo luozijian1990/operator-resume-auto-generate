@@ -13,6 +13,14 @@ def fingerprints(data, resume):
         "专项批改": data.glob("questions/*/evaluations/*.yaml"),
         "能力档案": data.glob("profile/*.yaml"),
     }
+    if str(resume).startswith("career/"):
+        paths.update(
+            {
+                "求职画像": data.glob("career/profiles/*.yaml"),
+                "项目素材": data.glob("career/projects/*.yaml"),
+                "简历版本": data.glob("career/resumes/*.md"),
+            }
+        )
     result = {}
     for label, files in paths.items():
         digest = hashlib.sha256()

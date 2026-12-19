@@ -1,9 +1,30 @@
 "use strict";
 function showMarket(catalog, run, d, tab = "overview") {
+  $("tools").innerHTML =
+    '<button id="import-jd">导入 JD</button><input id="batch-files" type="file" multiple accept=".json" hidden>';
+  $("import-jd").onclick = () => $("batch-files").click();
+  $("batch-files").onchange = async (ev) => {
+    const files = [...ev.target.files];
+    if (!files.length) return;
+    try {
+      const docs = await Promise.all(
+        files.map(async (f) => JSON.parse(await f.text()))
+      );
+      const info = await api("career/import", docs);
+      $("status").textContent =
+        "已导入 " +
+        info.count +
+        " 条。请在本地调用 $sre-job-market-analysis 分析批次 " +
+        info.run +
+        "，复核后刷新。";
+    } catch (err) {
+      fail(err);
+    }
+  };
   if (!d) {
     main.innerHTML = title(
       "招聘分析",
-      "尚无已发布的分析。使用 sre-job-market-analysis 处理 BOSS 导出文件，发布后刷新。"
+      "先导入同一批次的 JSON，再用 sre-job-market-analysis 复核职责与范围，发布后刷新。"
     );
     return;
   }
@@ -58,9 +79,9 @@ function showMarket(catalog, run, d, tab = "overview") {
   if (!d.roadmap.length) delete tabs.roadmap;
   main.innerHTML = `<div id="market"><div class="line"><div>${title(
     d.target,
-    `${d.exported_at.slice(0, 10)}  ·  BOSS 直聘浏览样本  /  ${
-      d.profile.name || "未关联简历"
-    }`
+    `${d.exported_at.slice(0, 10)}  ·  ${e(
+      d.source === "boss" || !d.source ? "BOSS 直聘" : d.source
+    )} 浏览样本  /  ${d.profile.name || "未关联简历"}`
   )}</div>${options(
     "m-run",
     "切换分析批次",
@@ -161,6 +182,7 @@ function showMarket(catalog, run, d, tab = "overview") {
  <div class="m-grid">${card(
    `<div class="line"><h2>能力需求雷达</h2>${options("m-axis", "雷达图范围", [
      "全部方向",
+     ...(d.personal ? ["个人目标市场"] : []),
      ...groups,
      ...(compare ? ["目标与个人"] : []),
    ])}</div><div id="m-plot"></div>`
@@ -193,9 +215,18 @@ function showMarket(catalog, run, d, tab = "overview") {
     function paint() {
       const mode = $("m-axis").value,
         match = mode === "目标与个人",
-        rows = groups.includes(mode)
-          ? valid.filter((r) => r.group === mode)
-          : valid;
+        rows =
+          mode === "个人目标市场"
+            ? valid.filter((r) => !d.personal[r.n])
+            : groups.includes(mode)
+            ? valid.filter((r) => r.group === mode)
+            : valid;
+      if (!rows.length) {
+        $("m-plot").innerHTML = note("没有满足当前硬条件的样本");
+        $("m-bars").innerHTML = "";
+        $("m-compare").innerHTML = link("preferences", "调整画像");
+        return;
+      }
       const c = counts(rows),
         cmp = d.axes.map((a) => d.comparison[a]);
       $("m-plot").innerHTML = match
@@ -213,23 +244,31 @@ function showMarket(catalog, run, d, tab = "overview") {
               rows.length < 10 ? " · 小样本，仅作观察" : ""
             }`
           );
-      $("m-compare").innerHTML = match
-        ? heading("岗位要求与个人证据", link("profile", "能力档案 →")) +
-          note(
-            "1 理解 · 2 常规操作 · 3 独立排障 · 4 设计优化。各轴选取代表岗位，非市场均值。"
-          ) +
-          table(
-            "能力对比",
-            ["维度", "目标岗位", "要求", "个人", "判断依据"],
-            cmp.map((x, i) => [
-              e(d.axes[i]),
-              jobBtn(job(x.n)),
-              x.target,
-              x.current ?? "待证",
-              e(x.note),
-            ])
-          )
-        : "";
+      $("m-compare").innerHTML =
+        mode === "个人目标市场"
+          ? link(
+              root + "pool-personal",
+              "查看 " + rows.length + " 个目标岗位 →"
+            ) +
+            "　" +
+            note("仅重算上方图表，以下报告仍为整体样本。")
+          : match
+          ? heading("岗位要求与个人证据", link("profile", "能力档案 →")) +
+            note(
+              "1 理解 · 2 常规操作 · 3 独立排障 · 4 设计优化。各轴选取代表岗位，非市场均值。"
+            ) +
+            table(
+              "能力对比",
+              ["维度", "目标岗位", "要求", "个人", "判断依据"],
+              cmp.map((x, i) => [
+                e(d.axes[i]),
+                jobBtn(job(x.n)),
+                x.target,
+                x.current ?? "待证",
+                e(x.note),
+              ])
+            )
+          : "";
       const filtered = skills
         .map((s) => ({
           ...s,
@@ -264,6 +303,7 @@ function showMarket(catalog, run, d, tab = "overview") {
       [
         "全部岗位",
         "有效样本",
+        ...(d.personal ? ["个人目标市场", "个人条件排除"] : []),
         "待复核",
         "已复核",
         "硬性冲突",
@@ -276,7 +316,13 @@ function showMarket(catalog, run, d, tab = "overview") {
     ])}<small id="m-num"></small></div><div id="m-list"></div>`;
     if (
       groups.includes(group) ||
-      ["有效样本", "待复核", "硬性冲突"].includes(group)
+      [
+        "有效样本",
+        "待复核",
+        "硬性冲突",
+        "个人目标市场",
+        "个人条件排除",
+      ].includes(group)
     )
       $("m-group").value = group;
     if (skill)
@@ -290,6 +336,11 @@ function showMarket(catalog, run, d, tab = "overview") {
         (r) =>
           (g === "全部岗位" ||
             (g === "有效样本" && r.group) ||
+            (g === "个人目标市场" &&
+              r.group &&
+              d.personal &&
+              !d.personal[r.n]) ||
+            (g === "个人条件排除" && d.personal?.[r.n]) ||
             (g === "待复核" && pending.has(r.n)) ||
             (g === "已复核" && reviewed.some((x) => x.n === r.n)) ||
             (g === "硬性冲突" && blocked.some((x) => x.n === r.n)) ||
@@ -318,7 +369,7 @@ function showMarket(catalog, run, d, tab = "overview") {
                 note(r.company_name),
               e(r.salary),
               e(r.experience),
-              e(r.group || r.excluded),
+              e(d.personal?.[r.n] || r.group || r.excluded),
               r.group
                 ? e(r.screening.score ?? "—") +
                   (r.screening.review?.length
@@ -483,6 +534,7 @@ function showMarket(catalog, run, d, tab = "overview") {
             }</b> ${e(v)}</p>`
         )
         .join("") +
+      link("projects/" + run + "/" + n, "查看这个岗位的项目组合 →", "button") +
       heading("简历与岗位要求") +
       table(
         "逐项判断",
@@ -632,7 +684,12 @@ function showMarket(catalog, run, d, tab = "overview") {
     const [, group, ...skill] = tab.split("-");
     pool(
       groups[group] ||
-        { pending: "待复核", stop: "硬性冲突", valid: "有效样本" }[group] ||
+        {
+          personal: "个人目标市场",
+          pending: "待复核",
+          stop: "硬性冲突",
+          valid: "有效样本",
+        }[group] ||
         "",
       skill.join("-")
     );
@@ -668,7 +725,11 @@ function showMarket(catalog, run, d, tab = "overview") {
       location.hash =
         root +
         "pool-" +
-        (group ? groups.indexOf(group) : "valid") +
+        (group === "个人目标市场"
+          ? "personal"
+          : group
+          ? groups.indexOf(group)
+          : "valid") +
         "-" +
         (skill || "");
       return;
@@ -685,7 +746,10 @@ function showMarket(catalog, run, d, tab = "overview") {
         j.experience,
         j.degree,
       ])}<p>${e(j.group || j.excluded)}</p>${d.dives[jd] ? detail(jd) : ""} ${
-        j.group ? '<button id="m-prepare">加入面试准备</button>' : ""
+        j.group
+          ? link("projects/" + run + "/" + jd, "推荐项目", "button") +
+            ' <button id="m-prepare">加入面试准备</button>'
+          : ""
       }${
         j.group && m.review?.length
           ? `<p class="m-callout">${e(m.review.join("。"))}</p>`

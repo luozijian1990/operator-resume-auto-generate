@@ -6,6 +6,7 @@ from html import escape
 from pathlib import Path
 
 import browse
+import career
 import recruiting
 import core as c
 import mistune
@@ -17,6 +18,7 @@ from pydantic import BaseModel, Field
 
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
 app.include_router(browse.router)
+app.include_router(career.router)
 app.include_router(recruiting.router)
 lock = threading.Lock()
 

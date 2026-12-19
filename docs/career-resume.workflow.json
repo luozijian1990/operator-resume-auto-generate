@@ -1,0 +1,149 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "从真实经历到岗位定制简历",
+    "locale": "zh-CN",
+    "quality_profile": "showcase"
+  },
+  "lanes": [
+    {
+      "id": "lane0",
+      "label": "素材沉淀"
+    },
+    {
+      "id": "lane1",
+      "label": "项目访谈"
+    },
+    {
+      "id": "lane2",
+      "label": "简历版本"
+    }
+  ],
+  "mainPath": [
+    "sources",
+    "bank",
+    "pick",
+    "ask",
+    "base",
+    "tailor"
+  ],
+  "nodes": [
+    {
+      "id": "sources",
+      "lane": "lane0",
+      "col": 0,
+      "label": "用户材料",
+      "sublabel": "旧简历与工作记录",
+      "type": "external",
+      "width": 176
+    },
+    {
+      "id": "bank",
+      "lane": "lane0",
+      "col": 1,
+      "label": "项目盘点",
+      "sublabel": "合并同一项目",
+      "type": "database",
+      "width": 176
+    },
+    {
+      "id": "pick",
+      "lane": "lane1",
+      "col": 1,
+      "label": "方向选材",
+      "sublabel": "贡献与互补性",
+      "type": "backend",
+      "width": 176
+    },
+    {
+      "id": "ask",
+      "lane": "lane1",
+      "col": 2,
+      "label": "深度访谈",
+      "sublabel": "每次核实一个疑点",
+      "type": "frontend",
+      "width": 176
+    },
+    {
+      "id": "base",
+      "lane": "lane2",
+      "col": 2,
+      "label": "基础与方向简历",
+      "sublabel": "项目与技能互证",
+      "type": "backend",
+      "width": 176
+    },
+    {
+      "id": "tailor",
+      "lane": "lane2",
+      "col": 3,
+      "label": "定制版本",
+      "sublabel": "选择项目与叙事",
+      "type": "frontend",
+      "width": 176
+    },
+    {
+      "id": "model",
+      "lane": "lane1",
+      "col": 0,
+      "label": "能力模型",
+      "sublabel": "提供回忆线索",
+      "type": "database",
+      "width": 176
+    },
+    {
+      "id": "jd",
+      "lane": "lane1",
+      "col": 3,
+      "label": "目标岗位",
+      "sublabel": "复核核心职责",
+      "type": "external",
+      "width": 176
+    }
+  ],
+  "edges": [
+    {
+      "id": "path1",
+      "from": "sources",
+      "to": "bank",
+      "variant": "emphasis"
+    },
+    {
+      "id": "path2",
+      "from": "bank",
+      "to": "pick",
+      "variant": "emphasis"
+    },
+    {
+      "id": "path3",
+      "from": "pick",
+      "to": "ask",
+      "variant": "emphasis"
+    },
+    {
+      "id": "path4",
+      "from": "ask",
+      "to": "base",
+      "variant": "emphasis"
+    },
+    {
+      "id": "path5",
+      "from": "base",
+      "to": "tailor",
+      "variant": "emphasis"
+    },
+    {
+      "id": "side5",
+      "from": "model",
+      "to": "pick",
+      "variant": "dashed"
+    },
+    {
+      "id": "side6",
+      "from": "jd",
+      "to": "tailor",
+      "variant": "dashed"
+    }
+  ]
+}

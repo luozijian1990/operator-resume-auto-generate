@@ -1,0 +1,155 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "从投递选择到下一次能力验证",
+    "locale": "zh-CN",
+    "quality_profile": "showcase"
+  },
+  "lanes": [
+    {
+      "id": "lane0",
+      "label": "决策"
+    },
+    {
+      "id": "lane1",
+      "label": "面试准备"
+    },
+    {
+      "id": "lane2",
+      "label": "复盘与训练"
+    }
+  ],
+  "mainPath": [
+    "rank",
+    "deep",
+    "match",
+    "mock",
+    "summary",
+    "retest"
+  ],
+  "nodes": [
+    {
+      "id": "rank",
+      "lane": "lane0",
+      "col": 0,
+      "label": "投递排序",
+      "sublabel": "硬冲突单列",
+      "type": "frontend",
+      "width": 176
+    },
+    {
+      "id": "deep",
+      "lane": "lane0",
+      "col": 1,
+      "label": "单岗深析",
+      "sublabel": "核实门槛与差距",
+      "type": "backend",
+      "width": 176
+    },
+    {
+      "id": "match",
+      "lane": "lane1",
+      "col": 1,
+      "label": "定制项目组合",
+      "sublabel": "核对职责与成果",
+      "type": "frontend",
+      "width": 176
+    },
+    {
+      "id": "mock",
+      "lane": "lane1",
+      "col": 2,
+      "label": "模拟面试",
+      "sublabel": "独立回答与评分",
+      "type": "backend",
+      "width": 176
+    },
+    {
+      "id": "summary",
+      "lane": "lane2",
+      "col": 2,
+      "label": "复盘与训练",
+      "sublabel": "按问题专项补强",
+      "type": "backend",
+      "width": 176
+    },
+    {
+      "id": "retest",
+      "lane": "lane2",
+      "col": 3,
+      "label": "再次验证",
+      "sublabel": "比较新旧证据",
+      "type": "frontend",
+      "width": 176
+    },
+    {
+      "id": "history",
+      "lane": "lane0",
+      "col": 2,
+      "label": "历史面试",
+      "sublabel": "只供准备与分析",
+      "type": "database",
+      "width": 176
+    },
+    {
+      "id": "record",
+      "lane": "lane1",
+      "col": 3,
+      "label": "原始问答",
+      "sublabel": "按轮次保存",
+      "type": "database",
+      "width": 176
+    }
+  ],
+  "edges": [
+    {
+      "id": "path1",
+      "from": "rank",
+      "to": "deep",
+      "variant": "emphasis"
+    },
+    {
+      "id": "path2",
+      "from": "deep",
+      "to": "match",
+      "variant": "emphasis"
+    },
+    {
+      "id": "path3",
+      "from": "match",
+      "to": "mock",
+      "variant": "emphasis"
+    },
+    {
+      "id": "path4",
+      "from": "mock",
+      "to": "summary",
+      "variant": "emphasis"
+    },
+    {
+      "id": "path5",
+      "from": "summary",
+      "to": "retest",
+      "variant": "emphasis"
+    },
+    {
+      "id": "side5",
+      "from": "history",
+      "to": "deep",
+      "variant": "dashed"
+    },
+    {
+      "id": "side6",
+      "from": "mock",
+      "to": "record",
+      "variant": "dashed"
+    },
+    {
+      "id": "side7",
+      "from": "retest",
+      "to": "record",
+      "variant": "dashed"
+    }
+  ]
+}

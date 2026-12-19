@@ -61,12 +61,15 @@ def digest(value):
 
 
 def prepare(folder, files):
-    docs = [json.loads(Path(f).expanduser().read_text(encoding="utf8")) for f in files]
+    from job_imports import normalize
+
+    docs = [
+        normalize(json.loads(Path(f).expanduser().read_text(encoding="utf-8-sig")))
+        for f in files
+    ]
     check(docs, "请提供导出文件")
     first = docs[0]
-    check(
-        first["schema_version"] == 1 and first["source"] == "boss", "需要 BOSS v1 导出"
-    )
+    check(first["schema_version"] == 1, "需要 v1 导出")
     check(
         sorted(d["part"] for d in docs) == list(range(1, len(docs) + 1)),
         "缺少或重复分片",
@@ -136,6 +139,7 @@ def prepare(folder, files):
     save(
         folder / "input.json",
         {
+            "source": first["source"],
             "batch_id": first["batch_id"],
             "exported_at": first["exported_at"],
             "near": near,
@@ -240,6 +244,18 @@ def build(folder):
         from recruit_sources import fingerprints
 
         facts["sources"] = fingerprints(DATA, profile["resume"])
+        if profile.get("career_version"):
+            from datetime import date
+
+            check(
+                date.fromisoformat(profile["expires"]) > date.today(),
+                "画像已过期，请重新确认",
+            )
+            profiles = sorted((DATA / "career/profiles").glob("*.yaml"))
+            check(
+                profiles and load(profiles[-1])["version"] == profile["career_version"],
+                "求职画像已更新，需要新快照",
+            )
         profile["version"] = digest(path.read_text(encoding="utf8"))
     for r, screen in zip(rows, facts.pop("screening")):
         r["screening"] = screen
@@ -503,12 +519,24 @@ def main(action, run, *files):
     folder = BASE / run
     if action == "prepare":
         prepare(folder, files)
+    elif action == "profile":
+        from job_imports import profile_snapshot
+
+        check(
+            len(files) == 1 and (folder / "input.json").is_file(),
+            "请先准备批次并指定简历版本",
+        )
+        check(
+            not (folder / "profile.yaml").exists(),
+            "本批次已有画像，使用新批次保存新快照",
+        )
+        save(folder / "profile.yaml", profile_snapshot(DATA, files[0]))
     elif action == "build":
         build(folder)
     elif action == "publish":
         publish(folder)
     else:
-        raise ValueError("prepare / build / publish")
+        raise ValueError("prepare / profile / build / publish")
 
 
 if __name__ == "__main__":

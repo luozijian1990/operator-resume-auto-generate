@@ -1,0 +1,184 @@
+cluster:
+  title: Kubernetes 集群治理
+  dimension: 集群治理
+  skills:
+  - kubernetes
+  - etcd
+  scenario: 节点池升级与资源核查
+  questions:
+  - 如何选择并发维护节点数？
+  - 若某一区不可用，哪些服务先停止升级？
+  boundary: 参与巡检不能写成从零建集群
+workloads:
+  title: 云原生应用治理
+  dimension: 工作负载
+  skills:
+  - docker
+  - kubernetes
+  scenario: 探针修正和弹性策略
+  questions:
+  - 为何选择这个探针而非进程检查？
+  - 依赖短时超时是否会引发级联重启？
+  boundary: 应用发布权限不能代表集群管理权限
+slo:
+  title: 可靠性目标与错误预算
+  dimension: 可用性设计
+  skills:
+  - prometheus
+  scenario: 用户请求成功率与预算策略
+  questions:
+  - 哪些请求要排除，谁同意？
+  - 低流量期一个错误会不会触发误判？
+  boundary: 展示 SLA 不代表制定错误预算
+telemetry:
+  title: 可观测性工程
+  dimension: 指标采集
+  skills:
+  - prometheus
+  - grafana
+  - open-telemetry
+  - loki
+  scenario: 指标日志与追踪关联
+  questions:
+  - 怎么选择关联键和采样点？
+  - 采集端故障如何与业务故障区分？
+  boundary: 看过仪表盘不能写成搭建追踪体系
+alerts:
+  title: 告警治理工程
+  dimension: 告警治理
+  skills:
+  - prometheus
+  - zabbix
+  scenario: 通知路由、抑制与重放
+  questions:
+  - 如何定义一条有效通知？
+  - 根告警恢复后派生故障仍在怎么办？
+  boundary: 通知减少不等于可靠性提升
+platform:
+  title: 平台工程与开发者体验
+  dimension: 跨团队协作
+  skills:
+  - devops
+  - kubernetes
+  scenario: 自助服务目录与标准交付路径
+  questions:
+  - 谁在用，哪一步最常退出？
+  - 特殊业务怎样绕开模板并保留审核？
+  boundary: 平台使用者不能写成平台产品负责人
+iac:
+  title: 基础设施即代码
+  dimension: 云与自动化
+  skills:
+  - terraform
+  - ansible
+  - aws
+  scenario: 资源声明与漂移核查
+  questions:
+  - 如何界定资源所有者？
+  - 紧急手动修复后如何避免下一次被覆盖？
+  boundary: 运行脚本不等于治理状态与变更
+gitops:
+  title: GitOps 与渐进交付
+  dimension: 发布恢复
+  skills:
+  - argo-cd
+  - git-github
+  - gitlab-ci
+  - jenkins
+  scenario: 声明式交付与灰度回退
+  questions:
+  - 什么信号可以停止放量？
+  - 回退应用时如何处理不可逆数据变更？
+  boundary: 点击流水线不能写成设计发布系统
+engineering:
+  title: 运维研发与工程化
+  dimension: 故障定位
+  skills:
+  - golang
+  - python
+  - shell-bash
+  scenario: 任务平台与接口开发
+  questions:
+  - 如何区分失败和执行结果未知？
+  - 进程中途退出怎样避免重复变更？
+  boundary: 调用 API 不等于独立实现服务
+finops:
+  title: FinOps 与云成本治理
+  dimension: 决策与收益
+  skills:
+  - aws
+  - terraform
+  scenario: 资源归因与容量预算
+  questions:
+  - 分摊共享成本依据是什么？
+  - 业务量变化怎样影响节省金额？
+  boundary: 估算节省不能写成实际到账收益
+aiops:
+  title: AI 辅助运维与 AIOps
+  dimension: 告警治理
+  skills:
+  - python
+  - prometheus
+  scenario: 事件归类与辅助诊断
+  questions:
+  - 规则基线是什么？
+  - 证据不足时如何避免错误归因？
+  boundary: 使用聊天工具不能写成生产自愈
+gpu:
+  title: AI Infra 与 GPU 运维
+  dimension: 调度与资源
+  skills:
+  - kubernetes
+  - linux
+  scenario: 异构资源池与训练恢复
+  questions:
+  - 排队时间和计算时间怎样拆分？
+  - 单卡异常如何限制整组重试代价？
+  boundary: 容器调度经验不能替代 GPU 调优
+llmops:
+  title: LLMOps 与模型服务治理
+  dimension: 容量规划
+  skills:
+  - python
+  - kubernetes
+  - open-telemetry
+  scenario: 推理端点灰度与质量验证
+  questions:
+  - 对照组如何保持请求分布一致？
+  - 响应更快但质量下降时谁决定回退？
+  boundary: 调用模型服务不能写成模型训练
+supply:
+  title: DevSecOps 与软件供应链
+  dimension: 风险控制
+  skills:
+  - docker
+  - gitlab-ci
+  - jenkins
+  scenario: 构建来源与发布准入
+  questions:
+  - 如何追踪制品对应的代码版本？
+  - 验证服务不可用时如何处理紧急变更？
+  boundary: 工具接入不能代表通过合规审计
+resilience:
+  title: 高可用与韧性工程
+  dimension: 可用性设计
+  skills:
+  - mysql
+  - redis
+  - kafka
+  scenario: 故障演练与恢复验收
+  questions:
+  - 谁确认可以恢复流量？
+  - 主链路恢复后怎样防止双写冲突？
+  boundary: 演练结果不能冒充生产事故收益
+kernel:
+  title: 高级性能与内核诊断
+  dimension: 系统资源
+  skills:
+  - linux
+  - networking-basics
+  scenario: 分层性能剖析与 eBPF 观测
+  questions:
+  - 如何估算观测本身的开销？
+  - 哪些证据会推翻当前根因？
+  boundary: 运行工具不代表开发内核组件

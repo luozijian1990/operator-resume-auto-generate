@@ -499,6 +499,16 @@ async function route() {
     .map(decodeURIComponent);
   const list = Object.hasOwn(listPages, page);
   try {
+    if (!page || ["career","preferences","projects","resumes","growth","trends"].includes(page)){
+      const key=page||"career";
+      const context=await api("career?"+queryString({run:id||"",n:/^\d+$/.test(q||"")?q:0}));
+      if(turn!==version)return;
+      $("status").textContent="";
+      $("crumb").textContent=links.find(x=>x[0]===key)[1];
+      for (const a of document.querySelectorAll("nav a")) a.classList.toggle("active",a.hash==="#"+key);
+      careerPage(key,context,q);
+      window.scrollTo(0,0);return;
+    }
     if (page === "market") {
       const catalog = await api("recruiting");
       const run = id || catalog[0];
@@ -508,6 +518,11 @@ async function route() {
       $("crumb").textContent = "求职 / 招聘分析";
       for (const a of document.querySelectorAll("nav a"))
         a.classList.toggle("active", a.hash === "#market");
+      if(report) {
+        const target=await api("career/target?run="+encodeURIComponent(run));
+        if(turn!==version)return;
+        report.personal=target;
+      }
       showMarket(catalog, run, report, q);
       window.scrollTo(0, 0);
       return;
