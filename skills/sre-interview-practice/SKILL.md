@@ -3,6 +3,8 @@ name: sre-interview-practice
 description: 根据岗位 JD、备考时间和重点，从仓库精选运维题库选题，生成分类 plan.yaml 与可双击的离线刷题 HTML。用于刷题、专项复习和重建练习页。需要实时追问评分时使用 sre-mock-interview。
 ---
 
+涉及诊断、复盘或个人判断时遵循[报告与证据口径](../../shared/reporting.md)，保留本技能的交付格式和确认步骤。
+
 # JD 面试刷题
 
 在含 interview-markdown/index.md 的仓库根目录工作。若单独安装了 Skill，脚本仍需配套题库，优先调用仓库内的副本。只用用户提供的岗位材料，缺少 JD 时先索取。公司未知写“未提供”，岗位可据 JD 概括。原文、笔记和计划仅保存在本地。

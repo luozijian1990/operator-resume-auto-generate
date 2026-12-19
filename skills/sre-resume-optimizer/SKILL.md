@@ -3,6 +3,8 @@ name: sre-resume-optimizer
 description: 用于用户已有 SRE、DevOps、平台工程或运维简历，明确希望优化改写、STAR/PDCA 改写、JD 匹配度评分、ATS 关键词对齐，或在 sre-mock-interview 前生成优化版 Markdown 简历的场景。仅分析简历优缺点、不改写且不做 JD 匹配评分时使用 sre-resume-analyzer。
 ---
 
+涉及诊断、复盘或个人判断时遵循[报告与证据口径](../../shared/reporting.md)，保留本技能的交付格式和确认步骤。
+
 # 简历优化 Skill
 
 ## 适用场景

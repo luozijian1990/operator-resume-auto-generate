@@ -499,6 +499,19 @@ async function route() {
     .map(decodeURIComponent);
   const list = Object.hasOwn(listPages, page);
   try {
+    if (page === "market") {
+      const catalog = await api("recruiting");
+      const run = id || catalog[0];
+      const report = run && await api("recruiting/" + encodeURIComponent(run));
+      if (turn !== version) return;
+      $("status").textContent = "";
+      $("crumb").textContent = "求职 / 招聘分析";
+      for (const a of document.querySelectorAll("nav a"))
+        a.classList.toggle("active", a.hash === "#market");
+      showMarket(catalog, run, report, q);
+      window.scrollTo(0, 0);
+      return;
+    }
     if (list) await renderList(page, id);
     else {
       const endpoint = [

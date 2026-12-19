@@ -3,6 +3,8 @@ name: sre-resume-humanizer
 description: 降低中文运维、SRE、DevOps、平台工程简历中的 AI 腔、模板化 STAR 和空泛包装，同时保护真实事实、职责边界、技术术语与 JD/ATS 关键词。用于用户提出“简历去 AI 化”“太像 AI”“太模板化”“写得像机器”“改得自然可信一些”，或希望在 sre-resume-generator / sre-resume-optimizer 之后、sre-mock-interview 之前做终稿可信度检查的场景。
 ---
 
+涉及诊断、复盘或个人判断时遵循[报告与证据口径](../../shared/reporting.md)，保留本技能的交付格式和确认步骤。
+
 # 中文技术简历去 AI 化
 
 ## 目标与边界

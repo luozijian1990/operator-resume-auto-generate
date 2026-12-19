@@ -1,5 +1,5 @@
 (function initLocalJobMatcher(global) {
-  const MATCH_VERSION = 2;
+  const MATCH_VERSION = 3;
   const MATCH_THRESHOLDS = Object.freeze({ autoSelect: 70, candidate: 50 });
   const DIMENSION_MAX = Object.freeze({ direction: 30, skills: 35, experience: 15, salary: 10, preference: 10 });
   const SOURCE_WEIGHTS = Object.freeze({ skills: 1.4, description: 1, job_name: 0.6 });
@@ -189,7 +189,7 @@
 
   function parseSalary(value) {
     const text = normalizeText(value).replace(/,/g, '');
-    if (!text || /面议|薪资不限/.test(text)) return null;
+    if (!text || /面议|薪资不限|[／/]\s*[天时日周年]|日薪|时薪|年薪/.test(text)) return null;
     const numbers = Array.from(text.matchAll(/(\d+(?:\.\d+)?)\s*([kw万千]?)/gi)).map((match) => {
       const unit = match[2].toLowerCase();
       const n = Number(match[1]);
@@ -279,6 +279,23 @@
     return 'low_match';
   }
 
+  // Keep retrieval scores comparable. Responsibility and actual experience need a second reading.
+  function reviewSignals(job, score, matched) {
+    const title = normalizeText(job.job_name);
+    const body = normalizeText(job.description);
+    const signals = [];
+    if (/架构师|负责人|主管|经理|leader/.test(title) || /主导.{0,15}(?:架构|技术选型|团队建设)|团队管理经验/.test(body)) {
+      signals.push('核实架构决策或带队责任，技能命中不能证明主导经历');
+    }
+    if (/智算|gpu|nccl|低延迟交易|交易所/.test(body)) {
+      signals.push('核实专项领域的实际工作经历');
+    }
+    if (score < MATCH_THRESHOLDS.autoSelect && matched.length && /发布|回滚|故障|应急|巡检/.test(body)) {
+      signals.push('存在相近工作场景，复核能否迁移已有经验');
+    }
+    return signals;
+  }
+
   function matchJob(job, profile, registry) {
     const extracted = extractJobSkills(job || {}, registry);
     if (!hasSufficientCandidateProfile(profile)) {
@@ -318,6 +335,7 @@
     };
     const score = Object.values(dimensions).reduce((sum, value) => sum + value, 0);
     const hardStop = stops.length > 0;
+    const review = reviewSignals(job, score, skills.matched);
     const status = statusFor(score, hardStop);
     return {
       version: MATCH_VERSION,
@@ -330,7 +348,8 @@
       matchedSkills: skills.matched,
       unmatchedDemandSkills: skills.unmatched,
       reasons: direction.reasons.concat(skills.reasons, experience.reasons, salary.reasons, preference.reasons).slice(0, 8),
-      autoSelected: !hardStop && score >= MATCH_THRESHOLDS.autoSelect,
+      review,
+      autoSelected: !hardStop && !review.length && score >= MATCH_THRESHOLDS.autoSelect,
     };
   }
 

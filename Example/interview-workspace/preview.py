@@ -1,4 +1,5 @@
 import argparse
+import os
 from pathlib import Path
 import shutil
 import tempfile
@@ -24,5 +25,11 @@ with tempfile.TemporaryDirectory(prefix="interview-example-") as temp:
     # Only list demo plans, even when private offline plans exist in the checkout.
     core.ROOT = root
     shutil.copytree("Example/interview-workspace/data", core.DATA)
+    # Real JD samples are private and opt-in, even for a local preview.
+    if os.getenv("RECRUIT_EXAMPLE") == "1":
+        for report in Path("Example/interview-workspace/local-market").glob("*/result.yaml"):
+            dest = core.DATA / "recruiting" / report.parent.name
+            dest.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(report, dest / report.name)
     print(f"示例预览 http://127.0.0.1:{args.port}  ·  Ctrl+C 退出", flush=True)
     uvicorn.run(server.app, host="127.0.0.1", port=args.port, proxy_headers=False)

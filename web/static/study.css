@@ -1,0 +1,288 @@
+.standalone {
+  --ink: #18263a;
+  --muted: #556881;
+  --line: #dfe5ef;
+  --soft: #f4f7fb;
+  --paper: #fff;
+  --blue: #304ebc;
+  --light: #eef2ff;
+  background: var(--paper);
+  color: var(--ink);
+  margin: 0;
+  padding: 34px 4vw 100px;
+  font: 16px/1.8 system-ui, "PingFang SC", sans-serif;
+}
+.standalone * {
+  box-sizing: border-box;
+}
+.hiring-study {
+  max-width: 1190px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 195px minmax(0, 1fr);
+  gap: clamp(18px, 3vw, 42px);
+  align-items: start;
+}
+.hiring-study aside {
+  position: sticky;
+  top: 20px;
+  max-height: 94vh;
+  overflow: auto;
+  border-left: 1px solid var(--line);
+  padding: 4px 0;
+  display: grid;
+  gap: 3px;
+}
+.hiring-study aside strong {
+  font-size: 13px;
+  color: var(--muted);
+  padding: 4px 10px 12px;
+}
+.hiring-study aside button,
+.study-ref {
+  cursor: pointer;
+  background: none;
+  border: 0;
+  color: var(--muted);
+  font: inherit;
+  font-size: 13px;
+  border-radius: 0;
+  text-align: left;
+  line-height: 1.6;
+  padding: 7px 10px;
+}
+.hiring-study aside button.on,
+.hiring-study aside button:hover {
+  color: var(--blue);
+  background: var(--light);
+  box-shadow: inset 3px 0 var(--blue);
+}
+.hiring-study aside button:last-child {
+  border-top: 1px solid var(--line);
+  margin-top: 10px;
+  padding-top: 14px;
+  color: var(--blue);
+}
+.hiring-study article {
+  min-width: 0;
+  line-height: 1.9;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+.hiring-study h1 {
+  font-size: clamp(24px, 2.6vw, 36px);
+  line-height: 1.4;
+  letter-spacing: -0.025em;
+  margin: 0 0 10px;
+}
+.hiring-study h1 + p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 0;
+}
+.hiring-study blockquote {
+  margin: 22px 0 32px;
+  padding: 18px 22px;
+  background: var(--light);
+  border-left: 4px solid var(--blue);
+  border-radius: 0 10px 10px 0;
+}
+.hiring-study blockquote p {
+  margin: 0;
+}
+.hiring-study h2 {
+  font-size: 24px;
+  line-height: 1.4;
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
+  margin: 50px 0 20px;
+  scroll-margin-top: 12px;
+}
+.hiring-study h2:first-of-type {
+  margin-top: 22px;
+}
+.hiring-study h3 {
+  font-size: 18px;
+  line-height: 1.6;
+  margin: 26px 0 10px;
+  color: var(--blue);
+}
+.hiring-study p {
+  margin: 9px 0 17px;
+}
+.hiring-study .study-ref {
+  font-weight: 600;
+  color: var(--blue);
+  padding: 0 3px;
+  font-size: 0.95em;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+}
+.hiring-study .study-ref:hover {
+  background: var(--light);
+}
+.study-table {
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin: 16px 0 22px;
+}
+.hiring-study table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.65;
+}
+.hiring-study table :is(td, th) {
+  white-space: normal;
+  padding: 11px 12px;
+  min-width: 94px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.hiring-study th {
+  background: var(--soft);
+  font-weight: 600;
+  color: var(--ink);
+}
+.hiring-study tr:last-child td {
+  border-bottom: none;
+}
+.hiring-study tr:hover {
+  background: var(--soft);
+}
+.hiring-study td.frequency {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.hiring-study progress {
+  display: block;
+  margin-top: 6px;
+  height: 6px;
+  appearance: none;
+  width: 100%;
+  border: 0;
+  border-radius: 4px;
+  background: var(--line);
+}
+.hiring-study progress::-webkit-progress-bar {
+  background: var(--line);
+  border-radius: 4px;
+}
+.hiring-study progress::-webkit-progress-value {
+  background: var(--blue);
+  border-radius: 4px;
+}
+.hiring-study > select {
+  display: none;
+}
+@media (max-width: 1100px) {
+  .hiring-study {
+    display: block;
+  }
+  .hiring-study aside {
+    display: none;
+  }
+  .hiring-study > select {
+    display: block;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    width: 100%;
+    padding: 10px;
+    font: inherit;
+    color: var(--blue);
+    border: 1px solid var(--line);
+    background: var(--paper);
+    margin-bottom: 16px;
+  }
+  .hiring-study h2 {
+    scroll-margin-top: 55px;
+  }
+  .hiring-study article {
+    font-size: 15px;
+  }
+  .hiring-study h2 {
+    font-size: 21px;
+  }
+  .hiring-study h3 {
+    font-size: 17px;
+  }
+  .hiring-study table {
+    min-width: 550px;
+  }
+}
+@media print {
+  .hiring-study {
+    display: block;
+  }
+  .hiring-study aside,
+  .hiring-study > select,
+  #market > .line {
+    display: none;
+  }
+  .hiring-study article {
+    font-size: 11pt;
+  }
+  .study-table {
+    overflow: visible;
+  }
+  .hiring-study table {
+    min-width: 0;
+    font-size: 8pt;
+  }
+  .hiring-study table :is(td, th) {
+    min-width: 0;
+    white-space: normal;
+    padding: 5px;
+  }
+  .hiring-study tr,
+  .hiring-study blockquote {
+    break-inside: avoid;
+  }
+  .hiring-study h2,
+  .hiring-study h3 {
+    break-after: avoid;
+  }
+}
+@media screen and (max-width: 660px) {
+  .study-stack :is(table, tbody, tr) {
+    display: block;
+    min-width: 0;
+  }
+  .study-stack thead {
+    display: none;
+  }
+  .study-stack tr + tr {
+    border-top: 1px solid var(--line);
+  }
+  .hiring-study .study-stack table td {
+    display: grid;
+    grid-template-columns: minmax(72px, 26%) minmax(0, 1fr);
+    gap: 3px 10px;
+    align-items: start;
+    border: 0;
+    white-space: normal;
+    padding: 7px 12px;
+  }
+  .hiring-study .study-stack td::before {
+    content: attr(data-column);
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .hiring-study .study-stack td:first-child {
+    background: var(--soft);
+    font-weight: 600;
+  }
+  .study-stack progress {
+    grid-column: 2;
+  }
+  .study-stack td .study-ref {
+    justify-self: start;
+  }
+  .study-stack td > div {
+    min-width: 0;
+  }
+}

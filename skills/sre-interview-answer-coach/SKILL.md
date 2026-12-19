@@ -3,6 +3,8 @@ name: sre-interview-answer-coach
 description: 分析运维、DevOps、SRE 面试或项目自查中的原始回答，区分知识、实操、边界与表达缺口；支持即时题答、从项目自查题单按题辅导及从 interviews/*.md 按题 replay。用于“我到底是不会还是没讲清楚”“自查评估后帮我练这道题”“把我的回答讲完整”等请求。只展开已有思路，不虚构经历、职责、工具或数字。
 ---
 
+涉及诊断、复盘或个人判断时遵循[报告与证据口径](../../shared/reporting.md)，保留本技能的交付格式和确认步骤。
+
 # Interview Answer Coaching
 
 核心原则：**展开已有思考，不虚构经历（Expand reasoning, never invent experience）**。回答还要像候选人在面试现场真实说话：直接、具体、专业，去掉模板化和宣传式表达，但不把口语化变成随意或失去技术边界。本 skill 做单题纵向分析，不替代 `sre-mock-interview` 的实时面试，也不替代 `sre-interview-summary` 的跨场聚合。

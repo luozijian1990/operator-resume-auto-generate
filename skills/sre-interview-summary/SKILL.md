@@ -3,6 +3,8 @@ name: sre-interview-summary
 description: 跨场面试聚合复盘。读取用户选定的 N 个面试记录文件（interviews/{date}-{jd-slug}.md），按维度聚合评分、识别 Top Gaps、归类卡壳原话（标注来源）、生成 P0/P1/P2 补课优先级，输出独立的聚合文件 interviews/{date}-summary.md。用于积累 2 场以上模拟面试后做能力画像、查找系统性短板、规划补课方向。 支持按申请 ID 单轮、单岗位多轮以及跨 JD 的历史复盘。
 ---
 
+涉及诊断、复盘或个人判断时遵循[报告与证据口径](../../shared/reporting.md)，保留本技能的交付格式和确认步骤。
+
 # 跨场面试聚合复盘 Skill
 
 对练习室数据，分析前记录证据截止时间，生成 Markdown 报告后按 shared/training.md 的时间规则运行 `.venv/bin/python web/core.py stamp <相对data的报告路径> --through <截止时间>`。限选样本省略 --through。跨次分析保留历史版本和对应日期，不受 Web 默认 30 天范围限制。

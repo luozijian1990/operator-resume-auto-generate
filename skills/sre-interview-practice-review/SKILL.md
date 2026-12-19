@@ -3,6 +3,8 @@ name: sre-interview-practice-review
 description: 批改本地 JD 刷题的提交，评估理解、误区、掌握变化和下一步练习。支持按岗位或日期增量批改。实时面试和单题表达辅导分别用 sre-mock-interview 和 sre-interview-answer-coach。
 ---
 
+涉及诊断、复盘或个人判断时遵循[报告与证据口径](../../shared/reporting.md)，保留本技能的交付格式和确认步骤。
+
 # 批改刷题
 
 对练习室数据，分析前记录证据截止时间，生成 Markdown 报告后按 shared/training.md 的时间规则运行 `.venv/bin/python web/core.py stamp <相对data的报告路径> --through <截止时间>`。限选样本省略 --through。跨次分析保留历史版本和对应日期，不受 Web 默认 30 天范围限制。

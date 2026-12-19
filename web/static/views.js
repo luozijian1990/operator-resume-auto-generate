@@ -1,7 +1,8 @@
 "use strict";
 const links = [
   ["home", "概览", "M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"],
-  ["jobs", "岗位管理", "M3 7h18v13H3z M8 7V4h8v3 M3 12h18 M12 11v3", "求职"],
+  ["market", "招聘分析", "M12 2 22 9 18 21H6L2 9z M12 2v10l6 9 M12 12 2 9 M12 12l10-3 M12 12l-6 9", "求职"],
+  ["jobs", "岗位管理", "M3 7h18v13H3z M8 7V4h8v3 M3 12h18 M12 11v3"],
   ["interviews", "面试记录", "M3 4h18v13H9l-5 4v-4H3z M7 9h10 M7 13h6"],
   ["plans", "刷题计划", "M5 4h14v17H5z M9 2h6v4H9z M9 11h6 M9 15h6", "训练"],
   ["history", "回答记录", "M4 12a8 8 0 1 0 2-5 M3 3v5h5 M12 8v5l3 2"],

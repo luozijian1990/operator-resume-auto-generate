@@ -1,0 +1,276 @@
+#market .m-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.06fr;
+  gap: 18px;
+  align-items: stretch;
+}
+#market .m-card {
+  min-width: 0;
+  border: 1px solid var(--line);
+  padding: 20px 22px;
+  border-radius: 14px;
+  margin: 15px 0;
+  display: grid;
+  align-content: start;
+  gap: 10px;
+}
+.m-kpi {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: var(--soft);
+  border-radius: 12px;
+  padding: 18px 0;
+  row-gap: 14px;
+}
+.m-kpi > div {
+  padding: 0 24px;
+  border-left: 1px solid var(--line);
+}
+.m-kpi > div:first-child {
+  border: none;
+}
+.m-kpi strong {
+  font-size: 29px;
+  line-height: 1.3;
+}
+.m-kpi > div:nth-child(2) strong,
+.m-open {
+  color: var(--blue);
+}
+#market .m-open {
+  border: 0;
+  background: none;
+  text-align: left;
+  padding: 0;
+  font-size: inherit;
+  font-weight: 600;
+  white-space: normal;
+}
+.m-open:hover {
+  text-decoration: underline;
+}
+.m-radar {
+  max-width: 100%;
+  width: 100%;
+  height: 310px;
+  display: block;
+  fill: var(--blue);
+}
+.m-radar text {
+  text-anchor: middle;
+  font-size: 14px;
+  fill: var(--ink);
+  font-weight: 550;
+}
+.m-radar tspan {
+  fill: var(--blue);
+  font-size: 13px;
+}
+.m-radar .grid,
+.m-radar line {
+  stroke: var(--line);
+  fill: none;
+}
+.m-radar .demand {
+  stroke: var(--blue);
+  stroke-width: 2;
+  fill-opacity: 0.15;
+}
+.m-radar .actual {
+  fill: var(--ok);
+  stroke: var(--ok);
+}
+.m-radar .actual polygon {
+  fill-opacity: 0.08;
+}
+#m-plot {
+  text-align: center;
+}
+#m-bars {
+  margin-top: 8px;
+}
+#m-bars .m-bar {
+  display: grid;
+  grid-template-columns: 100px 1fr 48px 58px;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  width: 100%;
+  padding: 9px 0;
+  border: 0;
+  text-align: right;
+  font-size: 13px;
+}
+#m-bars .m-bar:hover {
+  background: var(--soft);
+  color: var(--blue);
+}
+.m-bar span:first-child {
+  text-align: left;
+  font-weight: 550;
+}
+.m-bar span:nth-child(3) {
+  color: var(--muted);
+}
+.m-bar progress {
+  width: 100%;
+  height: 9px;
+  appearance: none;
+  border: none;
+  border-radius: 6px;
+  background: var(--soft);
+}
+.m-bar progress::-webkit-progress-bar {
+  background: var(--soft);
+  border-radius: 6px;
+}
+.m-bar progress::-webkit-progress-value {
+  background: var(--blue);
+  border-radius: 6px;
+}
+#m-bars small {
+  display: block;
+  margin-top: 14px;
+}
+.m-read {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+}
+.m-read b {
+  color: var(--blue);
+}
+.m-read a {
+  flex: none;
+}
+.m-groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.m-tag {
+  display: inline-block;
+  background: var(--light);
+  color: var(--blue);
+  padding: 3px 8px;
+  border-radius: 6px;
+  margin: 2px 3px 2px 0;
+  font-size: 13px;
+}
+.m-callout {
+  margin: 14px 0;
+  background: var(--light);
+  padding: 15px 18px;
+  border-left: 3px solid var(--blue);
+}
+.m-warn {
+  color: var(--warn);
+}
+.m-good {
+  color: var(--ok);
+}
+.m-doc h1 {
+  font-size: 22px;
+}
+.m-doc :is(h2, h3, p, table) {
+  margin: 14px 0;
+}
+.m-doc {
+  overflow: auto;
+}
+.m-doc .text {
+  white-space: pre-wrap;
+}
+#market .scroll {
+  margin-top: 16px;
+}
+#market .tabs {
+  flex-wrap: wrap;
+  row-gap: 0;
+}
+#market .m-card > div:not(.line, .row) {
+  min-width: 0;
+}
+@media (max-width: 1100px) {
+  #market .m-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .m-kpi > div {
+    padding: 0 14px;
+  }
+}
+@media (max-width: 600px) {
+  .m-kpi {
+    grid-template-columns: 1fr 1fr;
+  }
+  .m-kpi > div:nth-child(3) {
+    border: 0;
+  }
+  #market .m-card {
+    padding: 14px;
+  }
+  #m-bars .m-bar {
+    grid-template-columns: 90px 1fr 42px 50px;
+    gap: 4px;
+  }
+  .m-radar {
+    height: auto;
+  }
+  #market .line {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .m-read {
+    gap: 8px;
+  }
+}
+@media (max-width: 600px) {
+  #market .tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0 8px;
+    text-align: center;
+  }
+  #market .tabs a {
+    font-size: 13px;
+  }
+  #market .m-bar span {
+    overflow-wrap: anywhere;
+  }
+}
+.m-next,
+.m-scope {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+.m-next {
+  padding: 7px 0;
+}
+.m-next b {
+  min-width: 58px;
+  color: var(--blue);
+}
+.m-next span {
+  flex: 1 1 300px;
+}
+.m-scope a {
+  font-size: 13px;
+}
+#market details > summary {
+  color: var(--blue);
+  font-size: 14px;
+}
+#market details > .text {
+  margin: 12px 0;
+  line-height: 1.85;
+}
+#market h3 .m-open {
+  white-space: normal;
+  text-align: left;
+}

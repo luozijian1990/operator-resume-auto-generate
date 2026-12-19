@@ -45,3 +45,7 @@ coaching/*
 /data/
 /.venv/
 __pycache__/
+
+# Private local hiring samples, including real JD data used with fictional profiles
+/job-search/
+/Example/interview-workspace/local-market/

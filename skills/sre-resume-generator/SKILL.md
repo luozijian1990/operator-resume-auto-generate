@@ -3,6 +3,8 @@ name: sre-resume-generator
 description: 基于运维技能等级白皮书，生成符合 STAR 法则的运维/SRE 简历项目描述。用于运维、DevOps、SRE 求职场景下的项目重写与模板匹配。生成完成后可由 sre-resume-humanizer 做可选终稿检查，再由 sre-mock-interview 进行模拟面试演练。
 ---
 
+涉及诊断、复盘或个人判断时遵循[报告与证据口径](../../shared/reporting.md)，保留本技能的交付格式和确认步骤。
+
 # 运维简历生成 Skill
 
 ## 概述

@@ -1,20 +1,30 @@
 {
   "manifest_version": 3,
   "name": "Boss 岗位助手",
-  "version": "0.4.2",
-  "description": "记录浏览过的 Boss 直聘岗位详情，勾选岗位作为上下文进行 AI 对话",
+  "version": "0.5.0",
+  "description": "按批次记录浏览过的 BOSS 直聘岗位，在本地查看并导出 JSON。",
   "permissions": [
-    "storage",
     "sidePanel"
-  ],
-  "host_permissions": [
-    "<all_urls>"
   ],
   "content_scripts": [
     {
-      "matches": ["https://www.zhipin.com/*"],
-      "js": ["content.js"],
+      "matches": [
+        "https://www.zhipin.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
       "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://www.zhipin.com/*"
+      ],
+      "js": [
+        "observe.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
     }
   ],
   "background": {
@@ -35,5 +45,6 @@
       "16": "icons/icon-16.png",
       "32": "icons/icon-32.png"
     }
-  }
+  },
+  "minimum_chrome_version": "116"
 }

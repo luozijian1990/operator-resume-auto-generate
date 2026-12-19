@@ -63,10 +63,14 @@
 
 流程图维护：[Archify 源文件](docs/job-search-workflow.workflow.json) · [自适应主题 SVG](docs/job-search-workflow.svg) · [更新说明](docs/workflow-diagram.md)。README 使用浅色、深色两份 SVG，更新时需一起导出。
 
-十二个 Skill 统一使用 `sre-` 前缀，可以独立使用，也可以串成完整流程：
+十六个 Skill 统一使用 `sre-` 前缀，可以独立使用，也可以串成完整流程：
 
 | Skill | 什么时候用 | 主要产出 |
 | --- | --- | --- |
+| [`sre-job-market-analysis`](skills/sre-job-market-analysis/SKILL.md) | 分析浏览样本 | 岗位清洗、技能统计与雷达图 |
+| [`sre-application-ranker`](skills/sre-application-ranker/SKILL.md) | 比较候选岗位 | 投递优先级、门槛与待确认问题 |
+| [`sre-job-deep-dive`](skills/sre-job-deep-dive/SKILL.md) | 针对一份 JD 准备 | 简历证据、相似岗位面试与复测 |
+| [`sre-learning-roadmap`](skills/sre-learning-roadmap/SKILL.md) | 规划学习顺序 | 差距矩阵、阶段任务与验收 |
 | [`sre-resume-analyzer`](skills/sre-resume-analyzer/SKILL.md) | 已有简历，只分析优点与不足，或拆解参考简历写法 | 有原文依据的独立报告、优先补充事实；无需 JD、不改写 |
 | [`sre-resume-project-selector`](skills/sre-resume-project-selector/SKILL.md) | 有完整 JD，需要从真实项目素材中选择组合 | 项目组合、顺序与表达重点建议 |
 | [`sre-resume-generator`](skills/sre-resume-generator/SKILL.md) | 没有简历，需要从经历开始整理 | 技术演进、业务痛点两种视角的项目描述 |
@@ -79,6 +83,10 @@
 | [`sre-mock-interview`](skills/sre-mock-interview/SKILL.md) | 技术面、部门经理面、HR 面 | 单场演练或按申请连续面试、模拟晋级结论 |
 | [`sre-interview-answer-coach`](skills/sre-interview-answer-coach/SKILL.md) | 某道回答讲不清、项目自查后需要训练，或复盘已有面试题 | 已覆盖/合理展开/真正缺失、30/90 秒表达版本、面试口语去模板化 |
 | [`sre-interview-summary`](skills/sre-interview-summary/SKILL.md) | 按岗位回顾各轮，或聚合多次面试 | 单轮、单岗位和跨岗位复盘 |
+
+## 从浏览样本到招聘分析
+
+用 [BOSS 采集插件](boss-assistant/) 下载 JSON，在仓库中调用 `$sre-job-market-analysis` 并提供文件路径和目标方向。按需继续投递比较、单岗深析和学习规划。统计脚本需要 Node.js 和工作台 Python 环境。[数据契约与命令](shared/recruiting/workflow.md)说明如何保存和校验分析。启动工作台后打开「求职 → 招聘分析」。标签和职位描述只表示样本中提到的内容，不代表市场总体。
 
 ## 快速开始
 
@@ -291,13 +299,17 @@ sre-resume-generator / sre-resume-optimizer
 
 ```text
 operation-resume-auto-generate/
-├── skills/                    # 十二个 Skill 的唯一维护目录
+├── skills/                    # 十六个 Skill 的唯一维护目录
 │   ├── sre-resume-analyzer/
 │   ├── sre-resume-project-selector/
 │   ├── sre-resume-generator/
 │   ├── sre-resume-optimizer/
 │   ├── sre-resume-humanizer/
 │   ├── sre-resume-project-questions/
+│   ├── sre-job-market-analysis/
+│   ├── sre-application-ranker/
+│   ├── sre-job-deep-dive/
+│   ├── sre-learning-roadmap/
 │   ├── sre-competency-profile/
 │   ├── sre-interview-practice-review/
 │   ├── sre-interview-practice/
@@ -365,4 +377,4 @@ npx skills add luozijian1990/operator-resume-auto-generate
 npx skills add .
 ```
 
-插件清单位于 `.codex-plugin/plugin.json`，其中通过 `skills/` 发现全部十二个 Skill；同一份 Skill 定义可供 Codex 与 Claude 使用。
+插件清单位于 `.codex-plugin/plugin.json`，其中通过 `skills/` 发现全部十六个 Skill；同一份 Skill 定义可供 Codex 与 Claude 使用。

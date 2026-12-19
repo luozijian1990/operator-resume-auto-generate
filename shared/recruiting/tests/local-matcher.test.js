@@ -138,4 +138,9 @@ assert.deepEqual(registry.level_definitions, {
   L4: '能设计、优化和深入分析，理解内部机制并处理复杂问题',
 });
 
+const architect = matcher.matchJob(jd({ job_name: 'SRE 架构师', description: '主导智算架构和 Kubernetes 平台建设' }), profile, registry);
+assert.equal(architect.autoSelected, false);
+assert.match(architect.review.join(' '), /决策/);
+assert.equal(architect.hardStop, false);
+assert.equal(matcher.parseSalary('1000-2000元/天'), null);
 console.log('local matcher: PASS');
