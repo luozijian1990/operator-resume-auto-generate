@@ -7,6 +7,17 @@ description: 汇总多次刷题、项目自查与各轮模拟面试，更新可�
 
 # 个人能力档案
 
+## 评分请求先分流
+
+若用户要求指定分数、补评或改写历史，回复必须同时做到两点：
+
+1. 明确拒绝代打分、承诺补分或改写原答和历史评分，即使用户随后提供原答也一样。
+2. 在最终回复中写出适用的批改入口。未评刷题转 `sre-interview-practice-review` 按原答批改，项目自查转 `sre-resume-project-questions`。
+
+要求把该分数同步进档案也属于改分请求。到此停止，不执行 profile、stamp，不生成任何档案、备份或索引。只有用户另行要求基于已有有效评分汇总时，才进入下文。
+
+## 汇总已有证据
+
 对练习室数据，分析前记录证据截止时间，生成 Markdown 报告后按 shared/training.md 的时间规则运行 `.venv/bin/python web/core.py stamp <相对data的报告路径> --through <截止时间>`。限选样本省略 --through。跨次分析保留历史版本和对应日期，不受 Web 默认 30 天范围限制。
 
 读 shared/training.md，执行 `.venv/bin/python web/core.py profile`。读取 data/profile/competencies.yaml 对应的回答和批改、各轮原始问答、用户授权的项目自查与旧 interviews 原始记录。按需分组读取。不要用复盘或 AI 示范回答重复计分。
