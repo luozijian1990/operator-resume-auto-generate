@@ -1,0 +1,799 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kubernetes 集群治理 · SRE 能力图谱</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--bg:#f4f7fb;--paper:#fff;--ink:#11233d;--muted:#536781;--line:#dae3ef;--blue:#185bce;--purple:#7342c2;--green:#05766d;--soft:#edf4ff;--shadow:0 3px 10px #142b4c05}
+:root.dark{color-scheme:dark;--bg:#091221;--paper:#101f34;--ink:#e5efff;--muted:#a1b3cc;--line:#293c56;--blue:#7cb3ff;--purple:#c09afe;--green:#59d6c4;--soft:#1b3354;--shadow:none}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+button,input,select{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button{border:0;padding:0;background:none;text-align:inherit}
+button,nav,.row,.brand,.tools,.title,.cap,.label{display:flex;align-items:center;gap:9px}
+svg{display:block}
+.ico{width:19px;height:19px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+header{background:var(--paper);border-bottom:1px solid var(--line)}
+nav,main{width:min(1320px,92%);margin:auto}
+nav{height:64px}
+.brand{font-size:18px;font-weight:750;letter-spacing:.2px}
+.brand svg{width:32px}
+.crumb{color:var(--muted);font-size:14px;margin-left:12px}
+.crumb span{opacity:.55;margin:0 15px}
+.tools{margin-left:auto}
+.iconbtn{width:36px;height:36px;border:1px solid var(--line);border-radius:9px;justify-content:center}
+.iconbtn:hover,.search:hover{background:var(--soft);color:var(--blue)}
+.search{border:1px solid var(--line);border-radius:9px;padding:6px 9px 6px 12px;color:var(--muted);width:232px;font-size:14px;height:36px}
+kbd,.num,.eyebrow,.level,.tag{font-family:Menlo,Consolas,monospace}
+kbd{margin-left:auto;border:1px solid var(--line);border-radius:4px;padding:0 6px;font-size:12px}
+.title{justify-content:space-between;margin:28px 0 21px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(28px,2.55vw,40px);letter-spacing:-1px;line-height:1.25}
+.title p{margin-top:7px;color:var(--muted)}
+.badge{display:flex;gap:9px;align-items:center;font-size:13px;color:var(--muted)}
+.badge i{display:block;width:7px;height:7px;background:#15af88;border-radius:50%;box-shadow:0 0 0 4px #15af881a}
+.hero{display:grid;grid-template-columns:minmax(0,2.35fr) minmax(328px,1fr);gap:18px}
+.panel,.diagram{border-radius:16px;overflow:hidden;background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow)}
+.diagram{position:relative;color:white;border-color:#203d63;background-color:#0b2245;background-image:radial-gradient(#73b8f52a 1px,transparent 1px),linear-gradient(112deg,#0a1e3c,#103365);background-size:17px 17px,100% 100%;display:flex;flex-direction:column}
+.cap{padding:17px 21px 0;justify-content:space-between}
+.cap strong{font-size:16px}
+.eyebrow{font-size:11px;letter-spacing:1.3px;color:#99bfe8}
+.diagram .iconbtn{width:29px;height:29px;color:#c2dcff;border-color:#ffffff38;border-radius:7px}
+.diagram .iconbtn:hover{background:#ffffff19}
+.scroll{overflow:auto;margin:auto 0}
+#map{width:100%;max-height:342px;min-width:0}
+#map text{fill:#edf6ff;font-weight:550;font-family:Menlo,Consolas,monospace;font-size:13px}
+#map .region{font-size:12px;fill:#aac9f4;letter-spacing:1.5px}
+#map .wire{fill:none;stroke:#72b9f4;stroke-width:1.6}
+#map .dash{stroke-dasharray:5 5}
+#map .hit{cursor:pointer;outline:none}
+.hit .target{fill:transparent;stroke:transparent}
+.hit:is(:hover,:focus-visible,.lit) .target{fill:#68dbff19;stroke:#78ebff;stroke-width:1.5}
+.hit:is(:hover,:focus-visible,.lit) text{fill:#91fcff!important}
+.hit .art{transition:transform .18s}
+.hit:is(:hover,.lit) .art{transform:translateY(-3px)}
+.diagram.full{position:fixed;inset:4vw;z-index:5;box-shadow:0 0 0 100vmax #041226cc}
+.full #map{max-height:78vh}
+.dimensions{padding:20px;display:flex;flex-direction:column;justify-content:center}
+h2{font-size:18px;letter-spacing:.3px}
+.num{font-size:12px;color:var(--muted);margin-left:auto}
+#dims{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:16px 0}
+#dims button{font-size:14px;line-height:1.3;min-height:49px;border:1px solid var(--line);border-radius:9px;padding:10px;font-weight:550}
+#dims .ico{color:var(--blue)}
+#dims button:is(.lit,:hover){border-color:var(--blue);color:var(--blue);background:var(--soft)}
+.tip{font-size:13px;color:var(--muted);gap:6px}
+.tip .ico{width:15px}
+#content{margin-top:22px;--accent:var(--blue);scroll-margin-top:12px}
+#content[data-mode=ai]{--accent:var(--purple)}
+#content[data-mode=org]{--accent:var(--green)}
+.bar{display:flex;align-items:center;border-bottom:1px solid var(--line);padding:0 22px;gap:15px}
+#tabs{display:flex;gap:28px;overflow:auto}
+#tabs button{font-size:16px;white-space:nowrap;padding:18px 0 15px;border-bottom:3px solid transparent;color:var(--muted);font-weight:600}
+#tabs button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+#tabs button:hover{color:var(--ink)}
+#controls{margin-left:auto;font-size:13px;color:var(--muted)}
+#controls button,select{padding:6px 10px;border:1px solid var(--line);border-radius:7px;background:var(--paper)}
+#controls button[aria-pressed=true]{color:var(--accent);border-color:currentColor}
+.tablewrap{overflow:auto}
+table{width:100%;border-spacing:0;table-layout:fixed;min-width:850px;text-align:left}
+th,td{padding:0;border-bottom:1px solid var(--line);vertical-align:middle}
+thead th{background:color-mix(in srgb,var(--accent) 5%,var(--paper));padding:14px 16px;font-size:14px}
+thead th:first-child{width:174px;color:var(--muted)}
+tr>:first-child{position:sticky;left:0;background:var(--paper);z-index:1}
+td,th+th{border-left:1px solid var(--line)}
+tbody button{padding:16px;width:100%;font-size:14px;min-height:68px;line-height:1.65;align-self:stretch}
+tbody th button{font-size:15px}
+tbody th svg{color:var(--accent)}
+td button:hover,tbody th button:hover,.highlight>*{background:color-mix(in srgb,var(--accent) 7%,var(--paper))!important;color:var(--accent)}
+.level{color:var(--accent);font-weight:bold;display:inline-block;font-size:14px;margin-right:8px}
+.help,footer{font-size:13px;color:var(--muted);padding:15px 21px}
+footer{display:flex;justify-content:space-between;gap:14px;padding:18px 0 36px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding:22px}
+[data-kind=ai]{--accent:var(--purple)}
+[data-kind=org]{--accent:var(--green)}
+[data-kind=pro]{--accent:var(--blue)}
+.cards h3{color:var(--accent);font-size:16px;margin-bottom:10px}
+.cards button,.result{display:block;width:100%;padding:12px 6px;border-top:1px solid var(--line);font-size:14px}
+.cards button:hover,.result:hover{background:var(--soft)}
+dialog{background:var(--paper);color:var(--ink);border:1px solid var(--line);padding:24px;border-radius:15px;max-width:min(92%,550px);width:100%;max-height:84dvh;box-shadow:0 15px 60px #001d4530}
+dialog::backdrop{background:#05183188}
+#detail{margin:auto 0 auto auto;max-width:min(100%,455px);height:100dvh;max-height:100dvh;border-radius:0;padding:30px}
+dialog h2{font-size:21px}
+dialog h3{margin:23px 0 7px;font-size:14px;color:var(--muted)}
+dialog .row{justify-content:space-between}
+dialog .maintext{font-size:21px;color:var(--accent);font-weight:600}
+#detail article{padding-bottom:22px;border-bottom:1px solid var(--line)}
+#detail button:not(.iconbtn){margin-top:19px;color:var(--accent)}
+input{background:var(--bg);padding:12px 14px;border:1px solid var(--line);border-radius:8px;width:100%;margin:18px 0}
+.result small{color:var(--muted);display:block;margin-bottom:4px}
+@media(max-width:1050px){
+.hero{grid-template-columns:1fr}.diagram{min-width:0}#dims{grid-template-columns:repeat(4,1fr);margin:10px 0}
+.dimensions{padding:14px 17px}.badge{display:none}.bar{align-items:stretch;flex-direction:column;gap:0}#controls{margin:10px 0;align-self:flex-start}#controls:empty{display:none}
+}
+@media(max-width:740px){
+nav{height:56px}.crumb,.search span,kbd,.eyebrow{display:none}.search{width:36px;padding:0;justify-content:center}
+.title{margin:21px 0 15px}.title p{font-size:13px}.hero{gap:12px}.diagram{border-radius:12px}
+#dims{grid-template-columns:1fr 1fr;gap:6px}#dims button{min-height:39px;padding:7px 9px;font-size:13px}
+#tabs{gap:18px}#tabs button{font-size:14px;padding:13px 0 10px}#tabs .ico{display:none}
+#content{margin-top:14px}.bar{padding:0 13px}thead th:first-child{width:112px}tbody th button{padding:8px;font-size:13px}tbody th .ico{display:none}
+.cards{grid-template-columns:1fr;padding:16px}footer{flex-wrap:wrap}.cap{padding:12px 14px 0}
+#map{min-width:0;max-height:none}.full #map{max-height:none;min-width:480px}.tip{font-size:12px}#detail{padding:21px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.title{margin:20px 0 16px}
+#content{margin-top:18px}
+.bar{justify-content:space-between}
+#controls{display:flex;align-items:center;gap:12px}
+#tracks{display:flex;align-items:center;gap:3px;background:var(--bg);border-radius:9px;padding:4px}
+#tracks button{background:none;border:0;padding:6px 13px;font-weight:600}
+#tracks button[aria-pressed=true]{background:var(--paper);color:var(--accent);box-shadow:0 1px 5px #00153118}
+#tracks button:hover{color:var(--accent)}
+#controls select{color:var(--ink);max-width:100%;height:36px}
+#tabs button{padding:16px 0 14px}
+#tabs button[aria-pressed=true]{color:var(--blue);border-color:var(--blue)}
+#content{--h:216;--rise:38px;--depth:14px}
+#content[data-mode=ai]{--h:262}
+#content[data-mode=org]{--h:174}
+.stairs{
+ display:flex;align-items:flex-end;position:relative;padding:32px 44px 22px 26px;
+ background:radial-gradient(color-mix(in srgb,var(--accent) 13%,transparent) .8px,transparent 1px) 0 0/16px 16px,
+ linear-gradient(180deg,var(--paper),color-mix(in srgb,var(--accent) 4%,var(--paper)));
+ border-bottom:1px solid var(--line)
+}
+.stairs .guide{position:absolute;left:27px;top:22px;color:var(--muted);font-size:13px}
+.guide strong{display:block;font-size:19px;color:var(--ink);margin-bottom:4px}
+.step{
+ flex:1;align-self:stretch;position:relative;isolation:isolate;
+ margin-top:calc(var(--rise) * var(--gap));flex-direction:column;align-items:stretch;
+ padding:17px clamp(12px,1.45vw,23px) 22px;gap:9px;color:#fff;
+ background:linear-gradient(120deg,#ffffff0f,#000b3117),var(--face);
+ --face:hsl(var(--h) var(--sat) var(--lum));
+ box-shadow:inset 1px 0 #ffffff30,0 7px 14px #14254a12;
+ transition:transform .18s ease,box-shadow .18s ease
+}
+.step::before,.step::after{content:"";position:absolute;pointer-events:none}
+.step::before{left:0;right:0;bottom:100%;height:var(--depth);transform:skewX(-45deg);transform-origin:bottom;background:color-mix(in srgb,var(--face) 62%,white);box-shadow:inset 0 -1px #ffffff4d}
+.step:last-child::after{top:0;left:100%;height:100%;width:var(--depth);transform:skewY(-45deg);transform-origin:left;background:color-mix(in srgb,var(--face) 70%,#071329)}
+.step:hover,.step:focus-visible{transform:translateY(-5px);z-index:2}
+.step[aria-pressed=true]{box-shadow:inset 0 -5px #fff9,0 6px 14px #14254a25}
+.step .row{gap:10px}
+.step .ico{width:23px;height:23px}
+.step .code{font:bold 22px Menlo,monospace}
+.step b{font-size:17px}
+.step .desc{font-size:14px;line-height:1.58;overflow-wrap:anywhere;text-wrap:balance}
+.step .mark{margin-left:auto;border:1px solid #ffffff78;border-radius:50%;width:22px;height:22px;justify-content:center;display:flex;align-items:center}
+.mark .ico{width:14px;height:14px;stroke-width:2.6}
+.step[aria-pressed=true] .mark{color:var(--face);background:white}
+#levelInfo{padding:20px 26px 24px}
+#levelInfo h2{font-size:17px;display:flex;align-items:center;margin-bottom:13px}
+#levelInfo .level{font-size:18px}
+#levelInfo .num{font:normal 13px sans-serif}
+.entries{display:grid;grid-template-columns:1fr 1fr;column-gap:34px}
+.entry{padding:14px 0;border-top:1px solid var(--line);font-size:14px;text-align:left}
+.entry .ico{color:var(--accent)}
+.entry strong{min-width:100px}
+.entry:hover,.entry:hover strong{color:var(--accent)}
+.entry .ico:last-child{margin-left:auto;width:16px;flex-shrink:0}
+.single{grid-template-columns:1fr}
+.single .entry{font-size:16px}
+.single .entry strong{min-width:110px}
+.assist{display:block;margin-top:5px;color:var(--muted);font-size:14px}
+@media(min-width:1051px){
+ .dimensions{padding:16px 18px}#dims{margin:12px 0;gap:8px}#dims button{min-height:44px}
+ .diagram:not(.full) #map{max-height:278px}
+}
+@media(max-width:1050px){
+ .bar{gap:8px;padding-bottom:12px}#controls{margin:0;align-self:stretch;flex-wrap:wrap;gap:7px}#controls select{margin-left:auto}
+ .step .row{gap:6px}.step .ico{width:18px;height:18px}.mark .ico{width:12px;height:12px}
+ .step b{font-size:15px}.entries{grid-template-columns:1fr}
+}
+@media(min-width:741px) and (max-width:1100px){
+ .step .row{flex-wrap:wrap}
+ .step b{order:3;flex-basis:100%}
+ .step .code{font-size:18px}
+}
+@media(max-width:740px){
+ #content{--rise:25px;--depth:6px}
+ #tabs{justify-content:space-between;gap:6px}#tabs button{padding:13px 0 9px}
+ #tracks{width:100%}#tracks button{flex:1;justify-content:center;font-size:13px;padding:6px 0}
+ #controls select{margin-left:0;flex:1}
+ .stairs{padding:26px 18px 14px 12px}
+ .stairs .guide{left:13px;top:13px}.guide strong{font-size:14px}.guide span{display:none}
+ .step{padding:10px 0 14px;align-items:center;gap:4px}
+ .step .row{flex-direction:column;gap:5px}.step .code{font-size:16px}
+ .step b{font-size:13px;max-width:2.1em;line-height:1.35;text-align:center}
+ .step .mark,.step .desc{display:none}
+ .step[aria-pressed=true] .code{text-decoration:underline;text-underline-offset:3px}
+ #levelInfo{padding:16px 13px}#levelInfo h2{font-size:15px}
+ .entry,.single .entry{display:grid;grid-template-columns:18px 1fr 16px;gap:5px 10px;font-size:14px}
+ .entry>span{grid-area:2/2/3/4}.entry .ico:last-child{grid-area:1/3}
+}
+@media(prefers-reduced-motion:no-preference){
+ .step .desc,.entries{animation:appear .2s ease-out}
+ @keyframes appear{from{opacity:.25;transform:translateY(4px)}}
+}
+#browse{color:var(--blue);font-weight:600;font-size:14px;padding:6px 10px;background:var(--soft);border-radius:7px;margin-left:13px}
+.crumb{margin-left:5px}
+#library{max-width:min(950px,94%);padding:23px;overflow:hidden;display:none}
+#library[open]{display:flex;flex-direction:column}
+#library input{flex:none}
+#catalog{overflow:auto;overscroll-behavior:contain;padding:0 6px 12px 2px}
+#catalog h3{margin:18px 0 9px;color:var(--ink);font-size:15px}
+#catalog h3 small{margin-left:9px;color:var(--muted)}
+#catalog section:first-child h3{margin-top:0}
+#catalog section>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#catalog a{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:11px;font-size:14px}
+#catalog .ico{color:var(--blue)}
+#catalog small{margin-left:auto;white-space:nowrap;color:var(--muted)}
+#catalog a:hover,#catalog [aria-current],#more:hover{background:var(--soft);border-color:var(--blue)}
+.pager{display:flex;gap:11px;align-items:center;color:var(--muted)}
+#previous .ico{transform:rotate(180deg)}
+.pager .iconbtn{background:var(--paper)}
+.pager .num{white-space:nowrap}
+.title>div:first-child{max-width:80%}
+#controls select{max-width:180px}
+.cards.two{grid-template-columns:1fr 1fr}
+.maintext,.result,.cards button,.entry span,td button,dialog p{white-space:pre-line;overflow-wrap:anywhere}
+#detail article .maintext{font-size:18px}
+#detail .prefix{font-size:14px;color:var(--muted);border-left:2px solid var(--line);padding-left:10px}
+.step .desc,.entry>span,.cards button .excerpt,td button span,.result span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+td button span{white-space:normal;-webkit-line-clamp:4}
+.entry>span{flex:1}
+.single .entry>span{display:block}
+.step{min-width:0}
+.step .desc{white-space:normal}
+#more{padding:10px 18px;border:1px solid var(--line);border-radius:8px;margin:10px auto}
+#map .domain text{font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:15px}
+#map .domain .art{filter:drop-shadow(0 4px 7px #09204766)}
+@media(max-width:1050px){
+ #catalog section>div{grid-template-columns:1fr 1fr}
+ #controls select{max-width:100%}
+}
+@media(max-width:740px){
+ #browse{margin-left:0;padding:6px 8px;gap:4px;font-size:13px}
+ .brand{font-size:15px;gap:6px}.brand svg{width:25px}
+ .title{align-items:flex-start;gap:8px;flex-direction:column}
+ .title>div:first-child{max-width:100%}
+ .pager .iconbtn{height:29px;width:34px}
+ #catalog section>div,.cards.two{grid-template-columns:1fr}
+ #library{padding:15px}
+ .step .desc{display:none}
+ #map .domain text{font-size:13px}#map .domain.dense text{font-size:12px}
+ #dims button{overflow-wrap:anywhere}
+ .entry strong{min-width:0}
+ footer span{overflow-wrap:anywhere}
+ .guide strong{max-width:38vw;line-height:1.3}
+}
+@media(max-width:375px){#browse .ico{display:none}}
+</style>
+<header><nav>
+<div class="brand"><svg viewBox="0 0 32 32" fill="#2266df"><path d="M16 0 32 8 16 16 0 8Z M0 12 16 20 32 12V18L16 26 0 18Z M0 22 16 30 32 22V25L16 32 0 25Z"/></svg>SRE 能力图谱</div>
+<button id="browse" aria-label="切换能力模型">模型目录</button><div class="crumb"></div>
+<div class="tools"><button class="search" aria-label="搜索能力" id="search"><span>搜索全部模型</span><kbd>/</kbd></button><button class="iconbtn" id="theme" aria-label="切换主题"></button></div>
+</nav></header>
+<main>
+<div class="title"><div><h1>Kubernetes 集群治理</h1><p>从集群架构到多集群管理，沿八个技术维度查看能力演进。</p></div><div class="pager"><button id="previous" class="iconbtn" aria-label="上一个模型"></button><span class="num" id="number"></span><button id="next" class="iconbtn" aria-label="下一个模型"></button></div></div>
+<div class="hero">
+<section class="diagram">
+<div class="cap"><div class="row"><strong>集群架构</strong><span class="eyebrow">/ INTERACTIVE MAP</span></div><button class="iconbtn" id="expand" aria-label="放大架构图"></button></div>
+<div class="scroll"><svg viewBox="0 0 820 314" id="map" aria-label="Kubernetes 集群架构，选择组件查看相关能力"></svg></div>
+</section>
+<section class="panel dimensions"><div class="row"><h2>技术维度</h2><span class="num">01 — 08</span></div><div id="dims"></div><div class="row tip">选择节点或维度，查看能力演进</div></section>
+</div>
+<section id="content" class="panel">
+<div class="bar"><div id="tabs" role="group" aria-label="视图"></div><div id="controls"></div></div>
+<div id="view"></div>
+</section>
+<footer><span>专业能力、AI 辅助能力与组织成熟度独立评价，缺少信息时记为未评估。</span><span>来源 · Project-Skills / modern / cluster.md</span></footer>
+</main>
+<dialog id="library" aria-labelledby="libraryTitle"><div class="row"><h2 id="libraryTitle">能力模型目录</h2><button class="iconbtn" aria-label="关闭"></button></div><input placeholder="按模型或维度筛选" aria-label="筛选模型"><div id="catalog"></div></dialog>
+<dialog id="detail" aria-labelledby="detailTitle"></dialog>
+<dialog id="find" aria-labelledby="searchTitle"><div class="row"><h2 id="searchTitle">搜索能力</h2><button class="iconbtn" aria-label="关闭"></button></div><input placeholder="搜索全部领域，如 GPU A3、回退、etcd" aria-label="搜索词"><div id="results"></div></dialog>
+<script id="model" type="application/json"><!--ATLAS_DATA--></script>
+<script>
+const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s))
+const {pages,rules}=JSON.parse($('#model').textContent)
+const slugs=Object.keys(pages)
+const groups=[...new Set(slugs.map(key=>pages[key].category))]
+let current,page,model,symbols,titles
+function readHash(){
+ try{
+  const key=decodeURIComponent(location.hash.slice(1))
+  if(slugs.includes(key))return key
+ }catch{}
+ return 'cluster'
+}
+function switchPage(key){
+ for(const d of all('dialog[open]'))d.close()
+ if($('.diagram.full'))expand()
+ current=key
+ page=pages[key]
+ model=page.cards
+ symbols=key==='cluster'?clusterSymbols:model.map(c=>c.symbol)
+ titles={...scale}
+ if(!model[0].org)delete titles.org
+
+ mode='pro'
+ view='stairs'
+ showZero=false
+ dimension=0
+ overviewOn=true
+ Object.assign(selected,{pro:3,ai:3,org:2})
+ document.title=page.title+' · SRE 能力图谱'
+ $('h1').textContent=page.title
+ $('.title p').textContent=page.intro||page.order.map(i=>model[i].label).join(page.kind==='hub'?' · ':' → ')
+ $('.crumb').textContent=page.category
+ $('.cap strong').textContent=page.caption
+ $('.eyebrow').textContent='/ '+({cluster:'INTERACTIVE MAP',flow:'PROCESS FLOW',cycle:'FEEDBACK LOOP',hub:'COMPONENT MAP'})[page.kind]
+ $('#map').setAttribute('aria-label',page.caption+'，选择节点查看能力演进')
+ $('.dimensions .num').textContent='01 — '+String(model.length).padStart(2,'0')
+ $('#dims').innerHTML=model.map((m,i)=>`<button data-ids="${i}">${icon(symbols[i])}${escapeText(m.name)}</button>`).join('')
+ $('footer span:last-child').textContent='来源 · Project-Skills / '+page.source
+ $('footer span:first-child').textContent=titles.org?'专业能力、AI 辅助能力与组织成熟度独立评价，缺少信息时记为未评估。':'原文按交付阶段列出指标，未定义组织成熟度。'
+ $('#number').textContent=String(slugs.indexOf(key)+1).padStart(2,'0')+' / '+slugs.length
+ layout()
+ render()
+ scrollTo(0,0)
+}
+function navigate(key){
+ if(key!==current)history.pushState(null,'','#'+encodeURIComponent(key))
+ switchPage(key)
+}
+function move(delta){
+ navigate(slugs[(slugs.indexOf(current)+delta+slugs.length)%slugs.length])
+}
+function directory(){
+ $('#libraryTitle').textContent='模型目录 · '+groups.length+' 组 / '+slugs.length+' 个方向'
+ const term=$('#library input').value.trim().toLowerCase()
+ const groupsHtml=groups.map(group=>{
+  const items=slugs.filter(k=>pages[k].category===group&&
+    [group,k,k==="cluster"?"k8s":"",pages[k].title,...pages[k].cards.map(c=>c.name)].join(' ').toLowerCase().includes(term))
+  if(!items.length)return ''
+  return `<section><h3>${group}<small>${items.length}</small></h3><div>${items.map(k=>
+   `<a href="#${encodeURIComponent(k)}" data-slug="${k}" ${k===current?'aria-current="page"':''}>
+   ${icon(pages[k].cards[0].symbol||'stack')}<span>${escapeText(pages[k].title)}</span><small>${pages[k].cards.length} 维</small></a>`).join('')}</div></section>`
+ }).join('')
+ $('#catalog').innerHTML=groupsHtml||'<p>没有匹配的模型，请换个关键词。</p>'
+}
+$('#library input').oninput=directory
+$('#library button').onclick=()=>$('#library').close()
+$('#catalog').onclick=e=>{
+ const link=e.target.closest('a')
+ if(!link||e.metaKey||e.ctrlKey||e.shiftKey)return
+ e.preventDefault()
+ navigate(link.dataset.slug)
+}
+$('#browse').onclick=()=>{
+ $('#library input').value=''
+ directory()
+ $('#library').showModal()
+ $('#catalog').scrollTop=0
+ $('#library input').focus()
+}
+$('#previous').onclick=()=>move(-1)
+$('#next').onclick=()=>move(1)
+window.addEventListener('hashchange',()=>switchPage(readHash()))
+
+const paths={
+ stairs:'M2 20h5v-6h6V8h5V3h4',
+ book:'M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14',
+ tools:'M3 6h6m4 0h8M3 17h11m4 0h3M9 3h4v6H9zM14 14h4v6h-4z',
+ check:'M4 12l5 5L20 6',
+ down:'M5 9l7 7 7-7',
+ stack:'M12 2 2 7l10 5 10-5Z M2 12l10 5 10-5M2 17l10 5 10-5',
+ node:'M3 3h18v7H3z M3 14h18v7H3z M6 6.5h2 M6 17.5h2',
+ db:'M4 6a8 3.5 0 1 1 16 0 8 3.5 0 1 1-16 0v12a8 3.5 0 0 0 16 0V6 M4 12a8 3.5 0 0 0 16 0',
+ net:'M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6zM12 8v4M5 16v-4h14v4',
+ split:'M3 5h4c5 0 5 14 10 14h4m-4-4 4 4-4 4M3 19h4q2 0 3-3M14 8q1-3 3-3h4m-4-4 4 4-4 4',
+ shield:'M12 2 3 6v5q0 7 9 11 9-4 9-11V6Z M8 12l3 3 5-6',
+ pulse:'M2 12h5l3-8 4 16 3-8h5',
+ globe:'M2 12a10 10 0 1 1 20 0 10 10 0 1 1-20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20',
+ search:'M3 10a7 7 0 1 1 14 0 7 7 0 1 1-14 0m12 5 6 6',
+ moon:'M21 14A9.5 9.5 0 0 1 10 3a9.5 9.5 0 1 0 11 11Z',
+ sun:'M7 12a5 5 0 1 1 10 0 5 5 0 1 1-10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5',
+ expand:'M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6',
+ close:'M5 5l14 14M19 5 5 19',
+ cursor:'M3 2l6 18 3-7 7-3Z M13 13l8 8',
+ grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+ spark:'M10 4q0 9 9 9-9 0-9 9 0-9-9-9 9 0 9-9ZM19 1v7M15.5 4.5h7',
+ chart:'M4 20v-5h3v5zM11 20V9h3v11zM18 20V3h3v17z',
+ compare:'M3 5h7v14H3zM14 5h7v14h-7z',
+ arrow:'M3 12h18m-7-7 7 7-7 7'
+}
+function icon(key){return '<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[key]+'"/></svg>'}
+$('#previous').innerHTML=$('#next').innerHTML=icon('arrow')
+$('#library button').innerHTML=icon('close')
+$('#browse').insertAdjacentHTML('afterbegin',icon('grid'))
+const clusterSymbols=['stack','node','db','net','split','shield','pulse','globe']
+const modes={pro:'专业能力',ai:'AI 辅助能力',org:'组织成熟度'}
+const scale={pro:['未接触','基础认知','工程操作','独立解决','设计优化'],ai:['未使用','核对解释','生成验证','独立纠错','流程构建','体系治理'],org:['单次操作','团队流程','标准验证','指标治理','持续改进']}
+const grade=(k,i)=>k==='org'?'0'+(i+1):k==='ai'?'A'+i:'L'+i
+const stageName=(k,i)=>k==='org'&&!page.source.startsWith('modern/')?'组织等级':titles[k][i]
+const level=(k,i)=>'<span class="level">'+grade(k,i)+'</span>'+stageName(k,i)
+const escapeText=v=>v.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+function bootTheme(dark){
+ document.documentElement.classList.toggle('dark',dark)
+ $('#theme').innerHTML=icon(dark?'sun':'moon')
+ $('#theme').title=dark?'浅色模式':'深色模式'
+}
+let dark=matchMedia('(prefers-color-scheme:dark)').matches
+try{dark=JSON.parse(localStorage.getItem('sre-atlas-dark'))??dark}catch{}
+bootTheme(dark)
+$('#theme').onclick=()=>{bootTheme(dark=!dark);try{localStorage.setItem('sre-atlas-dark',dark)}catch{}}
+$('#search').insertAdjacentHTML('afterbegin',icon('search'))
+$('.tip').insertAdjacentHTML('afterbegin',icon('cursor'))
+$('#find button').innerHTML=icon('close')
+$('#find button').onclick=()=>$('#find').close()
+$('#expand').innerHTML=icon('expand')
+function expand(){
+ const full=$('.diagram').classList.toggle('full')
+ $('#expand').innerHTML=icon(full?'close':'expand')
+ $('#expand').ariaLabel=full?'还原架构图':'放大架构图'
+ document.body.style.overflow=full?'hidden':''
+ for(const el of all('header,.title,.dimensions,#content,footer'))el.inert=full
+}
+$('#expand').onclick=expand
+// A single API hub serves the controllers and kubelets. Dashed lines denote management.
+function component(x,y,key,label,ids,width=140){
+ return `<g class="hit" data-ids="${ids}" tabindex="0" role="button" aria-label="${label} · ${ids.split(',').map(i=>model[i].name).join('、')}" transform="translate(${x} ${y})">
+ <rect class="target" x="${-width/2}" y="-39" width="${width}" height="100" rx="10"/>
+ <g class="art"><use href="#plate" y="10"/><use href="#${key}"/></g>
+ <text text-anchor="middle" y="52">${label}</text></g>`
+}
+function cube(x,y,s,color='blue'){
+ return `<g transform="translate(${x} ${y}) scale(${s})" stroke="#b4e0ff" stroke-width="1.2">
+ <path fill="url(#${color})" d="M-25-13 0 0 25-13V14L0 27-25 14Z"/>
+ <path fill="#05246a" opacity=".32" stroke="none" d="M0 0 25-13V14L0 27Z"/>
+ <path fill="${color==='blue'?'#79c5ff':'#6bf5e2'}" d="M-25-13 0-26 25-13 0 0Z"/><path d="M0 0V27"/></g>`
+}
+function boxes(color){return cube(-13,-10,.44,color)+cube(13,-10,.44,color)+cube(0,4,.44,color)}
+function block(key,sign){
+ return `<g id="${key}">${cube(0,-4,1)}<g transform="translate(-22,-14) skewY(26) scale(.78)" fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="${paths[sign]}"/></g></g>`
+}
+$('#map').innerHTML=`<defs>
+<linearGradient id="blue" x2="0" y2="1"><stop stop-color="#359dff"/><stop offset="1" stop-color="#1556d2"/></linearGradient>
+<linearGradient id="aqua" x2="0" y2="1"><stop stop-color="#40d9cb"/><stop offset="1" stop-color="#087c99"/></linearGradient>
+<g id="plate" stroke="#66bbff"><path fill="#0e4182" d="M-39 0 0-21 39 0V6L0 27-39 6Z"/><path fill="#185593" d="M-39 0 0-21 39 0 0 21Z"/></g>
+${block('api','shield')}${block('schedule','split')}${block('manager','pulse')}
+<g id="etcd">${[-2,-14,-26].map(y=>`<g transform="translate(0 ${y})" stroke="#a8e7ff"><path d="M-23 0v11a23 9 0 0 0 46 0V0" fill="url(#blue)"/><ellipse rx="23" ry="9" fill="#79c5ff"/></g>`).join('')}</g>
+<g id="worker">${boxes('aqua')}</g><g id="fleet">${boxes('blue')}</g>
+<g id="bridge">${cube(0,-5,.87,'aqua')}<path d="M-14-17 0-10 14-17M-14-9 0-16 14-9" fill="none" stroke="#075975" stroke-width="2"/></g>
+</defs>
+<g id="layout"></g>`
+const narrow=matchMedia('(max-width:740px)')
+// Place the ordered path in two rows on wide screens and two columns on phones.
+function drawMap(compact){
+ const kind=page.kind,count=model.length
+ const hub=kind==='hub', loop=kind==='cycle'
+ const width=compact?400:820
+ const height=hub?(compact?386:342):(compact?Math.ceil(count/2)*132+50:314)
+ const x=width/2,y=height/2
+ const pts=[]
+ if(hub){
+  for(let i=0;i<count;i++){
+   const left=i%2===0, n=left?Math.ceil(count/2):Math.floor(count/2)
+   const u=(Math.floor(i/2)+.5)/n
+   pts.push([u*(width-24)+12,left?65:height-85])
+  }
+ }else if(compact){
+  for(let i=0;i<count;i++){
+   const col=i<Math.ceil(count/2)?0:1
+   const len=col?Math.floor(count/2):Math.ceil(count/2)
+   const j=col?count-1-i:i
+   pts.push([col?297:103,(height-22)*(j+.5)/len])
+  }
+ }else if(count<=4&&!loop){
+  for(let i=0;i<count;i++)pts.push([width*(i+.5)/count,143])
+ }else{
+  const first=Math.ceil(count/2)
+  for(let i=0;i<count;i++){
+   const upper=i<first
+   const len=upper?first:count-first
+   pts.push([96+(len===1?.5:(upper?i:count-1-i)/(len-1))*(width-192),upper?68:223])
+  }
+ }
+ const center=[x,y-4]
+ const wires=pts.map(([a,b],i)=>{
+  if(!hub&&!loop&&i===count-1)return ''
+  const [c,d]=hub?center:pts[(i+1)%count]
+  const dx=c-a,dy=d-b
+  const end=hub?0:1/Math.max(Math.abs(dx)/60,Math.abs(dy)/(dy>0?43:67))
+  const start=1/Math.max(Math.abs(dx)/44,Math.abs(dy)/(dy>0?62:40))
+  const shape=hub?`M${a} ${b+(b<d?62:-38)}V${d}H${c}`:
+    `M${a+dx*start} ${b+dy*start}L${c-dx*end} ${d-dy*end}`
+  return `<path d="${shape}" class="wire" ${hub?'':'marker-end="url(#tip)"'}/>`
+ }).join('')
+ const art=page.order.map((i,j)=>{
+  const [a,b]=pts[j], m=model[i]
+  const id=m.symbol==='db'?'etcd':'art'+j
+  const asset=id==='etcd'?'':block(id,m.symbol).replace('url(#blue)',j%2?'url(#aqua)':'url(#blue)')
+  return '<defs>'+asset+'</defs>'+component(a,b,id,escapeText(m.label),String(i),compact?(hub&&count===7?92:124):168)
+ }).join('')
+ $('#map').setAttribute('viewBox',`0 0 ${width} ${height}`)
+ $('#layout').innerHTML=`<defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 6 3 0 6Z" fill="#8acfff"/></marker></defs>
+  <rect x="12" y="8" width="${width-24}" height="${height-16}" rx="14" fill="#3786ff09" stroke="#8dc8ff36"/>
+  ${wires}
+  ${hub?`<g transform="translate(${x} ${y-4})"><rect x="-86" y="-22" width="172" height="44" rx="10" fill="#16487a" stroke="#85e3ee"/><text y="5" text-anchor="middle">${page.caption}</text></g>`:''}
+  ${art}`
+}
+function layout(){
+ $('#layout').classList.toggle('domain',page.kind!=='cluster')
+ $('#layout').classList.toggle('dense',page.kind==='hub'&&model.length===7)
+ if(page.kind!=='cluster'){
+  drawMap(narrow.matches)
+  bindNodes()
+  resetLight()
+  return
+ }
+ const compact=narrow.matches
+ $('#map').setAttribute('viewBox',compact?'0 0 408 492':'0 0 820 314')
+ $('#layout').innerHTML=compact?`
+ <rect x="12" y="8" width="384" height="237" rx="12" stroke="#678fd166" fill="#68abff0b"/>
+ <text class="region" x="25" y="29">CONTROL PLANE</text>
+ <rect x="12" y="258" width="384" height="225" rx="12" stroke="#58d7d977" fill="#28e4de08"/>
+ <text class="region" x="25" y="280" style="fill:#82ddd8">DATA PLANE</text>
+ <path class="wire" d="M143 72H264M305 110V128H204V175H143M204 175H264M204 175V320H143M204 320H264"/>
+ <path class="wire dash" d="M204 320V423H143M204 423H264"/>
+ ${component(103,68,'etcd','etcd','2')}
+ ${component(305,68,'api','API Server','0,5')}
+ ${component(103,176,'schedule','Scheduler','4')}
+ ${component(305,176,'manager','Controller Manager','6,0',180)}
+ ${component(103,316,'worker','Worker Node 01','1,6')}
+ ${component(305,316,'worker','Worker Node 02','1,4')}
+ ${component(103,419,'bridge','CNI Network','3')}
+ ${component(305,419,'fleet','Cluster B','7')}`:`<rect x="19" y="11" rx="12" width="782" height="139" stroke="#678fd166" fill="#68abff0b"/>
+<rect x="19" y="172" rx="12" width="591" height="131" stroke="#58d7d977" fill="#28e4de08"/>
+<text class="region" x="36" y="33">CONTROL PLANE</text>
+<text class="region" x="36" y="194" style="fill:#82ddd8">DATA PLANE</text>
+<path class="wire" d="M137 78H273 M357 78H462 M315 38V25H689V38 M315 136V161H138V191 M315 161H508V191"/>
+<path class="wire dash" d="M177 232H469M315 161H790V227H751"/>
+<g fill="#a3e3ff">${[[315,161],[138,191],[508,191],[273,78],[357,78],[462,78],[689,38]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3"/>`).join('')}</g>
+${component(97,77,'etcd','etcd','2')}
+${component(315,77,'api','API Server','0,5')}
+${component(503,77,'schedule','Scheduler','4')}
+${component(689,77,'manager','Controller Manager','6,0',172)}
+${component(138,231,'worker','Worker Node 01','1,6',158)}
+${component(323,231,'bridge','CNI Network','3')}
+${component(508,231,'worker','Worker Node 02','1,4',158)}
+${component(709,231,'fleet','Cluster B','7')}
+<text x="709" y="181" class="region" text-anchor="middle">MULTI-CLUSTER</text>`
+ bindNodes()
+ resetLight()
+}
+
+let mode='pro',dimension=0,showZero=false
+function light(ids){
+ for(const el of all('[data-ids]'))el.classList.toggle('lit',el.dataset.ids.split(',').some(i=>ids.includes(i)))
+ for(const el of all('tr[data-row]'))el.classList.toggle('highlight',ids.includes(el.dataset.row))
+}
+const resetLight=()=>light(!overviewOn?[String(dimension)]:[])
+function bindNodes(){
+for(const el of all('[data-ids]')){
+ const ids=el.dataset.ids.split(',')
+ el.onmouseenter=el.onfocus=()=>light(ids)
+ el.onmouseleave=el.onblur=resetLight
+ el.onclick=()=>{
+  if($('.diagram.full'))expand()
+  if(ids.length===1)return goDimension(+ids[0])
+  $('#detail').innerHTML=dialogHead(el.querySelector('text').textContent)+
+   (ids.includes('1')?'<h3>工作节点</h3><p>kubelet 通过容器运行时管理 Pod，并向控制面报告节点状态。两个节点分别展示维护与调度视角。</p>':'')+
+   '<h3>相关技术维度</h3>'+ids.map(i=>`<button data-dimension="${i}">${icon(symbols[i])}${model[i].name}${icon('arrow')}</button>`).join('')
+  openDetail()
+ }
+ if(el.tagName!=='BUTTON')el.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();el.onclick()}}
+}
+}
+
+const views={stairs:'能力演进',matrix:'能力矩阵',compare:'维度对照'}
+const overview={
+ pro:['解释核心组件的职责和依赖','按流程核查集群状态与配置','定位异常，恢复受影响的服务','设计治理方案与失败保护'],
+ ai:['对照原始资料核实模型解释','给出任务约束，独立校验产物','用反例纠正模型的错误判断','把 AI 接入可复用的受控流程','跨团队评估效果，处置模型退化'],
+ org:['针对单个问题人工处理','建立团队可重复的操作流程','用标准化检查验证操作结果','按运行指标调整治理策略','跨团队复盘并持续改进']
+}
+const stages={
+ pro:['book','tools','search','stack'],
+ ai:['book','tools','search','net','chart'],
+ org:['cursor','node','check','pulse','globe']
+}
+const selected={pro:3,ai:3,org:2}
+let view='stairs',overviewOn=true
+function goDimension(i){
+ if(view==='compare')return compare(i)
+ $('#detail').close()
+ dimension=i
+ overviewOn=false
+ view='stairs'
+ showContent()
+}
+function showContent(){
+ render()
+ $('#content').scrollIntoView({block:'start'})
+ $('#controls select').focus({preventScroll:true})
+}
+function compare(i){
+ $('#detail').close()
+ dimension=i
+ overviewOn=false
+ view='compare'
+ showContent()
+}
+function controls(){
+ const compareOnly=view==='compare'
+ $('#controls').innerHTML=(compareOnly?'':`<div id="tracks" role="group" aria-label="评价体系">${Object.keys(titles).map(k=>
+  `<button data-track="${k}" aria-pressed="${mode===k}">${modes[k]}</button>`).join('')}</div>`)+
+ (view==='matrix'?(mode==='org'?'':`<button aria-pressed="${showZero}" id="zero">${showZero?'隐藏':'显示'} ${grade(mode,0)}</button>`):
+ `<select aria-label="选择技术维度">${compareOnly?'':'<option value="-1">全部维度</option>'}${model.map((m,i)=>`<option value="${i}">${escapeText(m.name)}</option>`).join('')}</select>`)
+ const filter=$('#controls select')
+ if(filter){
+  filter.value=overviewOn?'-1':String(dimension)
+  filter.onchange=()=>{
+   overviewOn=filter.value==='-1'
+   if(!overviewOn)dimension=Number(filter.value)
+   render()
+   $('#controls select').focus({preventScroll:true})
+  }
+ }
+ if($('#zero'))$('#zero').onclick=()=>{showZero=!showZero;render();$('#zero').focus({preventScroll:true})}
+}
+$('#controls').onclick=e=>{
+ const b=e.target.closest('button[data-track]')
+ if(!b)return
+ mode=b.dataset.track
+ render()
+ $('#tracks [aria-pressed=true]').focus({preventScroll:true})
+}
+function stairs(){
+ const k=mode,offset=k==='org'?0:1
+ const name=overviewOn?'全部维度':model[dimension].name
+ let list=overviewOn?overview[k]:model[dimension][k].slice(offset)
+ if(overviewOn&&current!=='cluster'){
+  // Each step previews one concrete criterion. All dimensions are shown below.
+  list=model[0][k].slice(offset).map((_,i)=>{
+   const example=model.find(m=>!m[k][i+offset].startsWith('同上'))||model[0]
+   return example.name+' · '+example[k][i+offset]
+  })
+ }
+ $('#view').innerHTML=`<div class="stairs" role="group" aria-label="${escapeText(name)} · ${modes[k]}">
+ <div class="guide"><strong>${escapeText(name)}</strong><span>选择台阶，查看该阶段的能力要求</span></div>
+ ${list.map((text,i)=>{
+  const j=i+offset
+  const gap=list.length-i-1
+  const lum=k==='org'?34-i*3:k==='ai'?52-i*5:46-i*6
+  return `<button class="step" title="${escapeText(text)}" style="--gap:${gap};--lum:${lum}%;--sat:${k==='ai'?58:75}%" data-step="${j}" aria-pressed="${selected[k]===j}" aria-controls="levelInfo">
+  <span class="row">${icon(stages[k][i])}<span class="code">${grade(k,j)}</span><b>${stageName(k,j)}</b><span class="mark">${icon(selected[k]===j?'check':'down')}</span></span>
+  <span class="desc">${escapeText(text)}</span></button>`
+ }).join('')}</div><div id="levelInfo" aria-live="polite"></div>`
+ $('#view').querySelector('.stairs').onclick=e=>{
+  const b=e.target.closest('[data-step]')
+  if(!b)return
+  selected[k]=Number(b.dataset.step)
+  for(const el of all('[data-step]')){
+   const active=el===b
+   el.setAttribute('aria-pressed',active)
+   el.querySelector('.mark').innerHTML=icon(active?'check':'down')
+  }
+  levelInfo()
+  const r=$('#levelInfo').getBoundingClientRect()
+  if(r.top>innerHeight-150)$('#view').scrollIntoView({block:'start'})
+ }
+ levelInfo()
+}
+function levelInfo(){
+ const k=mode,j=selected[k]
+ const rows=model.map((m,i)=>{
+  if(!overviewOn&&i!==dimension)return ''
+  const assist=!overviewOn&&k==='pro'?`<span class="assist">使用 AI 时 · ${escapeText(m.assist[j-1])}</span>`:''
+  return `<button class="entry" data-cell="${i}:${k}:${j}">${icon(symbols[i])}<strong>${escapeText(m.name)}</strong><span>${escapeText(m[k][j])}${assist}</span>${icon('arrow')}</button>`
+ }).join('')
+ $('#levelInfo').innerHTML=`<h2>${level(k,j)}<span class="num">${overviewOn?model.length+' 个维度':'点击下方查看详情'} </span></h2><div class="entries ${overviewOn?'':'single'}">${rows}</div>`
+}
+function render(){
+ $('#content').dataset.mode=view==='compare'?'compare':mode
+ $('#tabs').innerHTML=Object.entries(views).map(([k,title],i)=>`<button data-view="${k}" aria-pressed="${view===k}">${icon(['stairs','grid','compare'][i])}${title}</button>`).join('')
+ controls()
+ if(view==='stairs')stairs()
+ else if(view==='compare'){
+  $('#view').innerHTML='<div class="cards'+(titles.org?'':' two')+'">'+Object.keys(titles).map(k=>`<section data-kind="${k}"><h3>${modes[k]}</h3>${model[dimension][k].map((v,j)=>`<button data-cell="${dimension}:${k}:${j}">${level(k,j)}<span class="excerpt">${escapeText(v)}</span></button>`).join('')}</section>`).join('')+'</div>'
+ }else{
+  const k=mode
+  const indices=titles[k].map((_,i)=>i).filter(i=>i||showZero||k==='org')
+  $('#view').innerHTML=`<div class="tablewrap"><table aria-label="${modes[k]}" style="min-width:${174+indices.length*170}px">
+  <thead><tr><th scope="col">技术维度</th>${indices.map(i=>`<th scope="col">${level(k,i)}</th>`).join('')}</tr></thead>
+  <tbody>${model.map((m,i)=>`<tr data-row="${i}"><th scope="row"><button data-compare="${i}">${icon(symbols[i])}${escapeText(m.name)}</button></th>${indices.map(j=>`<td><button data-cell="${i}:${k}:${j}"><span>${escapeText(m[k][j])}</span></button></td>`).join('')}</tr>`).join('')}</tbody></table></div>
+  <p class="help">${k==='ai'?'A2 需独立校验 AI 产物，A4 需可复用的 AI 流程，A5 需跨团队评估和改进。':k==='pro'?'点击单元格查看对应的 AI 辅助要求，点击维度名称对照各项等级。':'组织等级描述团队实践，不折算为个人等级。'}</p>`
+ }
+ resetLight()
+}
+$('#tabs').onclick=e=>{
+ const b=e.target.closest('button')
+ if(!b)return
+ view=b.dataset.view
+ if(view==='compare')overviewOn=false
+ render()
+ $('#tabs [aria-pressed=true]').focus({preventScroll:true})
+}
+const dialogHead=name=>`<div class="row"><h2 id="detailTitle">${name}</h2><button class="iconbtn" data-close aria-label="关闭">${icon('close')}</button></div>`
+function openDetail(){
+ const d=$('#detail')
+ if(!d.open)d.showModal()
+ d.scrollTop=0
+ d.querySelector('button').focus()
+}
+function detail(id){
+ $('#find').close()
+ const [r,k,col]=id.split(':'), i=+r,j=+col,m=model[i]
+ let inherited=''
+ if(k==='org'&&m[k][j].includes('同上')){
+  for(let n=j-1;n>=0;n--){
+   inherited='<h3>沿用第 '+(n+1)+' 级</h3><p class="prefix">'+escapeText(m[k][n])+'</p>'+inherited
+   if(!m[k][n].includes('同上'))break
+  }
+ }
+ const relation=k==='pro'&&j>0?`<h3>使用 AI 时的专业判断</h3><p>${escapeText(m.assist[j-1])}</p>`:''
+
+ $('#detail').innerHTML=dialogHead(escapeText(m.name))+`<article data-kind="${k}"><h3>${modes[k]} · ${level(k,j)}</h3><p class="maintext">${escapeText(m[k][j])}</p>${inherited}${relation}
+ ${k==='ai'?'<h3>等级判定</h3><p>'+escapeText(rules[j])+'</p>':''}
+ ${[j-1,j+1].filter(t=>m[k][t]).map(t=>`<button data-cell="${i}:${k}:${t}">${t<j?'上一阶段':'下一阶段'} · ${grade(k,t)}${icon('arrow')}</button><p>${escapeText(m[k][t])}</p>`).join('')}</article>
+ <button data-compare="${i}">对照该维度的各项等级 ${icon('arrow')}</button>`
+ openDetail()
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button')
+ if(b?.dataset.page){
+  $('#find').close()
+  if(b.dataset.page!==current)navigate(b.dataset.page)
+  const [r,k,col]=b.dataset.cell.split(':')
+  dimension=Number(r)
+  overviewOn=false
+  mode=k
+  const index=Number(col)
+  view=index===0&&k!=='org'?'matrix':'stairs'
+  if(view==='matrix')showZero=true
+  else selected[k]=index
+  render()
+  $('#content').scrollIntoView({block:'start'})
+ }
+ if(b?.dataset.cell)detail(b.dataset.cell)
+ if(b?.dataset.dimension!==undefined)goDimension(+b.dataset.dimension)
+ if(b?.dataset.compare!==undefined)compare(+b.dataset.compare)
+ if(b?.hasAttribute('data-close'))$('#detail').close()
+ if(e.target.tagName==='DIALOG'){
+  const r=e.target.getBoundingClientRect()
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()
+ }
+})
+function results(limit=40){
+ const term=$('#find input').value.trim().toLowerCase()
+ const words=term.split(/\s+/)
+ const entries=[]
+ const keys=term?[current,...slugs.filter(key=>key!==current)]:[current]
+ for(const key of keys){
+  const p=pages[key]
+  p.cards.forEach((m,i)=>Object.keys(scale).filter(k=>m[k]).forEach(k=>m[k].forEach((v,j)=>{
+   const assist=k==='pro'&&j?m.assist[j-1]:''
+   const title=k==='org'&&!p.source.startsWith('modern/')?'':scale[k][j]
+   const label=p.title+' / '+m.name+' · '+modes[k]+' '+grade(k,j)+' '+title
+   const text=((key==='cluster'?'k8s ':'')+key+' '+label+' '+v+' '+assist).toLowerCase()
+   if(term?!words.every(w=>text.includes(w)):k!=='pro'||j!==3)return
+   entries.push([key,i,k,j,label,v,assist])
+  })))
+ }
+ const shown=entries.slice(0,limit).map(([key,i,k,j,label,v,assist])=>
+  `<button class="result" data-page="${key}" data-cell="${i}:${k}:${j}"><small>${escapeText(label)}</small><span>${escapeText(v)}${assist&&term?'<br>AI 辅助 · '+escapeText(assist):''}</span></button>`)
+ $('#results').innerHTML=(term?entries.length+' 条匹配结果':'当前领域 · 独立解决')+shown.join('')+
+  (entries.length>limit?'<button id="more">继续显示</button>':'')
+ if($('#more'))$('#more').onclick=()=>{results(limit+40);all('.result')[limit].focus()}
+}
+$('#find input').oninput=()=>results()
+$('#search').onclick=()=>{results();$('#find').showModal();$('#find input').select()}
+document.addEventListener('keydown',e=>{
+ if($('dialog[open]'))return
+ if($('.diagram.full')){if(e.key==='Escape')expand();return}
+ if(e.key==='/'&&!e.metaKey&&!e.ctrlKey){e.preventDefault();$('#search').click()}
+})
+narrow.addEventListener('change',layout)
+switchPage(readHash())
+</script>
+</html>

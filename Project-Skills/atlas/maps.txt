@@ -1,0 +1,68 @@
+# 文件名 图形 图名 维度=图标:标签（维度名中的空格写作下划线）；可选末尾序号指定连线顺序
+[云原生与平台]
+cluster cluster 集群架构
+workloads flow 应用运行路径 工作负载=stack:工作负载 配置管理=db:运行配置 健康检查=pulse:健康探针 弹性伸缩=chart:弹性策略 流量治理=split:流量入口 有状态应用=node:持久卷 216354
+platform hub 自助服务平台 服务目录=book:服务目录 自助服务=cursor:自助申请 标准模板=stack:交付模板 平台_API=net:平台接口 权限治理=shield:权限边界 开发者体验=chart:使用反馈
+iac flow 资源变更流程 资源建模=node:资源声明 模块复用=stack:公共模块 状态管理=db:状态映射 变更审查=search:计划审查 漂移检测=pulse:漂移检测 策略治理=shield:策略检查 213465
+gitops cycle 版本交付循环 配置管理=book:版本声明 状态同步=net:状态同步 渐进发布=split:灰度放量 质量门禁=shield:质量门禁 回退恢复=tools:回退恢复 环境晋级=stack:环境晋级 162345
+IaaS统一管控能力 hub 统一管控通道 跨云管理能力=globe:跨云代理 文件传输类型=stack:文件分发 执行任务类型=tools:任务执行 数据采集服务=db:数据上报
+PaaS能力 hub 平台服务分层 IPaaS=net:集成服务 APaaS=stack:应用托管
+原子平台能力 hub 基础平台组件 CMDB=db:配置库 作业功能=tools:作业平台 运维数据平台=chart:运维数据 容器管理=stack:容器平台 数据挖掘=spark:数据挖掘
+运维场景能力 hub 运维服务体系 监控能力=pulse:监控服务 自动化运维能力=tools:自动化任务 ITSM_管理能力=book:工单系统 运营分析能力=chart:运营分析
+[可观测性与事件]
+telemetry hub 多源信号关联 指标=chart:指标序列 日志=book:结构化日志 分布式追踪=net:调用链 性能剖析=pulse:剖析样本 信号关联=split:信号关联 存储与成本=db:分层存储
+alerts cycle 告警响应循环 规则设计=tools:触发规则 降噪=shield:抑制降噪 事件聚合=stack:事件分组 通知路由=split:通知路由 响应升级=pulse:超时升级 效果度量=chart:效果复核
+指标采集 flow 采集链路 覆盖度=globe:监控目标 采集方法=tools:采集插件 准确性=check:数值校验 及时性=pulse:上报时延
+监控数据处理 flow 监控数据管道 ETL_功能=tools:清洗转换 处理能力=pulse:流式计算 存储能力=db:时序存储 适配能力=net:协议适配 4123
+监控可视化及通知 flow 告警分发路径 可视化呈现=chart:监控看板 通知方式=split:通知渠道 预处理手段=tools:预处理 告警统计=book:告警报表 1324
+异常识别 cycle 异常识别循环 识别方法=pulse:异常检测 收敛策略=stack:关联收敛 有效性=check:命中评估 告警时延=chart:时延分析
+事件发现 flow 事件发现路径 事件分类分级=shield:分类分级 工具=search:监测入口 用户感知=pulse:用户感知 321
+事件管理 hub 响应协作机制 事件处理机制=tools:分级响应 事件处理角色与考核=net:角色与考核
+应用事件管理 hub 事件服务台 事件管理状态=pulse:事件状态 事件管理过程的工具手段=tools:流程工具 可视化=chart:状态看板 人员=globe:值守团队
+故障处理 flow 故障诊断路径 日志=book:日志检索 监控=pulse:监控信号 故障追踪=search:故障追踪 故障修复=tools:故障恢复 2134
+事件回顾 cycle 复盘反馈循环 事件数量趋势=chart:事件趋势 系统可用性影响=pulse:可用性影响 知识管理=book:知识沉淀
+[可靠性与性能]
+slo cycle 可靠性决策循环 SLI_定义=pulse:服务指标 目标制定=chart:可靠性目标 数据质量=shield:数据质量 预算消耗=db:错误预算 发布决策=split:发布决策 持续改进=tools:持续改进
+resilience hub 业务恢复保障 冗余架构=net:冗余架构 故障隔离=shield:故障隔离 限流降级=split:限流降级 容灾恢复=db:灾备切换 混沌演练=tools:混沌演练 恢复验收=check:恢复验收
+kernel hub 内核诊断路径 CPU_调度=node:CPU调度 内存回收=stack:内存回收 存储路径=db:块存储 网络栈=net:网络栈 内核等待=pulse:内核等待 eBPF_观测=search:eBPF探针 性能验证=chart:性能验证
+可用性管理 hub 可用性保障 高可用服务架构=net:冗余架构 可用性管理=tools:可用性管理 可用性组织=globe:保障团队 业务可用性指标=chart:业务指标 MTTR=pulse:修复时长
+连续性管理 cycle 业务连续性 连续性计划和流程=book:恢复预案 数据备份活动=db:备份 演习演练=tools:演练 关键业务容灾能力=net:业务容灾 人员=globe:岗位接管 文化=shield:持续培训 125346
+容量管理 cycle 容量规划循环 管理范围与策略=chart:容量策略 应用架构=stack:应用扩展 工具=tools:容量工具
+性能管理 hub 性能管理体系 管理范围与策略=chart:性能目标 人员机制=globe:协作机制 工具=tools:分析工具
+应用性能 hub 应用服务质量 实际性能=pulse:端到端性能 可用性=shield:可用性
+应用扩展 hub 应用扩展策略 水平扩展=split:横向增副本 垂直扩展=net:纵向拆业务
+[AI 与成本治理]
+aiops cycle 智能诊断循环 数据治理=db:事件数据 异常检测=pulse:异常检测 事件关联=net:事件关联 辅助归因=search:辅助归因 受控处置=shield:受控处置 效果评估=chart:效果评估
+gpu hub GPU资源池 硬件健康=node:硬件健康 驱动环境=tools:驱动环境 作业调度=split:作业调度 资源共享=stack:资源共享 高速互联=net:高速互联 故障恢复=shield:检查点恢复 有效利用=chart:有效卡时
+llmops cycle 模型服务治理 模型部署=node:端点部署 推理优化=pulse:推理优化 版本管理=stack:版本管理 弹性容量=split:弹性容量 质量评估=check:质量评估 服务成本=chart:服务成本 312456
+finops cycle 成本治理循环 账单可视化=db:账单核对 成本归因=split:分摊归因 预算预测=chart:预算预测 资源优化=tools:规格优化 采购策略=book:采购承诺 单位经济性=pulse:单位成本
+成本优化 hub 成本控制体系 资源管理=node:资源管理 交付模式=split:交付方式 应用架构=stack:应用架构 人员机制=globe:协作机制 工具能力=tools:工具平台
+[研发与交付]
+engineering hub 任务执行体系 软件设计=stack:接口设计 任务调度=split:任务调度 并发控制=pulse:并发控制 幂等性=shield:幂等约束 异常恢复=tools:异常恢复 测试保障=check:回归测试 可维护性=book:维护与诊断
+版本控制 flow 版本追踪路径 版本控制系统=db:代码仓库 分支管理=split:分支合并 制品管理=stack:制品登记 单一可信数据源=shield:权威版本
+持续集成 cycle 集成反馈循环 集成服务=node:集成服务 集成频率=pulse:合入频率 集成方式=tools:合并验证 反馈周期=chart:反馈速度
+构建与持续集成 flow 构建编排 构建方式=tools:构建脚本 构建环境=stack:隔离环境 构建计划=pulse:触发策略 构建职责=globe:构建职责 过程自动化=split:过程自动化 43125
+环境管理 flow 环境供应流程 环境类型=stack:环境类型 环境构建=tools:环境构建 环境依赖与配置管理=net:依赖与配置 132
+部署流水线 flow 流水线协作 协作模式=net:团队交接 流水线过程=tools:执行阶段 过程可视化=chart:进度展示
+部署与发布模式 cycle 发布策略 部署方式=stack:部署单元 部署过程=tools:部署过程 部署策略=split:发布策略 部署质量=check:质量控制
+变更管理 cycle 变更控制 变更过程=tools:变更执行 变更追溯=search:版本追溯 变更回滚=shield:回退机制
+计划内普通变更 flow 计划变更管理 变更管理流程=book:流程审批 变更管理人员=globe:执行分工 变更管理工具=tools:受控执行 变更管理报告与通知=net:变更通知 紧急变更指标=chart:失败率分析
+计划外紧急变更 flow 紧急变更管理 变更管理流程=pulse:紧急审批 变更管理人员=globe:应急接管 变更管理工具=tools:止损执行 变更管理报告与通知=net:状态通报 紧急变更指标=chart:应急质量
+数据变更管理 flow 数据迁移路径 变更过程=db:分批迁移 兼容回滚=shield:兼容回退 数据监控=pulse:数据监控
+[质量与安全]
+supply flow 软件供应链 代码安全=tools:代码检查 依赖管理=net:依赖管理 制品管理=stack:制品入库 来源追溯=book:来源证明 发布准入=shield:发布准入 运行时治理=pulse:运行核验
+代码质量管理 cycle 质量反馈循环 质量规约=book:规约 检查方式=tools:自动检查 反馈处理=check:整改复测
+测试分层策略 hub 测试覆盖设计 分层方法=stack:测试层次 分层策略=split:组合策略 测试时机=pulse:介入阶段
+测试数据管理 flow 样本准备 数据来源=db:样本来源 数据覆盖=check:覆盖校验 数据独立性=shield:数据隔离
+自动化测试 cycle 测试迭代 自动化设计=book:用例设计 自动化开发=tools:测试开发 自动化执行=pulse:执行调度 自动化分析=search:结果分析
+开发风险 flow 开发安全流程 计划管理=book:安全计划 需求管理=shield:安全需求 过程管理=check:过程评审
+交付风险 hub 交付风险控制 配置管理=book:配置安全 环境管理=stack:环境隔离 测试管理=tools:安全测试 数据管理=db:数据脱敏 度量与反馈=chart:风险反馈
+运维安全风险 cycle 安全响应 监控服务=pulse:风险监测 数据服务=db:数据保护 运营反馈=check:整改反馈
+[业务与度量]
+业务认知 hub 业务理解框架 业务流程=net:业务流程 业务知识=book:业务知识 工具=tools:体验工具 人员=globe:团队分工
+体验优化 cycle 用户体验优化 体验异常发现=pulse:异常发现 体验异常定位=search:分段定位 体验异常决策=split:影响排序 体验异常修复=tools:异常修复 工具=chart:体验采样 人员=globe:协作分工 512634
+价值流 cycle 交付价值流 交付与需求=book:需求交付 交付质量=shield:交付质量 交付反馈与度量=chart:效果反馈 价值流动=split:流动效率
+数据管理 hub 数据服务体系 数据采集=db:数据采集 数据监控=pulse:质量监测 数据分析=chart:分析归因 工具=tools:处理工具 人员=globe:团队分工
+度量指标 cycle 指标生命周期 度量指标定义=book:指标定义 度量指标类型=split:指标分类 度量数据管理=db:数据管理 度量指标更新=tools:版本更新
+度量驱动改进 cycle 度量反馈循环 内容和生成方式=chart:报告生成 数据时效性=pulse:时效性 覆盖范围=globe:报告覆盖 反馈改进=tools:改进复验
+指标 flow 交付阶段度量 需求阶段=book:需求 版本控制=split:版本 构建阶段=tools:构建 代码质量=check:质量 环境管理=stack:环境 部署阶段=node:部署
