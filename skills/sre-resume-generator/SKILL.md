@@ -5,6 +5,8 @@ description: 用用户确认的工作经历、项目素材和可回查技能，�
 
 # 从项目到简历
 
+按[AI 项目贡献口径](../../shared/ai-projects.md)把已确认的 AI 贡献映射到项目动作和个人技能。覆盖从第一版就由 AI 编写的模块。先核实 AI 操作者。只有验收职责时仅写验收，不把他人的 AI 操作提炼为本人技能。结合岗位选择有区分度的事实，保留本人的需求约束、验证与修正，不能把开发工具写成产品功能。按下方确认流程处理新事实。
+
 遵循[报告口径](../../shared/reporting.md)和[数据约定](../../shared/career.md)。只要单个项目时直接聚焦该项目。已有简历只要求诊断时交给 sre-resume-analyzer。
 
 1. 优先读用户指定材料、已确认项目和有效求职偏好。不重复询问。没有 JD 也可生成基础版。缺经历时参考 sre-project-inventory 的简表，按不同工作方向盘点。references/Example.md 与 references/Project-Skills 只用于启发，禁止照搬数字、动作、技术和职责等级。
