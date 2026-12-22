@@ -2,6 +2,8 @@
 
 [打开交互式能力图谱](atlas/index.html) · 下载或在本地直接打开 HTML 即可离线使用。通过「模型目录」切换方向，按 / 搜索全部模型。修改能力文档后，在仓库根目录运行 `python3 Project-Skills/atlas/build.py` 更新图谱。
 
+图谱详情只展示已匹配的 [Ops Roadmap](https://github.com/luozijian1990/ops-roadmap/tree/main/topics) 章节，点击后联网打开 GitHub。大文件无法预览时可用「GitHub 原文」。维护映射时编辑 [learning-links.txt](atlas/learning-links.txt)。路径仅用于构建时校验，不写入 HTML。构建脚本优先使用同级 `ops-roadmap` 的本地 `origin/main` 校验文件和标题，也可通过 `OPS_ROADMAP` 指定仓库路径。未安装笔记仓库时仍可构建，脚本会提示跳过外部校验。
+
 [原有领域](#原有领域)共 44 份、169 个维度。[现代运维](#现代运维)共 16 份、101 个维度。专业等级与 AI 辅助等级是本项目的扩展定义，原有组织成熟度标准保持不变。
 
 ## 分级规则

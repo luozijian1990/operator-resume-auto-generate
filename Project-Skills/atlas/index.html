@@ -267,6 +267,19 @@ td button span{white-space:normal;-webkit-line-clamp:4}
  .guide strong{max-width:38vw;line-height:1.3}
 }
 @media(max-width:375px){#browse .ico{display:none}}
+#detail .reading{border-top:1px solid var(--line);margin-top:22px;padding-top:16px}
+#detail .reading h3{margin:0;color:var(--ink);font-size:15px}
+.reading .row small{color:var(--muted);font-size:12px}
+.reading .chapter{display:grid;grid-template-columns:minmax(0,1fr) 18px;gap:2px 12px;
+ padding:11px 13px;border:1px solid var(--line);border-radius:10px;text-decoration:none;
+ margin-top:9px;color:var(--accent);font-size:14px;overflow-wrap:anywhere}
+.reading .chapter small{color:var(--muted);font-size:12px}
+.reading .chapter span{font-weight:550}
+.reading .chapter svg{grid-column:2;grid-row:1/3;align-self:center;width:16px}
+.reading .fallback{display:flex;gap:14px;justify-content:flex-end;margin:4px 1px 10px}
+.reading .fallback a{font-size:12px;color:var(--muted);text-underline-offset:3px}
+.reading .fallback a:hover{color:var(--accent)}
+.reading .chapter:hover,.reading .chapter:focus-visible{background:var(--soft);border-color:currentColor}
 </style>
 <header><nav>
 <div class="brand"><svg viewBox="0 0 32 32" fill="#2266df"><path d="M16 0 32 8 16 16 0 8Z M0 12 16 20 32 12V18L16 26 0 18Z M0 22 16 30 32 22V25L16 32 0 25Z"/></svg>SRE 能力图谱</div>
@@ -326,7 +339,30 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "用共享入口故障反驳“多副本即可容灾”",
       "AI 从拓扑提取共享依赖，缺依赖信息时标注未知",
       "跨区回放历史事故，按遗漏单点数修订审查规则"
-     ]
+     ],
+     "notes": {
+      "L1": [
+       0
+      ],
+      "L2": [
+       1
+      ],
+      "O2": [
+       1
+      ],
+      "L4": [
+       2
+      ],
+      "O5": [
+       2
+      ],
+      "A3": [
+       3
+      ],
+      "A4": [
+       3
+      ]
+     }
     },
     {
      "name": "节点生命周期",
@@ -357,7 +393,46 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "用驱逐回执纠正“中断预算阻塞”",
       "AI 汇总只读预检，输出事件引用和待核项",
       "跨集群统计错误放行与误暂停，回退失效版本"
-     ]
+     ],
+     "notes": {
+      "L1": [
+       4
+      ],
+      "L2": [
+       4,
+       5
+      ],
+      "O2": [
+       4
+      ],
+      "A2": [
+       4
+      ],
+      "A3": [
+       4
+      ],
+      "L3": [
+       6
+      ],
+      "L4": [
+       7,
+       8
+      ],
+      "O3": [
+       7,
+       8
+      ],
+      "O4": [
+       7,
+       8
+      ],
+      "A5": [
+       9
+      ],
+      "A4": [
+       42
+      ]
+     }
     },
     {
      "name": "etcd 治理",
@@ -388,7 +463,54 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "用成员间延迟反驳单凭写慢判定磁盘故障",
       "AI 比较成员指标，缺样时停止归因",
       "按集群版本盲测误归因，更新证据要求"
-     ]
+     ],
+     "notes": {
+      "L1": [
+       10
+      ],
+      "L2": [
+       11,
+       12
+      ],
+      "O2": [
+       11,
+       12
+      ],
+      "A2": [
+       12
+      ],
+      "L3": [
+       13,
+       14
+      ],
+      "A3": [
+       13,
+       14,
+       17
+      ],
+      "O4": [
+       13
+      ],
+      "A4": [
+       14,
+       17
+      ],
+      "L4": [
+       15
+      ],
+      "O3": [
+       15
+      ],
+      "O5": [
+       15
+      ],
+      "A1": [
+       16
+      ],
+      "A5": [
+       9
+      ]
+     }
     },
     {
      "name": "集群网络",
@@ -419,7 +541,35 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "用同机和跨机对照排除 AI 误判的应用超时",
       "AI 生成可复测路径对照表，自动检查两端采样时间",
       "按网络插件分组评估定位准确率，淘汰失效探测建议"
-     ]
+     ],
+     "notes": {
+      "L1": [
+       18
+      ],
+      "L2": [
+       19
+      ],
+      "O2": [
+       19
+      ],
+      "L3": [
+       20,
+       21
+      ],
+      "A3": [
+       20,
+       23
+      ],
+      "L4": [
+       22
+      ],
+      "O4": [
+       22
+      ],
+      "A4": [
+       23
+      ]
+     }
     },
     {
      "name": "调度与隔离",
@@ -450,7 +600,31 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "用单节点约束推翻“总量充足即可调度”",
       "把约束计算交给规则，AI 按节点解释淘汰原因",
       "跨租户复测误判率，修订约束覆盖范围"
-     ]
+     ],
+     "notes": {
+      "L1": [
+       24
+      ],
+      "L2": [
+       25,
+       26
+      ],
+      "L3": [
+       27
+      ],
+      "A3": [
+       27
+      ],
+      "L4": [
+       28
+      ],
+      "O3": [
+       28
+      ],
+      "A2": [
+       29
+      ]
+     }
     },
     {
      "name": "集群安全",
@@ -481,7 +655,36 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "找出 AI 漏掉的组授权并复测",
       "AI 解释有效权限来源，用拒绝样本回归测试",
       "按租户复查漏报与错误授权建议，停用不合格版本"
-     ]
+     ],
+     "notes": {
+      "L1": [
+       30
+      ],
+      "L2": [
+       31
+      ],
+      "L3": [
+       31
+      ],
+      "A2": [
+       31
+      ],
+      "L4": [
+       32
+      ],
+      "O2": [
+       32
+      ],
+      "O4": [
+       32
+      ],
+      "O3": [
+       33
+      ],
+      "A4": [
+       44
+      ]
+     }
     },
     {
      "name": "故障自愈",
@@ -512,7 +715,27 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "用业务探测反驳批量替换建议",
       "AI 比对心跳与业务探测，矛盾时转人工",
       "跨区回放关联故障，按误隔离风险收紧建议范围"
-     ]
+     ],
+     "notes": {
+      "L1": [
+       34
+      ],
+      "L2": [
+       35
+      ],
+      "L3": [
+       35
+      ],
+      "A3": [
+       36
+      ],
+      "A5": [
+       37
+      ],
+      "A4": [
+       43
+      ]
+     }
     },
     {
      "name": "多集群管理",
@@ -543,7 +766,26 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "用本地变更记录纠正覆盖建议",
       "AI 生成带来源的差异清单，隔离不同租户上下文",
       "演练跨集群上下文混淆，按错选目标数调整准入"
-     ]
+     ],
+     "notes": {
+      "L1": [
+       38
+      ],
+      "L2": [
+       39
+      ],
+      "L3": [
+       39
+      ],
+      "L4": [
+       40,
+       41
+      ],
+      "O4": [
+       40,
+       41
+      ]
+     }
     }
    ],
    "source": "modern/cluster.md",
@@ -596,7 +838,24 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "按阻塞漏判率调整预演负载"
      ],
      "symbol": "stack",
-     "label": "工作负载"
+     "label": "工作负载",
+     "notes": {
+      "L1": [
+       45
+      ],
+      "L2": [
+       46
+      ],
+      "L3": [
+       46
+      ],
+      "L4": [
+       46
+      ],
+      "O3": [
+       46
+      ]
+     }
     },
     {
      "name": "配置管理",
@@ -629,7 +888,27 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "以漏检的旧配置更新取证范围"
      ],
      "symbol": "db",
-     "label": "运行配置"
+     "label": "运行配置",
+     "notes": {
+      "L1": [
+       47
+      ],
+      "L2": [
+       47
+      ],
+      "L3": [
+       47
+      ],
+      "L4": [
+       48
+      ],
+      "O3": [
+       48
+      ],
+      "O5": [
+       49
+      ]
+     }
     },
     {
      "name": "健康检查",
@@ -662,7 +941,24 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "用误重启率筛除危险模板"
      ],
      "symbol": "pulse",
-     "label": "健康探针"
+     "label": "健康探针",
+     "notes": {
+      "L1": [
+       50
+      ],
+      "L2": [
+       50
+      ],
+      "L3": [
+       51
+      ],
+      "L4": [
+       51
+      ],
+      "O3": [
+       51
+      ]
+     }
     },
     {
      "name": "弹性伸缩",
@@ -695,7 +991,24 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "以振荡次数与等待时长调节推荐"
      ],
      "symbol": "chart",
-     "label": "弹性策略"
+     "label": "弹性策略",
+     "notes": {
+      "L1": [
+       52
+      ],
+      "L2": [
+       52
+      ],
+      "L3": [
+       53
+      ],
+      "L4": [
+       53
+      ],
+      "O4": [
+       53
+      ]
+     }
     },
     {
      "name": "流量治理",
@@ -728,7 +1041,27 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "按终止期失败率修正宽限建议"
      ],
      "symbol": "split",
-     "label": "流量入口"
+     "label": "流量入口",
+     "notes": {
+      "L1": [
+       54
+      ],
+      "L2": [
+       54
+      ],
+      "L3": [
+       55
+      ],
+      "L4": [
+       55
+      ],
+      "O3": [
+       55
+      ],
+      "O4": [
+       56
+      ]
+     }
     },
     {
      "name": "有状态应用",
@@ -761,7 +1094,24 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "按错误接管建议率修订隔离判据"
      ],
      "symbol": "node",
-     "label": "持久卷"
+     "label": "持久卷",
+     "notes": {
+      "L1": [
+       57
+      ],
+      "L2": [
+       58
+      ],
+      "L3": [
+       58
+      ],
+      "O3": [
+       58
+      ],
+      "L4": [
+       59
+      ]
+     }
     }
    ],
    "source": "modern/workloads.md",
@@ -845,7 +1195,21 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "按重复创建次数收紧工具调用"
      ],
      "symbol": "cursor",
-     "label": "自助申请"
+     "label": "自助申请",
+     "notes": {
+      "L1": [
+       60
+      ],
+      "L2": [
+       60
+      ],
+      "L4": [
+       60
+      ],
+      "O3": [
+       60
+      ]
+     }
     },
     {
      "name": "标准模板",
@@ -878,7 +1242,15 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "按迁移失败率回滚模板版本"
      ],
      "symbol": "stack",
-     "label": "交付模板"
+     "label": "交付模板",
+     "notes": {
+      "L1": [
+       60
+      ],
+      "L4": [
+       60
+      ]
+     }
     },
     {
      "name": "平台 API",
@@ -911,7 +1283,18 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "按兼容缺陷修订 API 生成约束"
      ],
      "symbol": "net",
-     "label": "平台接口"
+     "label": "平台接口",
+     "notes": {
+      "L1": [
+       61
+      ],
+      "L2": [
+       61
+      ],
+      "L4": [
+       61
+      ]
+     }
     },
     {
      "name": "权限治理",
@@ -944,7 +1327,21 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "用跨租户误授权案例收紧推荐"
      ],
      "symbol": "shield",
-     "label": "权限边界"
+     "label": "权限边界",
+     "notes": {
+      "L2": [
+       62
+      ],
+      "L3": [
+       62
+      ],
+      "L4": [
+       62
+      ],
+      "O4": [
+       63
+      ]
+     }
     },
     {
      "name": "开发者体验",
@@ -977,7 +1374,21 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "以访谈与分类分歧调整体验分析"
      ],
      "symbol": "chart",
-     "label": "使用反馈"
+     "label": "使用反馈",
+     "notes": {
+      "L2": [
+       64
+      ],
+      "L3": [
+       64
+      ],
+      "L4": [
+       64
+      ],
+      "O4": [
+       64
+      ]
+     }
     }
    ],
    "source": "modern/platform.md",
@@ -1028,7 +1439,36 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "以意外替换漏报率限制资源类型"
      ],
      "symbol": "node",
-     "label": "资源声明"
+     "label": "资源声明",
+     "notes": {
+      "L1": [
+       65
+      ],
+      "L2": [
+       65
+      ],
+      "L3": [
+       66
+      ],
+      "O3": [
+       66
+      ],
+      "L4": [
+       67
+      ],
+      "A2": [
+       68
+      ],
+      "A3": [
+       68
+      ],
+      "A4": [
+       68
+      ],
+      "A5": [
+       69
+      ]
+     }
     },
     {
      "name": "模块复用",
@@ -1061,7 +1501,21 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "依据兼容缺陷修订模块生成约束"
      ],
      "symbol": "stack",
-     "label": "公共模块"
+     "label": "公共模块",
+     "notes": {
+      "L2": [
+       70
+      ],
+      "L3": [
+       70
+      ],
+      "A3": [
+       71
+      ],
+      "A4": [
+       71
+      ]
+     }
     },
     {
      "name": "状态管理",
@@ -1094,7 +1548,33 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "用错误解锁案例限制处置建议"
      ],
      "symbol": "db",
-     "label": "状态映射"
+     "label": "状态映射",
+     "notes": {
+      "L1": [
+       72
+      ],
+      "L2": [
+       73
+      ],
+      "L3": [
+       73
+      ],
+      "L4": [
+       73
+      ],
+      "O3": [
+       73
+      ],
+      "O5": [
+       73
+      ],
+      "A3": [
+       74
+      ],
+      "A4": [
+       75
+      ]
+     }
     },
     {
      "name": "变更审查",
@@ -1127,7 +1607,33 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "按高风险漏检率扩大审查上下文"
      ],
      "symbol": "search",
-     "label": "计划审查"
+     "label": "计划审查",
+     "notes": {
+      "L1": [
+       76
+      ],
+      "L2": [
+       76
+      ],
+      "L3": [
+       77
+      ],
+      "L4": [
+       77
+      ],
+      "O3": [
+       77
+      ],
+      "A2": [
+       78
+      ],
+      "A3": [
+       78
+      ],
+      "A4": [
+       78
+      ]
+     }
     },
     {
      "name": "漂移检测",
@@ -1160,7 +1666,24 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "用误覆盖事件校正字段归属"
      ],
      "symbol": "pulse",
-     "label": "漂移检测"
+     "label": "漂移检测",
+     "notes": {
+      "L1": [
+       79
+      ],
+      "L2": [
+       79
+      ],
+      "L3": [
+       79
+      ],
+      "L4": [
+       80
+      ],
+      "O3": [
+       80
+      ]
+     }
     },
     {
      "name": "策略治理",
@@ -1193,7 +1716,17 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "按误拦漏拦平衡强制执行范围"
      ],
      "symbol": "shield",
-     "label": "策略检查"
+     "label": "策略检查",
+     "notes": {
+      "A3": [
+       71,
+       81
+      ],
+      "A4": [
+       71,
+       81
+      ]
+     }
     }
    ],
    "source": "modern/iac.md",
@@ -1244,7 +1777,27 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "以版本错引比例调整生成上下文"
      ],
      "symbol": "book",
-     "label": "版本声明"
+     "label": "版本声明",
+     "notes": {
+      "L1": [
+       83
+      ],
+      "L2": [
+       83
+      ],
+      "O2": [
+       83
+      ],
+      "L3": [
+       84
+      ],
+      "L4": [
+       85
+      ],
+      "O3": [
+       85
+      ]
+     }
     },
     {
      "name": "状态同步",
@@ -1277,7 +1830,27 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "按错误覆盖建议率收紧可管理字段"
      ],
      "symbol": "net",
-     "label": "状态同步"
+     "label": "状态同步",
+     "notes": {
+      "L1": [
+       86
+      ],
+      "L2": [
+       86
+      ],
+      "L3": [
+       86
+      ],
+      "L4": [
+       87
+      ],
+      "O3": [
+       87
+      ],
+      "O4": [
+       87
+      ]
+     }
     },
     {
      "name": "渐进发布",
@@ -1310,7 +1883,24 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "按样本偏差校正流量建议"
      ],
      "symbol": "split",
-     "label": "灰度放量"
+     "label": "灰度放量",
+     "notes": {
+      "L1": [
+       88
+      ],
+      "L2": [
+       88
+      ],
+      "L3": [
+       89
+      ],
+      "L4": [
+       89
+      ],
+      "O3": [
+       89
+      ]
+     }
     },
     {
      "name": "质量门禁",
@@ -1343,7 +1933,28 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "按错误放行率撤回退化规则"
      ],
      "symbol": "shield",
-     "label": "质量门禁"
+     "label": "质量门禁",
+     "notes": {
+      "L3": [
+       82
+      ],
+      "L4": [
+       82,
+       90
+      ],
+      "A3": [
+       82
+      ],
+      "L1": [
+       90
+      ],
+      "L2": [
+       90
+      ],
+      "O3": [
+       90
+      ]
+     }
     },
     {
      "name": "回退恢复",
@@ -1376,7 +1987,33 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "用不兼容案例限制回退推荐"
      ],
      "symbol": "tools",
-     "label": "回退恢复"
+     "label": "回退恢复",
+     "notes": {
+      "L1": [
+       91
+      ],
+      "L2": [
+       91
+      ],
+      "L3": [
+       91
+      ],
+      "L4": [
+       92
+      ],
+      "O3": [
+       92
+      ],
+      "O5": [
+       92
+      ],
+      "A3": [
+       93
+      ],
+      "A4": [
+       93
+      ]
+     }
     },
     {
      "name": "环境晋级",
@@ -1409,7 +2046,24 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "按遗漏的生产约束更新晋级检查"
      ],
      "symbol": "stack",
-     "label": "环境晋级"
+     "label": "环境晋级",
+     "notes": {
+      "L1": [
+       94
+      ],
+      "L2": [
+       94
+      ],
+      "L4": [
+       94
+      ],
+      "O3": [
+       94
+      ],
+      "L3": [
+       95
+      ]
+     }
     }
    ],
    "source": "modern/gitops.md",
@@ -1526,7 +2180,18 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "跨运行时复测危险重试建议，按误判结果收紧准入"
      ],
      "symbol": "tools",
-     "label": "任务执行"
+     "label": "任务执行",
+     "notes": {
+      "L4": [
+       96
+      ],
+      "A3": [
+       97
+      ],
+      "A4": [
+       97
+      ]
+     }
     },
     {
      "name": "数据采集服务",
@@ -1721,7 +2386,18 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "按越界目标命中率收紧工具权限"
      ],
      "symbol": "tools",
-     "label": "作业平台"
+     "label": "作业平台",
+     "notes": {
+      "L3": [
+       99
+      ],
+      "L4": [
+       99
+      ],
+      "A4": [
+       100
+      ]
+     }
     },
     {
      "name": "运维数据平台",
@@ -1787,7 +2463,18 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "用跨集群误诊率调整事件窗口"
      ],
      "symbol": "stack",
-     "label": "容器平台"
+     "label": "容器平台",
+     "notes": {
+      "L1": [
+       98
+      ],
+      "L2": [
+       98
+      ],
+      "L3": [
+       98
+      ]
+     }
     },
     {
      "name": "数据挖掘",
@@ -1903,7 +2590,21 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "用重复执行事故校正重试建议"
      ],
      "symbol": "tools",
-     "label": "自动化任务"
+     "label": "自动化任务",
+     "notes": {
+      "L2": [
+       101
+      ],
+      "L4": [
+       101
+      ],
+      "A3": [
+       100
+      ],
+      "A4": [
+       100
+      ]
+     }
     },
     {
      "name": "ITSM 管理能力",
@@ -2018,7 +2719,18 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "以聚合误差限制查询改写"
      ],
      "symbol": "chart",
-     "label": "指标序列"
+     "label": "指标序列",
+     "notes": {
+      "L1": [
+       102
+      ],
+      "L2": [
+       103
+      ],
+      "L3": [
+       103
+      ]
+     }
     },
     {
      "name": "日志",
@@ -2051,7 +2763,30 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "用漏采率和误脱敏率筛选解析模板"
      ],
      "symbol": "book",
-     "label": "结构化日志"
+     "label": "结构化日志",
+     "notes": {
+      "L1": [
+       104
+      ],
+      "L2": [
+       104
+      ],
+      "L3": [
+       105
+      ],
+      "L4": [
+       106
+      ],
+      "O4": [
+       106
+      ],
+      "A2": [
+       107
+      ],
+      "A4": [
+       107
+      ]
+     }
     },
     {
      "name": "分布式追踪",
@@ -2084,7 +2819,27 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "按断链误判率校正推断条件"
      ],
      "symbol": "net",
-     "label": "调用链"
+     "label": "调用链",
+     "notes": {
+      "L1": [
+       108
+      ],
+      "L2": [
+       109
+      ],
+      "L3": [
+       109
+      ],
+      "O3": [
+       109
+      ],
+      "L4": [
+       110
+      ],
+      "O4": [
+       110
+      ]
+     }
     },
     {
      "name": "性能剖析",
@@ -2117,7 +2872,18 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "用热点误归因率更新版本选择"
      ],
      "symbol": "pulse",
-     "label": "剖析样本"
+     "label": "剖析样本",
+     "notes": {
+      "L1": [
+       111
+      ],
+      "L2": [
+       111
+      ],
+      "L3": [
+       111
+      ]
+     }
     },
     {
      "name": "信号关联",
@@ -2150,7 +2916,30 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "以错误关联率调整时间容差"
      ],
      "symbol": "split",
-     "label": "信号关联"
+     "label": "信号关联",
+     "notes": {
+      "L1": [
+       112
+      ],
+      "L2": [
+       112
+      ],
+      "L3": [
+       113
+      ],
+      "L4": [
+       114
+      ],
+      "O3": [
+       114
+      ],
+      "A3": [
+       115
+      ],
+      "A4": [
+       115
+      ]
+     }
     },
     {
      "name": "存储与成本",
@@ -2183,7 +2972,27 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "按查询失真率限制降采样推荐"
      ],
      "symbol": "db",
-     "label": "分层存储"
+     "label": "分层存储",
+     "notes": {
+      "L1": [
+       116
+      ],
+      "L2": [
+       116
+      ],
+      "L4": [
+       116
+      ],
+      "L3": [
+       117
+      ],
+      "O3": [
+       117
+      ],
+      "A4": [
+       118
+      ]
+     }
     }
    ],
    "source": "modern/telemetry.md",
@@ -2234,7 +3043,30 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "以漏报率限制规则推荐范围"
      ],
      "symbol": "tools",
-     "label": "触发规则"
+     "label": "触发规则",
+     "notes": {
+      "L1": [
+       119
+      ],
+      "L2": [
+       119
+      ],
+      "O2": [
+       119
+      ],
+      "L3": [
+       120
+      ],
+      "A2": [
+       121
+      ],
+      "A4": [
+       122
+      ],
+      "A5": [
+       122
+      ]
+     }
     },
     {
      "name": "降噪",
@@ -2267,7 +3099,21 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "按误抑制率缩小匹配范围"
      ],
      "symbol": "shield",
-     "label": "抑制降噪"
+     "label": "抑制降噪",
+     "notes": {
+      "L1": [
+       123
+      ],
+      "L3": [
+       123
+      ],
+      "A3": [
+       123
+      ],
+      "A4": [
+       123
+      ]
+     }
     },
     {
      "name": "事件聚合",
@@ -2300,7 +3146,25 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "以事故覆盖率校准聚合粒度"
      ],
      "symbol": "stack",
-     "label": "事件分组"
+     "label": "事件分组",
+     "notes": {
+      "L1": [
+       124,
+       125
+      ],
+      "L4": [
+       124,
+       125
+      ],
+      "A2": [
+       124,
+       125
+      ],
+      "A4": [
+       124,
+       125
+      ]
+     }
     },
     {
      "name": "通知路由",
@@ -2333,7 +3197,15 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "按错派率修订归属检索"
      ],
      "symbol": "split",
-     "label": "通知路由"
+     "label": "通知路由",
+     "notes": {
+      "L1": [
+       126
+      ],
+      "L2": [
+       126
+      ]
+     }
     },
     {
      "name": "响应升级",
@@ -2399,7 +3271,15 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "按首报时间偏差校准有效性分类"
      ],
      "symbol": "chart",
-     "label": "效果复核"
+     "label": "效果复核",
+     "notes": {
+      "L1": [
+       127
+      ],
+      "L3": [
+       127
+      ]
+     }
     }
    ],
    "source": "modern/alerts.md",
@@ -2450,7 +3330,18 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "按目标漏采率更新发现提示"
      ],
      "symbol": "globe",
-     "label": "监控目标"
+     "label": "监控目标",
+     "notes": {
+      "L1": [
+       128
+      ],
+      "L2": [
+       128
+      ],
+      "L4": [
+       128
+      ]
+     }
     },
     {
      "name": "采集方法",
@@ -2483,7 +3374,15 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "用插件失败率筛选生成模板"
      ],
      "symbol": "tools",
-     "label": "采集插件"
+     "label": "采集插件",
+     "notes": {
+      "L2": [
+       129
+      ],
+      "L3": [
+       129
+      ]
+     }
     },
     {
      "name": "准确性",
@@ -2516,7 +3415,15 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "按读数偏差锁定不可推断的单位"
      ],
      "symbol": "check",
-     "label": "数值校验"
+     "label": "数值校验",
+     "notes": {
+      "A3": [
+       130
+      ],
+      "A4": [
+       130
+      ]
+     }
     },
     {
      "name": "及时性",
@@ -2549,7 +3456,15 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "以迟到误判率校准时间窗口"
      ],
      "symbol": "pulse",
-     "label": "上报时延"
+     "label": "上报时延",
+     "notes": {
+      "L3": [
+       106
+      ],
+      "L4": [
+       106
+      ]
+     }
     }
    ],
    "source": "指标采集.md",
@@ -2598,7 +3513,24 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "以字段错误率回退转换模板"
      ],
      "symbol": "tools",
-     "label": "清洗转换"
+     "label": "清洗转换",
+     "notes": {
+      "L1": [
+       131
+      ],
+      "L2": [
+       131
+      ],
+      "L3": [
+       132
+      ],
+      "L4": [
+       132
+      ],
+      "A4": [
+       107
+      ]
+     }
     },
     {
      "name": "处理能力",
@@ -2631,7 +3563,21 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "用定位偏差调整瓶颈排序"
      ],
      "symbol": "pulse",
-     "label": "流式计算"
+     "label": "流式计算",
+     "notes": {
+      "L2": [
+       106
+      ],
+      "L3": [
+       106
+      ],
+      "L4": [
+       106
+      ],
+      "O4": [
+       106
+      ]
+     }
     },
     {
      "name": "存储能力",
@@ -2664,7 +3610,21 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "按查询失真率限制降采样建议"
      ],
      "symbol": "db",
-     "label": "时序存储"
+     "label": "时序存储",
+     "notes": {
+      "L1": [
+       133
+      ],
+      "L2": [
+       133
+      ],
+      "L4": [
+       133
+      ],
+      "L3": [
+       117
+      ]
+     }
     },
     {
      "name": "适配能力",
@@ -2779,7 +3739,15 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "按漏达率校正渠道推荐"
      ],
      "symbol": "split",
-     "label": "通知渠道"
+     "label": "通知渠道",
+     "notes": {
+      "L1": [
+       126
+      ],
+      "L2": [
+       126
+      ]
+     }
     },
     {
      "name": "预处理手段",
@@ -2812,7 +3780,12 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "用误动作样本收紧执行白名单"
      ],
      "symbol": "tools",
-     "label": "预处理"
+     "label": "预处理",
+     "notes": {
+      "A4": [
+       100
+      ]
+     }
     },
     {
      "name": "告警统计",
@@ -2894,7 +3867,24 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "按季节性误报调整模型启用范围"
      ],
      "symbol": "pulse",
-     "label": "异常检测"
+     "label": "异常检测",
+     "notes": {
+      "L1": [
+       134
+      ],
+      "L3": [
+       134
+      ],
+      "L4": [
+       134
+      ],
+      "A3": [
+       135
+      ],
+      "A4": [
+       135
+      ]
+     }
     },
     {
      "name": "收敛策略",
@@ -2927,7 +3917,21 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "以独立故障遗漏率调节聚合粒度"
      ],
      "symbol": "stack",
-     "label": "关联收敛"
+     "label": "关联收敛",
+     "notes": {
+      "L2": [
+       123
+      ],
+      "L3": [
+       123
+      ],
+      "L4": [
+       123
+      ],
+      "A3": [
+       123
+      ]
+     }
     },
     {
      "name": "有效性",
@@ -2960,7 +3964,21 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "盲测召回率下降时重建评估集"
      ],
      "symbol": "check",
-     "label": "命中评估"
+     "label": "命中评估",
+     "notes": {
+      "L1": [
+       136
+      ],
+      "L2": [
+       136
+      ],
+      "L4": [
+       136
+      ],
+      "A4": [
+       136
+      ]
+     }
     },
     {
      "name": "告警时延",
@@ -3042,7 +4060,15 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "重大事件降级误判触发人工复核"
      ],
      "symbol": "shield",
-     "label": "分类分级"
+     "label": "分类分级",
+     "notes": {
+      "A3": [
+       127
+      ],
+      "A4": [
+       127
+      ]
+     }
     },
     {
      "name": "工具",
@@ -3156,7 +4182,24 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "以漏掉的超时事件修订提取规则"
      ],
      "symbol": "tools",
-     "label": "分级响应"
+     "label": "分级响应",
+     "notes": {
+      "L1": [
+       137
+      ],
+      "L2": [
+       137
+      ],
+      "L3": [
+       137
+      ],
+      "A3": [
+       138
+      ],
+      "A4": [
+       138
+      ]
+     }
     },
     {
      "name": "事件处理角色与考核",
@@ -3189,7 +4232,18 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "用归属争议样本限制自动评价"
      ],
      "symbol": "net",
-     "label": "角色与考核"
+     "label": "角色与考核",
+     "notes": {
+      "L1": [
+       139
+      ],
+      "L2": [
+       139
+      ],
+      "L4": [
+       139
+      ]
+     }
     }
    ],
    "source": "事件管理.md",
@@ -3335,7 +4389,18 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "以夜间缺岗漏报调整轮班规则"
      ],
      "symbol": "globe",
-     "label": "值守团队"
+     "label": "值守团队",
+     "notes": {
+      "L3": [
+       140
+      ],
+      "L4": [
+       140
+      ],
+      "A4": [
+       138
+      ]
+     }
     }
    ],
    "source": "应用事件管理.md",
@@ -3384,7 +4449,24 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "用首错漏检率修订日志截取"
      ],
      "symbol": "book",
-     "label": "日志检索"
+     "label": "日志检索",
+     "notes": {
+      "L1": [
+       141
+      ],
+      "L2": [
+       141
+      ],
+      "L3": [
+       142
+      ],
+      "A3": [
+       143
+      ],
+      "A4": [
+       143
+      ]
+     }
     },
     {
      "name": "监控",
@@ -3417,7 +4499,15 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "以未发现事故调整信号选择"
      ],
      "symbol": "pulse",
-     "label": "监控信号"
+     "label": "监控信号",
+     "notes": {
+      "L4": [
+       144
+      ],
+      "A3": [
+       145
+      ]
+     }
     },
     {
      "name": "故障追踪",
@@ -3450,7 +4540,33 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "以错误归因率调整拒答条件"
      ],
      "symbol": "search",
-     "label": "故障追踪"
+     "label": "故障追踪",
+     "notes": {
+      "L1": [
+       108
+      ],
+      "L2": [
+       146
+      ],
+      "L3": [
+       146
+      ],
+      "L4": [
+       113
+      ],
+      "A2": [
+       17
+      ],
+      "A3": [
+       17
+      ],
+      "A4": [
+       147
+      ],
+      "A5": [
+       148
+      ]
+     }
     },
     {
      "name": "故障修复",
@@ -3483,7 +4599,24 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "用错误恢复建议回放收紧审批"
      ],
      "symbol": "tools",
-     "label": "故障恢复"
+     "label": "故障恢复",
+     "notes": {
+      "L4": [
+       149
+      ],
+      "A2": [
+       150
+      ],
+      "A3": [
+       150
+      ],
+      "A4": [
+       151
+      ],
+      "A5": [
+       37
+      ]
+     }
     }
    ],
    "source": "故障处理.md",
@@ -3565,7 +4698,15 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "以中断时长偏差校正时间抽取"
      ],
      "symbol": "pulse",
-     "label": "可用性影响"
+     "label": "可用性影响",
+     "notes": {
+      "L1": [
+       152
+      ],
+      "L2": [
+       152
+      ]
+     }
     },
     {
      "name": "知识管理",
@@ -3598,7 +4739,18 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "根据误引次数淘汰失效条目"
      ],
      "symbol": "book",
-     "label": "知识沉淀"
+     "label": "知识沉淀",
+     "notes": {
+      "L1": [
+       153
+      ],
+      "L2": [
+       153
+      ],
+      "L3": [
+       153
+      ]
+     }
     }
    ],
    "source": "事件回顾.md",
@@ -3646,7 +4798,21 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "按分母误差修正排除条件"
      ],
      "symbol": "pulse",
-     "label": "服务指标"
+     "label": "服务指标",
+     "notes": {
+      "L1": [
+       154
+      ],
+      "L4": [
+       154
+      ],
+      "A2": [
+       155
+      ],
+      "A4": [
+       155
+      ]
+     }
     },
     {
      "name": "目标制定",
@@ -3679,7 +4845,21 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "用漏掉的客群违约调整分层"
      ],
      "symbol": "chart",
-     "label": "可靠性目标"
+     "label": "可靠性目标",
+     "notes": {
+      "L1": [
+       156
+      ],
+      "L2": [
+       156
+      ],
+      "L4": [
+       156
+      ],
+      "O2": [
+       156
+      ]
+     }
     },
     {
      "name": "数据质量",
@@ -3712,7 +4892,18 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "按虚假达标率触发人工复核"
      ],
      "symbol": "shield",
-     "label": "数据质量"
+     "label": "数据质量",
+     "notes": {
+      "L2": [
+       82
+      ],
+      "L3": [
+       82
+      ],
+      "L4": [
+       82
+      ]
+     }
     },
     {
      "name": "预算消耗",
@@ -3745,7 +4936,15 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "以稀疏流量误报修订解释条件"
      ],
      "symbol": "db",
-     "label": "错误预算"
+     "label": "错误预算",
+     "notes": {
+      "L1": [
+       156
+      ],
+      "L2": [
+       156
+      ]
+     }
     },
     {
      "name": "发布决策",
@@ -3862,7 +5061,24 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "按隐藏依赖漏检率更新推演输入"
      ],
      "symbol": "net",
-     "label": "冗余架构"
+     "label": "冗余架构",
+     "notes": {
+      "L1": [
+       157
+      ],
+      "L3": [
+       157
+      ],
+      "L4": [
+       157
+      ],
+      "O3": [
+       157
+      ],
+      "O5": [
+       2
+      ]
+     }
     },
     {
      "name": "故障隔离",
@@ -3895,7 +5111,21 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "按误判率补采共享资源信号"
      ],
      "symbol": "shield",
-     "label": "故障隔离"
+     "label": "故障隔离",
+     "notes": {
+      "L1": [
+       157
+      ],
+      "L2": [
+       157
+      ],
+      "L4": [
+       157
+      ],
+      "L3": [
+       158
+      ]
+     }
     },
     {
      "name": "限流降级",
@@ -3928,7 +5158,24 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "根据恢复后复发率修订解除条件"
      ],
      "symbol": "split",
-     "label": "限流降级"
+     "label": "限流降级",
+     "notes": {
+      "L1": [
+       159
+      ],
+      "L2": [
+       159
+      ],
+      "L3": [
+       158
+      ],
+      "L4": [
+       158
+      ],
+      "O3": [
+       158
+      ]
+     }
     },
     {
      "name": "容灾恢复",
@@ -3961,7 +5208,30 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "用错误接管案例收紧建议边界"
      ],
      "symbol": "db",
-     "label": "灾备切换"
+     "label": "灾备切换",
+     "notes": {
+      "L1": [
+       160
+      ],
+      "L2": [
+       161
+      ],
+      "L3": [
+       149
+      ],
+      "L4": [
+       149
+      ],
+      "O3": [
+       149
+      ],
+      "O5": [
+       149
+      ],
+      "A3": [
+       93
+      ]
+     }
     },
     {
      "name": "混沌演练",
@@ -3994,7 +5264,27 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "漏掉停止条件时禁用脚本模板"
      ],
      "symbol": "tools",
-     "label": "混沌演练"
+     "label": "混沌演练",
+     "notes": {
+      "L1": [
+       162
+      ],
+      "L4": [
+       162
+      ],
+      "L2": [
+       163
+      ],
+      "L3": [
+       163
+      ],
+      "O3": [
+       163
+      ],
+      "A4": [
+       37
+      ]
+     }
     },
     {
      "name": "恢复验收",
@@ -4027,7 +5317,30 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "以过早回流比例调整验收建议"
      ],
      "symbol": "check",
-     "label": "恢复验收"
+     "label": "恢复验收",
+     "notes": {
+      "L1": [
+       164
+      ],
+      "L3": [
+       164
+      ],
+      "L2": [
+       165
+      ],
+      "L4": [
+       165
+      ],
+      "O3": [
+       165
+      ],
+      "A3": [
+       150
+      ],
+      "A4": [
+       150
+      ]
+     }
     }
    ],
    "source": "modern/resilience.md",
@@ -4078,7 +5391,12 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "用节流漏判样本更新容器诊断"
      ],
      "symbol": "node",
-     "label": "CPU调度"
+     "label": "CPU调度",
+     "notes": {
+      "L": [
+       166
+      ]
+     }
     },
     {
      "name": "内存回收",
@@ -4111,7 +5429,12 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "按内存泄漏误判率调整观测窗口"
      ],
      "symbol": "stack",
-     "label": "内存回收"
+     "label": "内存回收",
+     "notes": {
+      "L": [
+       167
+      ]
+     }
     },
     {
      "name": "存储路径",
@@ -4144,7 +5467,12 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "用瓶颈错分率修订分层证据要求"
      ],
      "symbol": "db",
-     "label": "块存储"
+     "label": "块存储",
+     "notes": {
+      "L": [
+       168
+      ]
+     }
     },
     {
      "name": "网络栈",
@@ -4177,7 +5505,12 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "按错误定位率调整采样范围"
      ],
      "symbol": "net",
-     "label": "网络栈"
+     "label": "网络栈",
+     "notes": {
+      "L": [
+       169
+      ]
+     }
     },
     {
      "name": "内核等待",
@@ -4243,7 +5576,24 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "按内核版本停用超开销探针模板"
      ],
      "symbol": "search",
-     "label": "eBPF探针"
+     "label": "eBPF探针",
+     "notes": {
+      "L1": [
+       170
+      ],
+      "L2": [
+       171
+      ],
+      "L3": [
+       172
+      ],
+      "L4": [
+       172
+      ],
+      "A4": [
+       174
+      ]
+     }
     },
     {
      "name": "性能验证",
@@ -4276,7 +5626,12 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "以回归漏报率校准结论阈值"
      ],
      "symbol": "chart",
-     "label": "性能验证"
+     "label": "性能验证",
+     "notes": {
+      "L": [
+       173
+      ]
+     }
     }
    ],
    "source": "modern/kernel.md",
@@ -4328,7 +5683,27 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "跨区故障回放校准依赖推断"
      ],
      "symbol": "net",
-     "label": "冗余架构"
+     "label": "冗余架构",
+     "notes": {
+      "L1": [
+       157
+      ],
+      "L2": [
+       157
+      ],
+      "L3": [
+       2
+      ],
+      "L4": [
+       2
+      ],
+      "O3": [
+       2
+      ],
+      "O5": [
+       2
+      ]
+     }
     },
     {
      "name": "可用性管理",
@@ -4361,7 +5736,18 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "错误归因增加时补充分群数据"
      ],
      "symbol": "tools",
-     "label": "可用性管理"
+     "label": "可用性管理",
+     "notes": {
+      "L1": [
+       156
+      ],
+      "L2": [
+       156
+      ],
+      "L4": [
+       156
+      ]
+     }
     },
     {
      "name": "可用性组织",
@@ -4394,7 +5780,12 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "用漏接管案例修订角色识别"
      ],
      "symbol": "globe",
-     "label": "保障团队"
+     "label": "保障团队",
+     "notes": {
+      "L4": [
+       175
+      ]
+     }
     },
     {
      "name": "业务可用性指标",
@@ -4427,7 +5818,18 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "按虚假达标比例调整状态映射"
      ],
      "symbol": "chart",
-     "label": "业务指标"
+     "label": "业务指标",
+     "notes": {
+      "L1": [
+       176
+      ],
+      "L2": [
+       176
+      ],
+      "L3": [
+       176
+      ]
+     }
     },
     {
      "name": "MTTR",
@@ -4460,7 +5862,18 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "按修复时长偏差校准恢复判据"
      ],
      "symbol": "pulse",
-     "label": "修复时长"
+     "label": "修复时长",
+     "notes": {
+      "L1": [
+       152
+      ],
+      "L2": [
+       152
+      ],
+      "L3": [
+       152
+      ]
+     }
     }
    ],
    "source": "可用性管理.md",
@@ -4510,7 +5923,15 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "按演练阻塞环节修订依赖提取"
      ],
      "symbol": "book",
-     "label": "恢复预案"
+     "label": "恢复预案",
+     "notes": {
+      "L1": [
+       177
+      ],
+      "L4": [
+       177
+      ]
+     }
     },
     {
      "name": "数据备份活动",
@@ -4543,7 +5964,24 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "以恢复失败误判率收紧推荐条件"
      ],
      "symbol": "db",
-     "label": "备份"
+     "label": "备份",
+     "notes": {
+      "L1": [
+       161
+      ],
+      "L4": [
+       161
+      ],
+      "L2": [
+       178
+      ],
+      "L3": [
+       178
+      ],
+      "O3": [
+       178
+      ]
+     }
     },
     {
      "name": "演习演练",
@@ -4576,7 +6014,24 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "用未覆盖故障组合更新演练集"
      ],
      "symbol": "tools",
-     "label": "演练"
+     "label": "演练",
+     "notes": {
+      "L1": [
+       163
+      ],
+      "L2": [
+       163
+      ],
+      "L4": [
+       163
+      ],
+      "O4": [
+       163
+      ],
+      "A4": [
+       37
+      ]
+     }
     },
     {
      "name": "关键业务容灾能力",
@@ -4609,7 +6064,21 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "以恢复目标偏差调整切换建议"
      ],
      "symbol": "net",
-     "label": "业务容灾"
+     "label": "业务容灾",
+     "notes": {
+      "L1": [
+       160
+      ],
+      "L2": [
+       149
+      ],
+      "L3": [
+       149
+      ],
+      "L4": [
+       149
+      ]
+     }
     },
     {
      "name": "人员",
@@ -4642,7 +6111,16 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "以缺岗率调整候选检索"
      ],
      "symbol": "globe",
-     "label": "岗位接管"
+     "label": "岗位接管",
+     "notes": {
+      "L4": [
+       175,
+       140
+      ],
+      "L3": [
+       140
+      ]
+     }
     },
     {
      "name": "文化",
@@ -4726,7 +6204,21 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "以峰值低估率修订安全余量建议"
      ],
      "symbol": "chart",
-     "label": "容量策略"
+     "label": "容量策略",
+     "notes": {
+      "L1": [
+       179
+      ],
+      "L2": [
+       179
+      ],
+      "L3": [
+       180
+      ],
+      "L4": [
+       180
+      ]
+     }
     },
     {
      "name": "应用架构",
@@ -4759,7 +6251,21 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "对照实际吞吐淘汰线性外推建议"
      ],
      "symbol": "stack",
-     "label": "应用扩展"
+     "label": "应用扩展",
+     "notes": {
+      "L1": [
+       181
+      ],
+      "L3": [
+       181
+      ],
+      "L4": [
+       182
+      ],
+      "O5": [
+       182
+      ]
+     }
     },
     {
      "name": "工具",
@@ -4792,7 +6298,18 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "按季节误差切换预测工具"
      ],
      "symbol": "tools",
-     "label": "容量工具"
+     "label": "容量工具",
+     "notes": {
+      "L2": [
+       180
+      ],
+      "L3": [
+       180
+      ],
+      "L4": [
+       180
+      ]
+     }
     }
    ],
    "source": "容量管理.md",
@@ -4840,7 +6357,15 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "按超预算漏报修订负载分组"
      ],
      "symbol": "chart",
-     "label": "性能目标"
+     "label": "性能目标",
+     "notes": {
+      "L3": [
+       181
+      ],
+      "L4": [
+       181
+      ]
+     }
     },
     {
      "name": "人员机制",
@@ -4873,7 +6398,12 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "用错派率调整热点与团队映射"
      ],
      "symbol": "globe",
-     "label": "协作机制"
+     "label": "协作机制",
+     "notes": {
+      "L4": [
+       183
+      ]
+     }
     },
     {
      "name": "工具",
@@ -4954,7 +6484,21 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "以归因偏差修订关键路径算法"
      ],
      "symbol": "pulse",
-     "label": "端到端性能"
+     "label": "端到端性能",
+     "notes": {
+      "L1": [
+       184
+      ],
+      "L2": [
+       184
+      ],
+      "L3": [
+       146
+      ],
+      "L4": [
+       181
+      ]
+     }
     },
     {
      "name": "可用性",
@@ -4987,7 +6531,18 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "按漏检的降级路径扩充场景库"
      ],
      "symbol": "shield",
-     "label": "可用性"
+     "label": "可用性",
+     "notes": {
+      "L1": [
+       157
+      ],
+      "L4": [
+       157
+      ],
+      "L3": [
+       149
+      ]
+     }
     }
    ],
    "source": "应用性能.md",
@@ -5034,7 +6589,24 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "以吞吐预测偏差修正推荐模型"
      ],
      "symbol": "split",
-     "label": "横向增副本"
+     "label": "横向增副本",
+     "notes": {
+      "L1": [
+       185
+      ],
+      "L2": [
+       185
+      ],
+      "L3": [
+       186
+      ],
+      "L4": [
+       186
+      ],
+      "O4": [
+       186
+      ]
+     }
     },
     {
      "name": "垂直扩展",
@@ -5067,7 +6639,24 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "以拆分后的联动升级率校准边界建议"
      ],
      "symbol": "net",
-     "label": "纵向拆业务"
+     "label": "纵向拆业务",
+     "notes": {
+      "L1": [
+       187
+      ],
+      "L2": [
+       187
+      ],
+      "L3": [
+       188
+      ],
+      "L4": [
+       188
+      ],
+      "O4": [
+       188
+      ]
+     }
     }
    ],
    "source": "应用扩展.md",
@@ -5114,7 +6703,21 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "按泄漏率回退不合格生成模板"
      ],
      "symbol": "db",
-     "label": "事件数据"
+     "label": "事件数据",
+     "notes": {
+      "L3": [
+       198
+      ],
+      "A3": [
+       198
+      ],
+      "L4": [
+       130
+      ],
+      "A4": [
+       130
+      ]
+     }
     },
     {
      "name": "异常检测",
@@ -5147,7 +6750,30 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "分群误报升高时切回规则"
      ],
      "symbol": "pulse",
-     "label": "异常检测"
+     "label": "异常检测",
+     "notes": {
+      "L1": [
+       189
+      ],
+      "L2": [
+       189
+      ],
+      "L3": [
+       135
+      ],
+      "L4": [
+       135
+      ],
+      "A3": [
+       135
+      ],
+      "A4": [
+       135
+      ],
+      "A5": [
+       190
+      ]
+     }
     },
     {
      "name": "事件关联",
@@ -5180,7 +6806,27 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "用误合并事件校准关联阈值"
      ],
      "symbol": "net",
-     "label": "事件关联"
+     "label": "事件关联",
+     "notes": {
+      "L1": [
+       124
+      ],
+      "L2": [
+       124
+      ],
+      "L3": [
+       125
+      ],
+      "L4": [
+       125
+      ],
+      "A3": [
+       125
+      ],
+      "A4": [
+       125
+      ]
+     }
     },
     {
      "name": "辅助归因",
@@ -5213,7 +6859,30 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "按错误归因和拒答比例选择模型"
      ],
      "symbol": "search",
-     "label": "辅助归因"
+     "label": "辅助归因",
+     "notes": {
+      "L1": [
+       17
+      ],
+      "L2": [
+       17
+      ],
+      "L3": [
+       191
+      ],
+      "A3": [
+       191
+      ],
+      "L4": [
+       192
+      ],
+      "A4": [
+       192
+      ],
+      "A5": [
+       148
+      ]
+     }
     },
     {
      "name": "受控处置",
@@ -5246,7 +6915,33 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "不安全建议超限时停用动作推荐"
      ],
      "symbol": "shield",
-     "label": "受控处置"
+     "label": "受控处置",
+     "notes": {
+      "L1": [
+       193
+      ],
+      "L2": [
+       193
+      ],
+      "L3": [
+       150
+      ],
+      "L4": [
+       151
+      ],
+      "A4": [
+       151
+      ],
+      "O3": [
+       151
+      ],
+      "A5": [
+       194
+      ],
+      "O4": [
+       194
+      ]
+     }
     },
     {
      "name": "效果评估",
@@ -5279,7 +6974,33 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "以人机分歧和漏判率修正评估器"
      ],
      "symbol": "chart",
-     "label": "效果评估"
+     "label": "效果评估",
+     "notes": {
+      "L1": [
+       195
+      ],
+      "L2": [
+       195
+      ],
+      "L3": [
+       196
+      ],
+      "A3": [
+       196
+      ],
+      "L4": [
+       197
+      ],
+      "A4": [
+       197
+      ],
+      "A5": [
+       9
+      ],
+      "O5": [
+       9
+      ]
+     }
     }
    ],
    "source": "modern/aiops.md",
@@ -5330,7 +7051,24 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "以返修结果校准隔离建议"
      ],
      "symbol": "node",
-     "label": "硬件健康"
+     "label": "硬件健康",
+     "notes": {
+      "L1": [
+       199
+      ],
+      "L2": [
+       199
+      ],
+      "L3": [
+       200
+      ],
+      "L4": [
+       200
+      ],
+      "O3": [
+       200
+      ]
+     }
     },
     {
      "name": "驱动环境",
@@ -5363,7 +7101,24 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "按机型失败率撤回不兼容推荐"
      ],
      "symbol": "tools",
-     "label": "驱动环境"
+     "label": "驱动环境",
+     "notes": {
+      "L1": [
+       201
+      ],
+      "L2": [
+       202
+      ],
+      "L3": [
+       203
+      ],
+      "L4": [
+       204
+      ],
+      "O4": [
+       204
+      ]
+     }
     },
     {
      "name": "作业调度",
@@ -5396,7 +7151,24 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "以无效建议率优化拓扑输入"
      ],
      "symbol": "split",
-     "label": "作业调度"
+     "label": "作业调度",
+     "notes": {
+      "L1": [
+       205
+      ],
+      "L2": [
+       205
+      ],
+      "L3": [
+       206
+      ],
+      "L4": [
+       206
+      ],
+      "O4": [
+       207
+      ]
+     }
     },
     {
      "name": "资源共享",
@@ -5429,7 +7201,21 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "按尾延迟退化调整共享推荐上限"
      ],
      "symbol": "stack",
-     "label": "资源共享"
+     "label": "资源共享",
+     "notes": {
+      "L1": [
+       208
+      ],
+      "L2": [
+       209
+      ],
+      "L3": [
+       210
+      ],
+      "L4": [
+       210
+      ]
+     }
     },
     {
      "name": "高速互联",
@@ -5462,7 +7248,30 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "用链路误判率校正诊断排序"
      ],
      "symbol": "net",
-     "label": "高速互联"
+     "label": "高速互联",
+     "notes": {
+      "L1": [
+       211
+      ],
+      "L2": [
+       212
+      ],
+      "L3": [
+       213
+      ],
+      "L4": [
+       214
+      ],
+      "O3": [
+       214
+      ],
+      "A3": [
+       220
+      ],
+      "A4": [
+       220
+      ]
+     }
     },
     {
      "name": "故障恢复",
@@ -5495,7 +7304,21 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "按错误恢复建议率调整检查点筛选"
      ],
      "symbol": "shield",
-     "label": "检查点恢复"
+     "label": "检查点恢复",
+     "notes": {
+      "L1": [
+       215
+      ],
+      "L2": [
+       215
+      ],
+      "L4": [
+       215
+      ],
+      "L3": [
+       216
+      ]
+     }
     },
     {
      "name": "有效利用",
@@ -5528,7 +7351,21 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "按有效吞吐偏差校准等待分类"
      ],
      "symbol": "chart",
-     "label": "有效卡时"
+     "label": "有效卡时",
+     "notes": {
+      "L1": [
+       217
+      ],
+      "L2": [
+       217
+      ],
+      "L3": [
+       218
+      ],
+      "L4": [
+       219
+      ]
+     }
     }
    ],
    "source": "modern/gpu.md",
@@ -5580,7 +7417,24 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "按首请求失败率更新就绪检查"
      ],
      "symbol": "node",
-     "label": "端点部署"
+     "label": "端点部署",
+     "notes": {
+      "L1": [
+       222
+      ],
+      "L2": [
+       223
+      ],
+      "L3": [
+       223
+      ],
+      "L4": [
+       223
+      ],
+      "A4": [
+       223
+      ]
+     }
     },
     {
      "name": "推理优化",
@@ -5613,7 +7467,31 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "以延迟预测误差调整候选搜索空间"
      ],
      "symbol": "pulse",
-     "label": "推理优化"
+     "label": "推理优化",
+     "notes": {
+      "L1": [
+       221,
+       224,
+       230
+      ],
+      "L2": [
+       221,
+       224
+      ],
+      "L4": [
+       221,
+       225
+      ],
+      "L3": [
+       225
+      ],
+      "A3": [
+       225
+      ],
+      "A4": [
+       225
+      ]
+     }
     },
     {
      "name": "版本管理",
@@ -5646,7 +7524,18 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "以漏项率修正回退清单生成"
      ],
      "symbol": "stack",
-     "label": "版本管理"
+     "label": "版本管理",
+     "notes": {
+      "L2": [
+       226
+      ],
+      "L4": [
+       227
+      ],
+      "A4": [
+       227
+      ]
+     }
     },
     {
      "name": "弹性容量",
@@ -5679,7 +7568,18 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "用超时漏判率调节预留建议"
      ],
      "symbol": "split",
-     "label": "弹性容量"
+     "label": "弹性容量",
+     "notes": {
+      "L1": [
+       228
+      ],
+      "L3": [
+       228
+      ],
+      "L4": [
+       229
+      ]
+     }
     },
     {
      "name": "质量评估",
@@ -5712,7 +7612,21 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "以关键场景漏判率校准评估模型"
      ],
      "symbol": "check",
-     "label": "质量评估"
+     "label": "质量评估",
+     "notes": {
+      "L2": [
+       197
+      ],
+      "L4": [
+       197
+      ],
+      "A3": [
+       197
+      ],
+      "A4": [
+       197
+      ]
+     }
     },
     {
      "name": "服务成本",
@@ -5745,7 +7659,12 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "按合格响应成本偏差修正路由建议"
      ],
      "symbol": "chart",
-     "label": "服务成本"
+     "label": "服务成本",
+     "notes": {
+      "L": [
+       231
+      ]
+     }
     }
    ],
    "source": "modern/llmops.md",
@@ -5895,7 +7814,15 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "以误回收率和实际净收益收紧推荐"
      ],
      "symbol": "tools",
-     "label": "规格优化"
+     "label": "规格优化",
+     "notes": {
+      "A3": [
+       232
+      ],
+      "A4": [
+       232
+      ]
+     }
     },
     {
      "name": "采购策略",
@@ -6012,7 +7939,15 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "以错误回收建议占比收紧候选范围"
      ],
      "symbol": "node",
-     "label": "资源管理"
+     "label": "资源管理",
+     "notes": {
+      "A3": [
+       232
+      ],
+      "A4": [
+       232
+      ]
+     }
     },
     {
      "name": "交付模式",
@@ -6078,7 +8013,12 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "以同负载节省偏差修订推荐条件"
      ],
      "symbol": "stack",
-     "label": "应用架构"
+     "label": "应用架构",
+     "notes": {
+      "L4": [
+       182
+      ]
+     }
     },
     {
      "name": "人员机制",
@@ -6194,7 +8134,33 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "用逃逸缺陷与返工量筛选生成策略"
      ],
      "symbol": "stack",
-     "label": "接口设计"
+     "label": "接口设计",
+     "notes": {
+      "L1": [
+       61
+      ],
+      "L2": [
+       61
+      ],
+      "L4": [
+       233
+      ],
+      "A1": [
+       234
+      ],
+      "A2": [
+       234
+      ],
+      "A3": [
+       235
+      ],
+      "A4": [
+       236
+      ],
+      "A5": [
+       237
+      ]
+     }
     },
     {
      "name": "任务调度",
@@ -6227,7 +8193,18 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "以重复领取率收紧调度代码验收"
      ],
      "symbol": "split",
-     "label": "任务调度"
+     "label": "任务调度",
+     "notes": {
+      "L1": [
+       238
+      ],
+      "L3": [
+       238
+      ],
+      "L4": [
+       238
+      ]
+     }
     },
     {
      "name": "并发控制",
@@ -6260,7 +8237,24 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "用漏检竞态调整并发测试生成器"
      ],
      "symbol": "pulse",
-     "label": "并发控制"
+     "label": "并发控制",
+     "notes": {
+      "L1": [
+       239
+      ],
+      "L3": [
+       239
+      ],
+      "A3": [
+       239
+      ],
+      "L4": [
+       240
+      ],
+      "A4": [
+       241
+      ]
+     }
     },
     {
      "name": "幂等性",
@@ -6293,7 +8287,27 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "按重复执行率回退有缺陷的实现模板"
      ],
      "symbol": "shield",
-     "label": "幂等约束"
+     "label": "幂等约束",
+     "notes": {
+      "L1": [
+       99
+      ],
+      "L2": [
+       99
+      ],
+      "L3": [
+       99
+      ],
+      "L4": [
+       242
+      ],
+      "A3": [
+       242
+      ],
+      "A4": [
+       243
+      ]
+     }
     },
     {
      "name": "异常恢复",
@@ -6326,7 +8340,24 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "按错误重试率调整生成约束"
      ],
      "symbol": "tools",
-     "label": "异常恢复"
+     "label": "异常恢复",
+     "notes": {
+      "L1": [
+       244
+      ],
+      "L2": [
+       244
+      ],
+      "L4": [
+       244
+      ],
+      "L3": [
+       245
+      ],
+      "A3": [
+       97
+      ]
+     }
     },
     {
      "name": "测试保障",
@@ -6359,7 +8390,33 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "用缺陷检出率和误报率选择生成模型"
      ],
      "symbol": "check",
-     "label": "回归测试"
+     "label": "回归测试",
+     "notes": {
+      "L1": [
+       246
+      ],
+      "L2": [
+       247
+      ],
+      "L3": [
+       241
+      ],
+      "L4": [
+       241
+      ],
+      "A2": [
+       235
+      ],
+      "A3": [
+       235
+      ],
+      "A4": [
+       174
+      ],
+      "A5": [
+       174
+      ]
+     }
     },
     {
      "name": "可维护性",
@@ -6392,7 +8449,21 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "按不兼容变更率限制自动重构范围"
      ],
      "symbol": "book",
-     "label": "维护与诊断"
+     "label": "维护与诊断",
+     "notes": {
+      "L2": [
+       248
+      ],
+      "L3": [
+       248
+      ],
+      "L4": [
+       249
+      ],
+      "A4": [
+       250
+      ]
+     }
     }
    ],
    "source": "modern/engineering.md",
@@ -6444,7 +8515,15 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "合并误归因增加时切换追踪方式"
      ],
      "symbol": "db",
-     "label": "代码仓库"
+     "label": "代码仓库",
+     "notes": {
+      "L1": [
+       251
+      ],
+      "L2": [
+       251
+      ]
+     }
     },
     {
      "name": "分支管理",
@@ -6477,7 +8556,18 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "按漏报冲突类型重建回放集"
      ],
      "symbol": "split",
-     "label": "分支合并"
+     "label": "分支合并",
+     "notes": {
+      "L1": [
+       252
+      ],
+      "L2": [
+       252
+      ],
+      "L4": [
+       252
+      ]
+     }
     },
     {
      "name": "制品管理",
@@ -6510,7 +8600,21 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "按错链率禁用仅凭标签的推荐"
      ],
      "symbol": "stack",
-     "label": "制品登记"
+     "label": "制品登记",
+     "notes": {
+      "L1": [
+       253
+      ],
+      "L2": [
+       253
+      ],
+      "L3": [
+       254
+      ],
+      "L4": [
+       254
+      ]
+     }
     },
     {
      "name": "单一可信数据源",
@@ -6543,7 +8647,18 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "以过期引用率调整检索顺序"
      ],
      "symbol": "shield",
-     "label": "权威版本"
+     "label": "权威版本",
+     "notes": {
+      "L2": [
+       255
+      ],
+      "L3": [
+       255
+      ],
+      "L4": [
+       255
+      ]
+     }
     }
    ],
    "source": "版本控制.md",
@@ -6592,7 +8707,18 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "基础设施误判率升高时补采队列信号"
      ],
      "symbol": "node",
-     "label": "集成服务"
+     "label": "集成服务",
+     "notes": {
+      "L1": [
+       256
+      ],
+      "L2": [
+       256
+      ],
+      "L4": [
+       256
+      ]
+     }
     },
     {
      "name": "集成频率",
@@ -6658,7 +8784,21 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "按组合缺陷逃逸率调整选测范围"
      ],
      "symbol": "tools",
-     "label": "合并验证"
+     "label": "合并验证",
+     "notes": {
+      "L1": [
+       257
+      ],
+      "L2": [
+       257
+      ],
+      "O3": [
+       257
+      ],
+      "L4": [
+       258
+      ]
+     }
     },
     {
      "name": "反馈周期",
@@ -6691,7 +8831,18 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "按反馈时差校准事件选择"
      ],
      "symbol": "chart",
-     "label": "反馈速度"
+     "label": "反馈速度",
+     "notes": {
+      "L2": [
+       259
+      ],
+      "L3": [
+       259
+      ],
+      "L4": [
+       259
+      ]
+     }
     }
    ],
    "source": "持续集成.md",
@@ -6740,7 +8891,21 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "以重建失败率调整生成约束"
      ],
      "symbol": "tools",
-     "label": "构建脚本"
+     "label": "构建脚本",
+     "notes": {
+      "L1": [
+       260
+      ],
+      "L2": [
+       260
+      ],
+      "L3": [
+       261
+      ],
+      "L4": [
+       261
+      ]
+     }
     },
     {
      "name": "构建环境",
@@ -6773,7 +8938,15 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "按缓存污染误判切换诊断上下文"
      ],
      "symbol": "stack",
-     "label": "隔离环境"
+     "label": "隔离环境",
+     "notes": {
+      "L3": [
+       262
+      ],
+      "L4": [
+       262
+      ]
+     }
     },
     {
      "name": "构建计划",
@@ -6806,7 +8979,18 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "按重复触发与漏构建平衡规则"
      ],
      "symbol": "pulse",
-     "label": "触发策略"
+     "label": "触发策略",
+     "notes": {
+      "L1": [
+       257
+      ],
+      "L2": [
+       257
+      ],
+      "L3": [
+       257
+      ]
+     }
     },
     {
      "name": "构建职责",
@@ -6839,7 +9023,15 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "按误派率更新组件归属"
      ],
      "symbol": "globe",
-     "label": "构建职责"
+     "label": "构建职责",
+     "notes": {
+      "L2": [
+       263
+      ],
+      "L3": [
+       263
+      ]
+     }
     },
     {
      "name": "过程自动化",
@@ -6872,7 +9064,18 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "依据异常分支漏测率补足生成用例"
      ],
      "symbol": "split",
-     "label": "过程自动化"
+     "label": "过程自动化",
+     "notes": {
+      "L2": [
+       264
+      ],
+      "L3": [
+       264
+      ],
+      "L4": [
+       264
+      ]
+     }
     }
    ],
    "source": "构建与持续集成.md",
@@ -6922,7 +9125,18 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "按环境漏项调整差异提取"
      ],
      "symbol": "stack",
-     "label": "环境类型"
+     "label": "环境类型",
+     "notes": {
+      "L1": [
+       265
+      ],
+      "L2": [
+       265
+      ],
+      "L4": [
+       265
+      ]
+     }
     },
     {
      "name": "环境构建",
@@ -6955,7 +9169,24 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "用初始化失败率修订生成模板"
      ],
      "symbol": "tools",
-     "label": "环境构建"
+     "label": "环境构建",
+     "notes": {
+      "L2": [
+       266
+      ],
+      "L3": [
+       266
+      ],
+      "L4": [
+       266
+      ],
+      "O3": [
+       266
+      ],
+      "A4": [
+       68
+      ]
+     }
     },
     {
      "name": "环境依赖与配置管理",
@@ -6988,7 +9219,21 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "按覆盖误判率限制推断层数"
      ],
      "symbol": "net",
-     "label": "依赖与配置"
+     "label": "依赖与配置",
+     "notes": {
+      "L1": [
+       267
+      ],
+      "L2": [
+       267
+      ],
+      "L3": [
+       268
+      ],
+      "L4": [
+       268
+      ]
+     }
     }
    ],
    "source": "环境管理.md",
@@ -7036,7 +9281,12 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "用交接遗漏率改进角色识别"
      ],
      "symbol": "net",
-     "label": "团队交接"
+     "label": "团队交接",
+     "notes": {
+      "L4": [
+       63
+      ]
+     }
     },
     {
      "name": "流水线过程",
@@ -7069,7 +9319,27 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "按跳过必需阶段的次数淘汰模板"
      ],
      "symbol": "tools",
-     "label": "执行阶段"
+     "label": "执行阶段",
+     "notes": {
+      "L1": [
+       269
+      ],
+      "L2": [
+       269
+      ],
+      "L3": [
+       270
+      ],
+      "L4": [
+       270
+      ],
+      "O3": [
+       270
+      ],
+      "A3": [
+       271
+      ]
+     }
     },
     {
      "name": "过程可视化",
@@ -7102,7 +9372,15 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "按状态误判率校准摘要刷新时机"
      ],
      "symbol": "chart",
-     "label": "进度展示"
+     "label": "进度展示",
+     "notes": {
+      "L3": [
+       272
+      ],
+      "L4": [
+       273
+      ]
+     }
     }
    ],
    "source": "部署流水线.md",
@@ -7150,7 +9428,18 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "按目标误选率限制选择器"
      ],
      "symbol": "stack",
-     "label": "部署单元"
+     "label": "部署单元",
+     "notes": {
+      "L1": [
+       253
+      ],
+      "L2": [
+       253
+      ],
+      "L4": [
+       274
+      ]
+     }
     },
     {
      "name": "部署过程",
@@ -7183,7 +9472,21 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "用失败批次复查顺序漏项"
      ],
      "symbol": "tools",
-     "label": "部署过程"
+     "label": "部署过程",
+     "notes": {
+      "L1": [
+       275
+      ],
+      "L2": [
+       275
+      ],
+      "L3": [
+       275
+      ],
+      "L4": [
+       270
+      ]
+     }
     },
     {
      "name": "部署策略",
@@ -7216,7 +9519,21 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "按样本偏差调整分流策略"
      ],
      "symbol": "split",
-     "label": "发布策略"
+     "label": "发布策略",
+     "notes": {
+      "L1": [
+       88
+      ],
+      "L2": [
+       88
+      ],
+      "L3": [
+       89
+      ],
+      "L4": [
+       276
+      ]
+     }
     },
     {
      "name": "部署质量",
@@ -7249,7 +9566,24 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "以错误放行率设定暂停条件"
      ],
      "symbol": "check",
-     "label": "质量控制"
+     "label": "质量控制",
+     "notes": {
+      "L1": [
+       277
+      ],
+      "L2": [
+       277
+      ],
+      "L4": [
+       277
+      ],
+      "O4": [
+       277
+      ],
+      "L3": [
+       278
+      ]
+     }
     }
    ],
    "source": "部署与发布模式.md",
@@ -7298,7 +9632,15 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "用冲突漏检率调整计划审查"
      ],
      "symbol": "tools",
-     "label": "变更执行"
+     "label": "变更执行",
+     "notes": {
+      "L4": [
+       41
+      ],
+      "O3": [
+       41
+      ]
+     }
     },
     {
      "name": "变更追溯",
@@ -7331,7 +9673,24 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "以错链率修订版本匹配策略"
      ],
      "symbol": "search",
-     "label": "版本追溯"
+     "label": "版本追溯",
+     "notes": {
+      "L1": [
+       255
+      ],
+      "L2": [
+       255
+      ],
+      "L3": [
+       255
+      ],
+      "L4": [
+       255
+      ],
+      "O4": [
+       255
+      ]
+     }
     },
     {
      "name": "变更回滚",
@@ -7364,7 +9723,24 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "演练失败时禁用相应回退建议"
      ],
      "symbol": "shield",
-     "label": "回退机制"
+     "label": "回退机制",
+     "notes": {
+      "L1": [
+       279
+      ],
+      "L2": [
+       279
+      ],
+      "L3": [
+       92
+      ],
+      "L4": [
+       91
+      ],
+      "O3": [
+       91
+      ]
+     }
     }
    ],
    "source": "变更管理.md",
@@ -7412,7 +9788,12 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "按冲突漏检率调整业务日历检索"
      ],
      "symbol": "book",
-     "label": "流程审批"
+     "label": "流程审批",
+     "notes": {
+      "L4": [
+       41
+      ]
+     }
     },
     {
      "name": "变更管理人员",
@@ -7478,7 +9859,15 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "以越界目标数收紧生成约束"
      ],
      "symbol": "tools",
-     "label": "受控执行"
+     "label": "受控执行",
+     "notes": {
+      "L3": [
+       96
+      ],
+      "L4": [
+       96
+      ]
+     }
     },
     {
      "name": "变更管理报告与通知",
@@ -7594,7 +9983,12 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "按漏审比例设置强制人工核对"
      ],
      "symbol": "pulse",
-     "label": "紧急审批"
+     "label": "紧急审批",
+     "notes": {
+      "L": [
+       280
+      ]
+     }
     },
     {
      "name": "变更管理人员",
@@ -7776,7 +10170,15 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "按漏迁行数淘汰错误分批策略"
      ],
      "symbol": "db",
-     "label": "分批迁移"
+     "label": "分批迁移",
+     "notes": {
+      "L3": [
+       281
+      ],
+      "L4": [
+       281
+      ]
+     }
     },
     {
      "name": "兼容回滚",
@@ -7809,7 +10211,12 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "依据兼容漏判率更新用例集"
      ],
      "symbol": "shield",
-     "label": "兼容回退"
+     "label": "兼容回退",
+     "notes": {
+      "L4": [
+       91
+      ]
+     }
     },
     {
      "name": "数据监控",
@@ -7890,7 +10297,15 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "按无效修复率限制自动建议类别"
      ],
      "symbol": "tools",
-     "label": "代码检查"
+     "label": "代码检查",
+     "notes": {
+      "L2": [
+       258
+      ],
+      "L4": [
+       258
+      ]
+     }
     },
     {
      "name": "依赖管理",
@@ -7956,7 +10371,21 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "用残留副本校正引用追踪"
      ],
      "symbol": "stack",
-     "label": "制品入库"
+     "label": "制品入库",
+     "notes": {
+      "L1": [
+       282
+      ],
+      "L2": [
+       282
+      ],
+      "L4": [
+       282
+      ],
+      "L3": [
+       254
+      ]
+     }
     },
     {
      "name": "来源追溯",
@@ -7989,7 +10418,24 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "按错误来源匹配率收紧引用条件"
      ],
      "symbol": "book",
-     "label": "来源证明"
+     "label": "来源证明",
+     "notes": {
+      "L1": [
+       254
+      ],
+      "L2": [
+       254
+      ],
+      "L3": [
+       283
+      ],
+      "L4": [
+       283
+      ],
+      "O3": [
+       283
+      ]
+     }
     },
     {
      "name": "发布准入",
@@ -8022,7 +10468,24 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "按错误放行率撤回退化模板"
      ],
      "symbol": "shield",
-     "label": "发布准入"
+     "label": "发布准入",
+     "notes": {
+      "L1": [
+       284
+      ],
+      "L2": [
+       284
+      ],
+      "L3": [
+       284
+      ],
+      "L4": [
+       284
+      ],
+      "O3": [
+       284
+      ]
+     }
     },
     {
      "name": "运行时治理",
@@ -8055,7 +10518,15 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "按漏检比例调整历史检索窗口"
      ],
      "symbol": "pulse",
-     "label": "运行核验"
+     "label": "运行核验",
+     "notes": {
+      "L2": [
+       283
+      ],
+      "L3": [
+       283
+      ]
+     }
     }
    ],
    "source": "modern/supply.md",
@@ -8106,7 +10577,15 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "以不适用建议占比调整规约路由"
      ],
      "symbol": "book",
-     "label": "规约"
+     "label": "规约",
+     "notes": {
+      "L1": [
+       285
+      ],
+      "L2": [
+       285
+      ]
+     }
     },
     {
      "name": "检查方式",
@@ -8139,7 +10618,21 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "以缺陷检出与误报平衡选择模型"
      ],
      "symbol": "tools",
-     "label": "自动检查"
+     "label": "自动检查",
+     "notes": {
+      "L1": [
+       286
+      ],
+      "L2": [
+       286
+      ],
+      "L4": [
+       258
+      ],
+      "O3": [
+       258
+      ]
+     }
     },
     {
      "name": "反馈处理",
@@ -8172,7 +10665,15 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "按复发率回退低质量修复模板"
      ],
      "symbol": "check",
-     "label": "整改复测"
+     "label": "整改复测",
+     "notes": {
+      "L3": [
+       287
+      ],
+      "L4": [
+       287
+      ]
+     }
     }
    ],
    "source": "代码质量管理.md",
@@ -8220,7 +10721,18 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "以层次错分率修订分类提示"
      ],
      "symbol": "stack",
-     "label": "测试层次"
+     "label": "测试层次",
+     "notes": {
+      "L1": [
+       288
+      ],
+      "L2": [
+       288
+      ],
+      "L4": [
+       288
+      ]
+     }
     },
     {
      "name": "分层策略",
@@ -8253,7 +10765,21 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "用逃逸缺陷校准选测比例"
      ],
      "symbol": "split",
-     "label": "组合策略"
+     "label": "组合策略",
+     "notes": {
+      "L1": [
+       289
+      ],
+      "L2": [
+       289
+      ],
+      "L3": [
+       289
+      ],
+      "L4": [
+       289
+      ]
+     }
     },
     {
      "name": "测试时机",
@@ -8286,7 +10812,15 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "以首次检出阶段调整介入建议"
      ],
      "symbol": "pulse",
-     "label": "介入阶段"
+     "label": "介入阶段",
+     "notes": {
+      "L3": [
+       287
+      ],
+      "L4": [
+       287
+      ]
+     }
     }
    ],
    "source": "测试分层策略.md",
@@ -8400,7 +10934,15 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "按并行污染率限制共享状态"
      ],
      "symbol": "shield",
-     "label": "数据隔离"
+     "label": "数据隔离",
+     "notes": {
+      "L1": [
+       246
+      ],
+      "L4": [
+       246
+      ]
+     }
     }
    ],
    "source": "测试数据管理.md",
@@ -8448,7 +10990,24 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "按逃逸缺陷修正用例优先级"
      ],
      "symbol": "book",
-     "label": "用例设计"
+     "label": "用例设计",
+     "notes": {
+      "L1": [
+       247
+      ],
+      "L2": [
+       247
+      ],
+      "L4": [
+       289
+      ],
+      "A2": [
+       235
+      ],
+      "A4": [
+       235
+      ]
+     }
     },
     {
      "name": "自动化开发",
@@ -8481,7 +11040,27 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "按变异检出率筛选断言生成策略"
      ],
      "symbol": "tools",
-     "label": "测试开发"
+     "label": "测试开发",
+     "notes": {
+      "L1": [
+       290
+      ],
+      "L2": [
+       290
+      ],
+      "L3": [
+       246
+      ],
+      "L4": [
+       246
+      ],
+      "A3": [
+       174
+      ],
+      "A4": [
+       174
+      ]
+     }
     },
     {
      "name": "自动化执行",
@@ -8629,7 +11208,12 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "对照遗漏的权限边界改进用例生成"
      ],
      "symbol": "shield",
-     "label": "安全需求"
+     "label": "安全需求",
+     "notes": {
+      "L2": [
+       300
+      ]
+     }
     },
     {
      "name": "过程管理",
@@ -8776,7 +11360,12 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "对照逃逸缺陷修订选测规则"
      ],
      "symbol": "tools",
-     "label": "安全测试"
+     "label": "安全测试",
+     "notes": {
+      "L4": [
+       284
+      ]
+     }
     },
     {
      "name": "数据管理",
@@ -8809,7 +11398,18 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "漏检敏感字段时停用相关推荐"
      ],
      "symbol": "db",
-     "label": "数据脱敏"
+     "label": "数据脱敏",
+     "notes": {
+      "L2": [
+       291
+      ],
+      "L3": [
+       291
+      ],
+      "L4": [
+       291
+      ]
+     }
     },
     {
      "name": "度量与反馈",
@@ -8925,7 +11525,18 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "漏检时阻断相关输出并复测"
      ],
      "symbol": "db",
-     "label": "数据保护"
+     "label": "数据保护",
+     "notes": {
+      "L2": [
+       292
+      ],
+      "L3": [
+       292
+      ],
+      "L4": [
+       116
+      ]
+     }
     },
     {
      "name": "运营反馈",
@@ -9072,7 +11683,12 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "按终端漏检率调整输入采样"
      ],
      "symbol": "tools",
-     "label": "体验工具"
+     "label": "体验工具",
+     "notes": {
+      "L1": [
+       293
+      ]
+     }
     },
     {
      "name": "人员",
@@ -9370,7 +11986,18 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "用等待时长误差校正并行分支"
      ],
      "symbol": "book",
-     "label": "需求交付"
+     "label": "需求交付",
+     "notes": {
+      "L1": [
+       294
+      ],
+      "L2": [
+       294
+      ],
+      "L4": [
+       294
+      ]
+     }
     },
     {
      "name": "交付质量",
@@ -9403,7 +12030,15 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "错配率上升时缩小候选版本范围"
      ],
      "symbol": "shield",
-     "label": "交付质量"
+     "label": "交付质量",
+     "notes": {
+      "L2": [
+       259
+      ],
+      "L4": [
+       259
+      ]
+     }
     },
     {
      "name": "交付反馈与度量",
@@ -9436,7 +12071,12 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "依据弱势群体漏检率补样"
      ],
      "symbol": "chart",
-     "label": "效果反馈"
+     "label": "效果反馈",
+     "notes": {
+      "L4": [
+       295
+      ]
+     }
     },
     {
      "name": "价值流动",
@@ -9469,7 +12109,12 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "对照实际吞吐检验瓶颈建议"
      ],
      "symbol": "split",
-     "label": "流动效率"
+     "label": "流动效率",
+     "notes": {
+      "L": [
+       294
+      ]
+     }
     }
    ],
    "source": "价值流.md",
@@ -9518,7 +12163,21 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "越界推荐增加时收紧字段白名单"
      ],
      "symbol": "db",
-     "label": "数据采集"
+     "label": "数据采集",
+     "notes": {
+      "L1": [
+       292
+      ],
+      "L2": [
+       292
+      ],
+      "L3": [
+       292
+      ],
+      "L4": [
+       292
+      ]
+     }
     },
     {
      "name": "数据监控",
@@ -9700,7 +12359,15 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "按口径争议率更新定义词典"
      ],
      "symbol": "book",
-     "label": "指标定义"
+     "label": "指标定义",
+     "notes": {
+      "L1": [
+       296
+      ],
+      "L3": [
+       296
+      ]
+     }
     },
     {
      "name": "度量指标类型",
@@ -9733,7 +12400,18 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "以错用率淘汰不适用的指标组合"
      ],
      "symbol": "split",
-     "label": "指标分类"
+     "label": "指标分类",
+     "notes": {
+      "L1": [
+       297
+      ],
+      "L2": [
+       297
+      ],
+      "L4": [
+       297
+      ]
+     }
     },
     {
      "name": "度量数据管理",
@@ -9766,7 +12444,15 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "以重复计数偏差修订关联条件"
      ],
      "symbol": "db",
-     "label": "数据管理"
+     "label": "数据管理",
+     "notes": {
+      "L1": [
+       298
+      ],
+      "L4": [
+       298
+      ]
+     }
     },
     {
      "name": "度量指标更新",
@@ -9848,7 +12534,15 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "以错引数字比例约束摘要生成"
      ],
      "symbol": "chart",
-     "label": "报告生成"
+     "label": "报告生成",
+     "notes": {
+      "L1": [
+       298
+      ],
+      "L4": [
+       298
+      ]
+     }
     },
     {
      "name": "数据时效性",
@@ -9947,7 +12641,18 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "按收益估计误差收紧因果表述"
      ],
      "symbol": "tools",
-     "label": "改进复验"
+     "label": "改进复验",
+     "notes": {
+      "L1": [
+       295
+      ],
+      "L4": [
+       295
+      ],
+      "O4": [
+       295
+      ]
+     }
     }
    ],
    "source": "度量驱动改进.md",
@@ -10041,7 +12746,12 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "用批次误配率优化构建关联"
      ],
      "symbol": "tools",
-     "label": "构建"
+     "label": "构建",
+     "notes": {
+      "L": [
+       259
+      ]
+     }
     },
     {
      "name": "代码质量",
@@ -10067,7 +12777,12 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "对照遗漏文件校正覆盖报告"
      ],
      "symbol": "check",
-     "label": "质量"
+     "label": "质量",
+     "notes": {
+      "L2": [
+       286
+      ]
+     }
     },
     {
      "name": "环境管理",
@@ -10119,7 +12834,12 @@ td button span{white-space:normal;-webkit-line-clamp:4}
       "以发布次数误差调整批次归并"
      ],
      "symbol": "node",
-     "label": "部署"
+     "label": "部署",
+     "notes": {
+      "L1": [
+       299
+      ]
+     }
     }
    ],
    "source": "指标.md",
@@ -10136,6 +12856,1814 @@ td button span{white-space:normal;-webkit-line-clamp:4}
    ]
   }
  },
+ "notes": [
+  {
+   "id": 0,
+   "topic": "kubernetes",
+   "heading": "Kubernetes 的控制面和节点组件如何协同",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/cloud-native/kubernetes/01-architecture-and-control-plane.md#kubernetes-%E7%9A%84%E6%8E%A7%E5%88%B6%E9%9D%A2%E5%92%8C%E8%8A%82%E7%82%B9%E7%BB%84%E4%BB%B6%E5%A6%82%E4%BD%95%E5%8D%8F%E5%90%8C"
+  },
+  {
+   "id": 1,
+   "topic": "kubernetes",
+   "heading": "高可用集群如何构建和声明式管理",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/cloud-native/kubernetes/03-production-and-migration.md#%E9%AB%98%E5%8F%AF%E7%94%A8%E9%9B%86%E7%BE%A4%E5%A6%82%E4%BD%95%E6%9E%84%E5%BB%BA%E5%92%8C%E5%A3%B0%E6%98%8E%E5%BC%8F%E7%AE%A1%E7%90%86"
+  },
+  {
+   "id": 2,
+   "topic": "architecture",
+   "heading": "第 6 章 · 异地多中心与多活模式",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/architecture/04-reliability-and-disaster-recovery.md#%E7%AC%AC-6-%E7%AB%A0--%E5%BC%82%E5%9C%B0%E5%A4%9A%E4%B8%AD%E5%BF%83%E4%B8%8E%E5%A4%9A%E6%B4%BB%E6%A8%A1%E5%BC%8F"
+  },
+  {
+   "id": 3,
+   "topic": "llm-aiops",
+   "heading": "第四阶段：拓扑、代码与因果推理",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/aiops/llm-aiops/04-diagnosis-and-rca.md#%E7%AC%AC%E5%9B%9B%E9%98%B6%E6%AE%B5%E6%8B%93%E6%89%91%E4%BB%A3%E7%A0%81%E4%B8%8E%E5%9B%A0%E6%9E%9C%E6%8E%A8%E7%90%86"
+  },
+  {
+   "id": 4,
+   "topic": "kubernetes",
+   "heading": "drain 和 PDB 如何决定维护能否继续",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/cloud-native/kubernetes/07-version-evolution-and-upgrade.md#drain-%E5%92%8C-pdb-%E5%A6%82%E4%BD%95%E5%86%B3%E5%AE%9A%E7%BB%B4%E6%8A%A4%E8%83%BD%E5%90%A6%E7%BB%A7%E7%BB%AD"
+  },
+  {
+   "id": 5,
+   "topic": "kubernetes",
+   "heading": "插件、节点与备份如何形成升级准入条件",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/cloud-native/kubernetes/07-version-evolution-and-upgrade.md#%E6%8F%92%E4%BB%B6%E8%8A%82%E7%82%B9%E4%B8%8E%E5%A4%87%E4%BB%BD%E5%A6%82%E4%BD%95%E5%BD%A2%E6%88%90%E5%8D%87%E7%BA%A7%E5%87%86%E5%85%A5%E6%9D%A1%E4%BB%B6"
+  },
+  {
+   "id": 6,
+   "topic": "kubernetes",
+   "heading": "升级失败如何选择重试、修复或恢复",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/cloud-native/kubernetes/07-version-evolution-and-upgrade.md#%E5%8D%87%E7%BA%A7%E5%A4%B1%E8%B4%A5%E5%A6%82%E4%BD%95%E9%80%89%E6%8B%A9%E9%87%8D%E8%AF%95%E4%BF%AE%E5%A4%8D%E6%88%96%E6%81%A2%E5%A4%8D"
+  },
+  {
+   "id": 7,
+   "topic": "kubernetes",
+   "heading": "kubeadm 升级如何分控制面和工作节点执行",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/cloud-native/kubernetes/07-version-evolution-and-upgrade.md#kubeadm-%E5%8D%87%E7%BA%A7%E5%A6%82%E4%BD%95%E5%88%86%E6%8E%A7%E5%88%B6%E9%9D%A2%E5%92%8C%E5%B7%A5%E4%BD%9C%E8%8A%82%E7%82%B9%E6%89%A7%E8%A1%8C"
+  },
+  {
+   "id": 8,
+   "topic": "kubernetes",
+   "heading": "如何证明集群和业务都完成了升级",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/cloud-native/kubernetes/07-version-evolution-and-upgrade.md#%E5%A6%82%E4%BD%95%E8%AF%81%E6%98%8E%E9%9B%86%E7%BE%A4%E5%92%8C%E4%B8%9A%E5%8A%A1%E9%83%BD%E5%AE%8C%E6%88%90%E4%BA%86%E5%8D%87%E7%BA%A7"
+  },
+  {
+   "id": 9,
+   "topic": "llm-aiops",
+   "heading": "离线回放、影子评估、灰度和回滚",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/aiops/llm-aiops/01-foundations-evaluation-trust.md#%E7%A6%BB%E7%BA%BF%E5%9B%9E%E6%94%BE%E5%BD%B1%E5%AD%90%E8%AF%84%E4%BC%B0%E7%81%B0%E5%BA%A6%E5%92%8C%E5%9B%9E%E6%BB%9A"
+  },
+  {
+   "id": 10,
+   "topic": "etcd",
+   "heading": "第5章 Raft 共识算法",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/cloud-native/etcd/01-architecture-and-internals.md#%E7%AC%AC5%E7%AB%A0-raft-%E5%85%B1%E8%AF%86%E7%AE%97%E6%B3%95"
+  },
+  {
+   "id": 11,
+   "topic": "etcd",
+   "heading": "13.5.3 定时数据备份",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/cloud-native/etcd/02-production-practices.md#1353-%E5%AE%9A%E6%97%B6%E6%95%B0%E6%8D%AE%E5%A4%87%E4%BB%BD"
+  },
+  {
+   "id": 12,
+   "topic": "kubernetes",
+   "heading": "快照备份",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/cloud-native/kubernetes/01-architecture-and-control-plane.md#%E5%BF%AB%E7%85%A7%E5%A4%87%E4%BB%BD"
+  },
+  {
+   "id": 13,
+   "topic": "etcd",
+   "heading": "15.4 磁盘 I/O 问题",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/cloud-native/etcd/02-production-practices.md#154-%E7%A3%81%E7%9B%98-io-%E9%97%AE%E9%A2%98"
+  },
+  {
+   "id": 14,
+   "topic": "etcd",
+   "heading": "18.5 网络与磁盘 IO",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/cloud-native/etcd/02-production-practices.md#185-%E7%BD%91%E7%BB%9C%E4%B8%8E%E7%A3%81%E7%9B%98-io"
+  },
+  {
+   "id": 15,
+   "topic": "etcd",
+   "heading": "24.5 备份与还原",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/cloud-native/etcd/02-production-practices.md#245-%E5%A4%87%E4%BB%BD%E4%B8%8E%E8%BF%98%E5%8E%9F"
+  },
+  {
+   "id": 16,
+   "topic": "kubernetes",
+   "heading": "Raft 如何处理选举 日志复制和一致性",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/cloud-native/kubernetes/01-architecture-and-control-plane.md#raft-%E5%A6%82%E4%BD%95%E5%A4%84%E7%90%86%E9%80%89%E4%B8%BE-%E6%97%A5%E5%BF%97%E5%A4%8D%E5%88%B6%E5%92%8C%E4%B8%80%E8%87%B4%E6%80%A7"
+  },
+  {
+   "id": 17,
+   "topic": "llm-aiops",
+   "heading": "RCA 的最低证据标准",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/aiops/llm-aiops/04-diagnosis-and-rca.md#rca-%E7%9A%84%E6%9C%80%E4%BD%8E%E8%AF%81%E6%8D%AE%E6%A0%87%E5%87%86"
+  },
+  {
+   "id": 18,
+   "topic": "kubernetes",
+   "heading": "Service Endpoint 和 EndpointSlice 如何表达后端集合",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/cloud-native/kubernetes/02-scheduling-and-workloads.md#service-endpoint-%E5%92%8C-endpointslice-%E5%A6%82%E4%BD%95%E8%A1%A8%E8%BE%BE%E5%90%8E%E7%AB%AF%E9%9B%86%E5%90%88"
+  },
+  {
+   "id": 19,
+   "topic": "kubernetes-networking",
+   "heading": "5.2 Pod 数据包转发路径",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/cloud-native/kubernetes-networking/01-network-foundations.md#52-pod-%E6%95%B0%E6%8D%AE%E5%8C%85%E8%BD%AC%E5%8F%91%E8%B7%AF%E5%BE%84"
+  },
+  {
+   "id": 20,
+   "topic": "kubernetes-networking",
+   "heading": "36.3 MTU 配置",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/cloud-native/kubernetes-networking/04-calico-foundations.md#363-mtu-%E9%85%8D%E7%BD%AE"
+  },
+  {
+   "id": 21,
+   "topic": "kubernetes-networking",
+   "heading": "54.5 同节点 vs 跨节点",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/cloud-native/kubernetes-networking/07-multus-and-ipam.md#545-%E5%90%8C%E8%8A%82%E7%82%B9-vs-%E8%B7%A8%E8%8A%82%E7%82%B9"
+  },
+  {
+   "id": 22,
+   "topic": "kubernetes-networking",
+   "heading": "60.9 IPAM 选型建议",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/cloud-native/kubernetes-networking/07-multus-and-ipam.md#609-ipam-%E9%80%89%E5%9E%8B%E5%BB%BA%E8%AE%AE"
+  },
+  {
+   "id": 23,
+   "topic": "llm-aiops",
+   "heading": "NetAssistant 的对话式网络诊断",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/aiops/llm-aiops/04-diagnosis-and-rca.md#netassistant-%E7%9A%84%E5%AF%B9%E8%AF%9D%E5%BC%8F%E7%BD%91%E7%BB%9C%E8%AF%8A%E6%96%AD"
+  },
+  {
+   "id": 24,
+   "topic": "kubernetes",
+   "heading": "Requests 如何参与调度，Limits 如何影响运行时",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/cloud-native/kubernetes/06-application-runtime-readiness-lab.md#requests-%E5%A6%82%E4%BD%95%E5%8F%82%E4%B8%8E%E8%B0%83%E5%BA%A6limits-%E5%A6%82%E4%BD%95%E5%BD%B1%E5%93%8D%E8%BF%90%E8%A1%8C%E6%97%B6"
+  },
+  {
+   "id": 25,
+   "topic": "kubernetes",
+   "heading": "nodeSelector 和 NodeAffinity",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/cloud-native/kubernetes/02-scheduling-and-workloads.md#nodeselector-%E5%92%8C-nodeaffinity"
+  },
+  {
+   "id": 26,
+   "topic": "kubernetes",
+   "heading": "Taints 和 Tolerations",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/cloud-native/kubernetes/02-scheduling-and-workloads.md#taints-%E5%92%8C-tolerations"
+  },
+  {
+   "id": 27,
+   "topic": "kubernetes",
+   "heading": "调度约束和优先级策略如何影响 Pod 落点",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/cloud-native/kubernetes/02-scheduling-and-workloads.md#%E8%B0%83%E5%BA%A6%E7%BA%A6%E6%9D%9F%E5%92%8C%E4%BC%98%E5%85%88%E7%BA%A7%E7%AD%96%E7%95%A5%E5%A6%82%E4%BD%95%E5%BD%B1%E5%93%8D-pod-%E8%90%BD%E7%82%B9"
+  },
+  {
+   "id": 28,
+   "topic": "kubernetes",
+   "heading": "多副本、Topology Spread 和 PDB 如何应对计划中断",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/cloud-native/kubernetes/06-application-runtime-readiness-lab.md#%E5%A4%9A%E5%89%AF%E6%9C%ACtopology-spread-%E5%92%8C-pdb-%E5%A6%82%E4%BD%95%E5%BA%94%E5%AF%B9%E8%AE%A1%E5%88%92%E4%B8%AD%E6%96%AD"
+  },
+  {
+   "id": 29,
+   "topic": "kubernetes",
+   "heading": "节点资源管理如何处理 Capacity Allocatable 和驱逐",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/cloud-native/kubernetes/03-production-and-migration.md#%E8%8A%82%E7%82%B9%E8%B5%84%E6%BA%90%E7%AE%A1%E7%90%86%E5%A6%82%E4%BD%95%E5%A4%84%E7%90%86-capacity-allocatable-%E5%92%8C%E9%A9%B1%E9%80%90"
+  },
+  {
+   "id": 30,
+   "topic": "kubernetes",
+   "heading": "RBAC ABAC 和角色规划如何决定授权边界",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/cloud-native/kubernetes/01-architecture-and-control-plane.md#rbac-abac-%E5%92%8C%E8%A7%92%E8%89%B2%E8%A7%84%E5%88%92%E5%A6%82%E4%BD%95%E5%86%B3%E5%AE%9A%E6%8E%88%E6%9D%83%E8%BE%B9%E7%95%8C"
+  },
+  {
+   "id": 31,
+   "topic": "kubernetes",
+   "heading": "ServiceAccount 和 RBAC 如何验证最小权限",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/cloud-native/kubernetes/06-application-runtime-readiness-lab.md#serviceaccount-%E5%92%8C-rbac-%E5%A6%82%E4%BD%95%E9%AA%8C%E8%AF%81%E6%9C%80%E5%B0%8F%E6%9D%83%E9%99%90"
+  },
+  {
+   "id": 32,
+   "topic": "kubernetes",
+   "heading": "RBAC 如何按实际操作收敛权限",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/cloud-native/kubernetes/05-production-best-practices.md#rbac-%E5%A6%82%E4%BD%95%E6%8C%89%E5%AE%9E%E9%99%85%E6%93%8D%E4%BD%9C%E6%94%B6%E6%95%9B%E6%9D%83%E9%99%90"
+  },
+  {
+   "id": 33,
+   "topic": "kubernetes",
+   "heading": "证书续期如何区分叶子证书、kubelet 和 CA",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/cloud-native/kubernetes/07-version-evolution-and-upgrade.md#%E8%AF%81%E4%B9%A6%E7%BB%AD%E6%9C%9F%E5%A6%82%E4%BD%95%E5%8C%BA%E5%88%86%E5%8F%B6%E5%AD%90%E8%AF%81%E4%B9%A6kubelet-%E5%92%8C-ca"
+  },
+  {
+   "id": 34,
+   "topic": "kubernetes",
+   "heading": "节点注册 心跳和 Pod 状态分别回答什么",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/cloud-native/kubernetes/02-scheduling-and-workloads.md#%E8%8A%82%E7%82%B9%E6%B3%A8%E5%86%8C-%E5%BF%83%E8%B7%B3%E5%92%8C-pod-%E7%8A%B6%E6%80%81%E5%88%86%E5%88%AB%E5%9B%9E%E7%AD%94%E4%BB%80%E4%B9%88"
+  },
+  {
+   "id": 35,
+   "topic": "kubernetes",
+   "heading": "节点异常检测和 node-problem-detector 如何工作",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/cloud-native/kubernetes/03-production-and-migration.md#%E8%8A%82%E7%82%B9%E5%BC%82%E5%B8%B8%E6%A3%80%E6%B5%8B%E5%92%8C-node-problem-detector-%E5%A6%82%E4%BD%95%E5%B7%A5%E4%BD%9C"
+  },
+  {
+   "id": 36,
+   "topic": "llm-aiops",
+   "heading": "检查是否存在可用的诊断证据",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/aiops/llm-aiops/04-diagnosis-and-rca.md#%E6%A3%80%E6%9F%A5%E6%98%AF%E5%90%A6%E5%AD%98%E5%9C%A8%E5%8F%AF%E7%94%A8%E7%9A%84%E8%AF%8A%E6%96%AD%E8%AF%81%E6%8D%AE"
+  },
+  {
+   "id": 37,
+   "topic": "llm-aiops",
+   "heading": "先用历史回放和 Game Day 验证闭环",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/aiops/llm-aiops/05-remediation-and-autonomy.md#%E5%85%88%E7%94%A8%E5%8E%86%E5%8F%B2%E5%9B%9E%E6%94%BE%E5%92%8C-game-day-%E9%AA%8C%E8%AF%81%E9%97%AD%E7%8E%AF"
+  },
+  {
+   "id": 38,
+   "topic": "kubernetes",
+   "heading": "集群联邦模型和控制面架构如何设计",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/cloud-native/kubernetes/04-istio-multicluster-and-security.md#%E9%9B%86%E7%BE%A4%E8%81%94%E9%82%A6%E6%A8%A1%E5%9E%8B%E5%92%8C%E6%8E%A7%E5%88%B6%E9%9D%A2%E6%9E%B6%E6%9E%84%E5%A6%82%E4%BD%95%E8%AE%BE%E8%AE%A1"
+  },
+  {
+   "id": 39,
+   "topic": "kubernetes",
+   "heading": "Clusternet 如何管理多集群应用分发",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/cloud-native/kubernetes/04-istio-multicluster-and-security.md#clusternet-%E5%A6%82%E4%BD%95%E7%AE%A1%E7%90%86%E5%A4%9A%E9%9B%86%E7%BE%A4%E5%BA%94%E7%94%A8%E5%88%86%E5%8F%91"
+  },
+  {
+   "id": 40,
+   "topic": "kubernetes",
+   "heading": "Istio 多集群部署如何处理跨地域流量",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/cloud-native/kubernetes/04-istio-multicluster-and-security.md#istio-%E5%A4%9A%E9%9B%86%E7%BE%A4%E9%83%A8%E7%BD%B2%E5%A6%82%E4%BD%95%E5%A4%84%E7%90%86%E8%B7%A8%E5%9C%B0%E5%9F%9F%E6%B5%81%E9%87%8F"
+  },
+  {
+   "id": 41,
+   "topic": "gitops",
+   "heading": "多集群和多区域发布如何限制一次变更的故障半径",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/gitops/01-principles-workflow-and-adoption.md#%E5%A4%9A%E9%9B%86%E7%BE%A4%E5%92%8C%E5%A4%9A%E5%8C%BA%E5%9F%9F%E5%8F%91%E5%B8%83%E5%A6%82%E4%BD%95%E9%99%90%E5%88%B6%E4%B8%80%E6%AC%A1%E5%8F%98%E6%9B%B4%E7%9A%84%E6%95%85%E9%9A%9C%E5%8D%8A%E5%BE%84"
+  },
+  {
+   "id": 42,
+   "topic": "llm-aiops",
+   "heading": "数据库、网络和集群工具",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/aiops/llm-aiops/04-diagnosis-and-rca.md#%E6%95%B0%E6%8D%AE%E5%BA%93%E7%BD%91%E7%BB%9C%E5%92%8C%E9%9B%86%E7%BE%A4%E5%B7%A5%E5%85%B7"
+  },
+  {
+   "id": 43,
+   "topic": "llm-aiops",
+   "heading": "选择最小自动化范围并写清退出条件",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/aiops/llm-aiops/05-remediation-and-autonomy.md#%E9%80%89%E6%8B%A9%E6%9C%80%E5%B0%8F%E8%87%AA%E5%8A%A8%E5%8C%96%E8%8C%83%E5%9B%B4%E5%B9%B6%E5%86%99%E6%B8%85%E9%80%80%E5%87%BA%E6%9D%A1%E4%BB%B6"
+  },
+  {
+   "id": 44,
+   "topic": "llm-aiops",
+   "heading": "最小权限分层",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/aiops/llm-aiops/06-infrastructure-and-ai-platform.md#%E6%9C%80%E5%B0%8F%E6%9D%83%E9%99%90%E5%88%86%E5%B1%82"
+  },
+  {
+   "id": 45,
+   "topic": "kubernetes",
+   "heading": "Deployment、StatefulSet 和 DaemonSet 如何做场景决策",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/cloud-native/kubernetes/06-application-runtime-readiness-lab.md#deploymentstatefulset-%E5%92%8C-daemonset-%E5%A6%82%E4%BD%95%E5%81%9A%E5%9C%BA%E6%99%AF%E5%86%B3%E7%AD%96"
+  },
+  {
+   "id": 46,
+   "topic": "kubernetes",
+   "heading": "Deployment 滚动更新如何受 Surge、Unavailable 和探针影响",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/cloud-native/kubernetes/06-application-runtime-readiness-lab.md#deployment-%E6%BB%9A%E5%8A%A8%E6%9B%B4%E6%96%B0%E5%A6%82%E4%BD%95%E5%8F%97-surgeunavailable-%E5%92%8C%E6%8E%A2%E9%92%88%E5%BD%B1%E5%93%8D"
+  },
+  {
+   "id": 47,
+   "topic": "kubernetes",
+   "heading": "环境变量和卷挂载为什么具有不同更新语义",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/cloud-native/kubernetes/06-application-runtime-readiness-lab.md#%E7%8E%AF%E5%A2%83%E5%8F%98%E9%87%8F%E5%92%8C%E5%8D%B7%E6%8C%82%E8%BD%BD%E4%B8%BA%E4%BB%80%E4%B9%88%E5%85%B7%E6%9C%89%E4%B8%8D%E5%90%8C%E6%9B%B4%E6%96%B0%E8%AF%AD%E4%B9%89"
+  },
+  {
+   "id": 48,
+   "topic": "kubernetes",
+   "heading": "不可变 ConfigMap/Secret 与版本化名称如何控制发布",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/cloud-native/kubernetes/06-application-runtime-readiness-lab.md#%E4%B8%8D%E5%8F%AF%E5%8F%98-configmapsecret-%E4%B8%8E%E7%89%88%E6%9C%AC%E5%8C%96%E5%90%8D%E7%A7%B0%E5%A6%82%E4%BD%95%E6%8E%A7%E5%88%B6%E5%8F%91%E5%B8%83"
+  },
+  {
+   "id": 49,
+   "topic": "kubernetes",
+   "heading": "Secret 的最小暴露和轮换如何在应用侧验证",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/cloud-native/kubernetes/06-application-runtime-readiness-lab.md#secret-%E7%9A%84%E6%9C%80%E5%B0%8F%E6%9A%B4%E9%9C%B2%E5%92%8C%E8%BD%AE%E6%8D%A2%E5%A6%82%E4%BD%95%E5%9C%A8%E5%BA%94%E7%94%A8%E4%BE%A7%E9%AA%8C%E8%AF%81"
+  },
+  {
+   "id": 50,
+   "topic": "kubernetes",
+   "heading": "三类探针的职责",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/cloud-native/kubernetes/02-scheduling-and-workloads.md#%E4%B8%89%E7%B1%BB%E6%8E%A2%E9%92%88%E7%9A%84%E8%81%8C%E8%B4%A3"
+  },
+  {
+   "id": 51,
+   "topic": "kubernetes",
+   "heading": "第 7 章 · 探针、终止和中断预算如何保护可用性",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/cloud-native/kubernetes/06-application-runtime-readiness-lab.md#%E7%AC%AC-7-%E7%AB%A0--%E6%8E%A2%E9%92%88%E7%BB%88%E6%AD%A2%E5%92%8C%E4%B8%AD%E6%96%AD%E9%A2%84%E7%AE%97%E5%A6%82%E4%BD%95%E4%BF%9D%E6%8A%A4%E5%8F%AF%E7%94%A8%E6%80%A7"
+  },
+  {
+   "id": 52,
+   "topic": "kubernetes",
+   "heading": "Metrics Server 和 HPA v2 如何计算期望副本",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/cloud-native/kubernetes/06-application-runtime-readiness-lab.md#metrics-server-%E5%92%8C-hpa-v2-%E5%A6%82%E4%BD%95%E8%AE%A1%E7%AE%97%E6%9C%9F%E6%9C%9B%E5%89%AF%E6%9C%AC"
+  },
+  {
+   "id": 53,
+   "topic": "kubernetes",
+   "heading": "Stabilization Window 和 Scaling Policy 如何抑制抖动",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/cloud-native/kubernetes/06-application-runtime-readiness-lab.md#stabilization-window-%E5%92%8C-scaling-policy-%E5%A6%82%E4%BD%95%E6%8A%91%E5%88%B6%E6%8A%96%E5%8A%A8"
+  },
+  {
+   "id": 54,
+   "topic": "kubernetes",
+   "heading": "Service 和 EndpointSlice 如何把 Selector 变成后端集合",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/cloud-native/kubernetes/06-application-runtime-readiness-lab.md#service-%E5%92%8C-endpointslice-%E5%A6%82%E4%BD%95%E6%8A%8A-selector-%E5%8F%98%E6%88%90%E5%90%8E%E7%AB%AF%E9%9B%86%E5%90%88"
+  },
+  {
+   "id": 55,
+   "topic": "kubernetes",
+   "heading": "SIGTERM、preStop 和 Grace Period 如何实现优雅终止",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/cloud-native/kubernetes/06-application-runtime-readiness-lab.md#sigtermprestop-%E5%92%8C-grace-period-%E5%A6%82%E4%BD%95%E5%AE%9E%E7%8E%B0%E4%BC%98%E9%9B%85%E7%BB%88%E6%AD%A2"
+  },
+  {
+   "id": 56,
+   "topic": "kubernetes",
+   "heading": "超时 重试 故障注入 镜像和断路器如何治理流量",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/cloud-native/kubernetes/04-istio-multicluster-and-security.md#%E8%B6%85%E6%97%B6-%E9%87%8D%E8%AF%95-%E6%95%85%E9%9A%9C%E6%B3%A8%E5%85%A5-%E9%95%9C%E5%83%8F%E5%92%8C%E6%96%AD%E8%B7%AF%E5%99%A8%E5%A6%82%E4%BD%95%E6%B2%BB%E7%90%86%E6%B5%81%E9%87%8F"
+  },
+  {
+   "id": 57,
+   "topic": "kubernetes",
+   "heading": "StatefulSet 如何维持稳定身份",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/cloud-native/kubernetes/02-scheduling-and-workloads.md#statefulset-%E5%A6%82%E4%BD%95%E7%BB%B4%E6%8C%81%E7%A8%B3%E5%AE%9A%E8%BA%AB%E4%BB%BD"
+  },
+  {
+   "id": 58,
+   "topic": "kubernetes",
+   "heading": "PVC Pending、挂载失败和数据保留如何验证",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/cloud-native/kubernetes/06-application-runtime-readiness-lab.md#pvc-pending%E6%8C%82%E8%BD%BD%E5%A4%B1%E8%B4%A5%E5%92%8C%E6%95%B0%E6%8D%AE%E4%BF%9D%E7%95%99%E5%A6%82%E4%BD%95%E9%AA%8C%E8%AF%81"
+  },
+  {
+   "id": 59,
+   "topic": "kubernetes",
+   "heading": "调度 网络 存储的联动",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/cloud-native/kubernetes/02-scheduling-and-workloads.md#%E8%B0%83%E5%BA%A6-%E7%BD%91%E7%BB%9C-%E5%AD%98%E5%82%A8%E7%9A%84%E8%81%94%E5%8A%A8"
+  },
+  {
+   "id": 60,
+   "topic": "gitops",
+   "heading": "平台黄金路径怎样提供自助而不隐藏风险",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/gitops/01-principles-workflow-and-adoption.md#%E5%B9%B3%E5%8F%B0%E9%BB%84%E9%87%91%E8%B7%AF%E5%BE%84%E6%80%8E%E6%A0%B7%E6%8F%90%E4%BE%9B%E8%87%AA%E5%8A%A9%E8%80%8C%E4%B8%8D%E9%9A%90%E8%97%8F%E9%A3%8E%E9%99%A9"
+  },
+  {
+   "id": 61,
+   "topic": "go-for-operations",
+   "heading": "第十四章 · 在 API 边界完成校验、身份与错误表达",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/programming/go-for-operations/04-backend-and-service-engineering.md#%E7%AC%AC%E5%8D%81%E5%9B%9B%E7%AB%A0--%E5%9C%A8-api-%E8%BE%B9%E7%95%8C%E5%AE%8C%E6%88%90%E6%A0%A1%E9%AA%8C%E8%BA%AB%E4%BB%BD%E4%B8%8E%E9%94%99%E8%AF%AF%E8%A1%A8%E8%BE%BE"
+  },
+  {
+   "id": 62,
+   "topic": "go-for-operations",
+   "heading": "角色、数据范围和高风险审批怎样分层，而不是只隐藏按钮？",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/programming/go-for-operations/04-backend-and-service-engineering.md#%E8%A7%92%E8%89%B2%E6%95%B0%E6%8D%AE%E8%8C%83%E5%9B%B4%E5%92%8C%E9%AB%98%E9%A3%8E%E9%99%A9%E5%AE%A1%E6%89%B9%E6%80%8E%E6%A0%B7%E5%88%86%E5%B1%82%E8%80%8C%E4%B8%8D%E6%98%AF%E5%8F%AA%E9%9A%90%E8%97%8F%E6%8C%89%E9%92%AE"
+  },
+  {
+   "id": 63,
+   "topic": "gitops",
+   "heading": "开发、平台、安全和 SRE 如何落实责任与权限",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/gitops/01-principles-workflow-and-adoption.md#%E5%BC%80%E5%8F%91%E5%B9%B3%E5%8F%B0%E5%AE%89%E5%85%A8%E5%92%8C-sre-%E5%A6%82%E4%BD%95%E8%90%BD%E5%AE%9E%E8%B4%A3%E4%BB%BB%E4%B8%8E%E6%9D%83%E9%99%90"
+  },
+  {
+   "id": 64,
+   "topic": "delivery-governance",
+   "heading": "平台化收益的四个可度量信号",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/delivery-governance/03-metrics-platform-and-organization.md#%E5%B9%B3%E5%8F%B0%E5%8C%96%E6%94%B6%E7%9B%8A%E7%9A%84%E5%9B%9B%E4%B8%AA%E5%8F%AF%E5%BA%A6%E9%87%8F%E4%BF%A1%E5%8F%B7"
+  },
+  {
+   "id": 65,
+   "topic": "terraform",
+   "heading": "第 5 章 · 查看依赖关系、输出值与资源状态",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/cloud-native/terraform/guide.md#%E7%AC%AC-5-%E7%AB%A0--%E6%9F%A5%E7%9C%8B%E4%BE%9D%E8%B5%96%E5%85%B3%E7%B3%BB%E8%BE%93%E5%87%BA%E5%80%BC%E4%B8%8E%E8%B5%84%E6%BA%90%E7%8A%B6%E6%80%81"
+  },
+  {
+   "id": 66,
+   "topic": "terraform",
+   "heading": "第 6 章 · 将已有基础设施纳入 Terraform 管理",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/cloud-native/terraform/guide.md#%E7%AC%AC-6-%E7%AB%A0--%E5%B0%86%E5%B7%B2%E6%9C%89%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD%E7%BA%B3%E5%85%A5-terraform-%E7%AE%A1%E7%90%86"
+  },
+  {
+   "id": 67,
+   "topic": "terraform",
+   "heading": "第 8 章 · 重构资源配置并维护状态绑定",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/cloud-native/terraform/guide.md#%E7%AC%AC-8-%E7%AB%A0--%E9%87%8D%E6%9E%84%E8%B5%84%E6%BA%90%E9%85%8D%E7%BD%AE%E5%B9%B6%E7%BB%B4%E6%8A%A4%E7%8A%B6%E6%80%81%E7%BB%91%E5%AE%9A"
+  },
+  {
+   "id": 68,
+   "topic": "llm-aiops",
+   "heading": "IaC 生成任务",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/aiops/llm-aiops/06-infrastructure-and-ai-platform.md#iac-%E7%94%9F%E6%88%90%E4%BB%BB%E5%8A%A1"
+  },
+  {
+   "id": 69,
+   "topic": "llm-aiops",
+   "heading": "第一步：IaC 生成评测",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/aiops/llm-aiops/06-infrastructure-and-ai-platform.md#%E7%AC%AC%E4%B8%80%E6%AD%A5iac-%E7%94%9F%E6%88%90%E8%AF%84%E6%B5%8B"
+  },
+  {
+   "id": 70,
+   "topic": "terraform",
+   "heading": "如何从模块清单追踪来源与版本并支持依赖审计",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/cloud-native/terraform/guide.md#%E5%A6%82%E4%BD%95%E4%BB%8E%E6%A8%A1%E5%9D%97%E6%B8%85%E5%8D%95%E8%BF%BD%E8%B8%AA%E6%9D%A5%E6%BA%90%E4%B8%8E%E7%89%88%E6%9C%AC%E5%B9%B6%E6%94%AF%E6%8C%81%E4%BE%9D%E8%B5%96%E5%AE%A1%E8%AE%A1"
+  },
+  {
+   "id": 71,
+   "topic": "llm-aiops",
+   "heading": "IaC 生成安全检查",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/aiops/llm-aiops/06-infrastructure-and-ai-platform.md#iac-%E7%94%9F%E6%88%90%E5%AE%89%E5%85%A8%E6%A3%80%E6%9F%A5"
+  },
+  {
+   "id": 72,
+   "topic": "llm-aiops",
+   "heading": "State 的作用",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/aiops/llm-aiops/06-infrastructure-and-ai-platform.md#state-%E7%9A%84%E4%BD%9C%E7%94%A8"
+  },
+  {
+   "id": 73,
+   "topic": "terraform",
+   "heading": "第 9 章 · 恢复状态备份并处理异常锁",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/cloud-native/terraform/guide.md#%E7%AC%AC-9-%E7%AB%A0--%E6%81%A2%E5%A4%8D%E7%8A%B6%E6%80%81%E5%A4%87%E4%BB%BD%E5%B9%B6%E5%A4%84%E7%90%86%E5%BC%82%E5%B8%B8%E9%94%81"
+  },
+  {
+   "id": 74,
+   "topic": "llm-aiops",
+   "heading": "State 锁丢失与双写",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/aiops/llm-aiops/06-infrastructure-and-ai-platform.md#state-%E9%94%81%E4%B8%A2%E5%A4%B1%E4%B8%8E%E5%8F%8C%E5%86%99"
+  },
+  {
+   "id": 75,
+   "topic": "llm-aiops",
+   "heading": "State 恢复与资源导入",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/aiops/llm-aiops/06-infrastructure-and-ai-platform.md#state-%E6%81%A2%E5%A4%8D%E4%B8%8E%E8%B5%84%E6%BA%90%E5%AF%BC%E5%85%A5"
+  },
+  {
+   "id": 76,
+   "topic": "terraform",
+   "heading": "第 2 章 · 从变更预览到基础设施创建与销毁",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/cloud-native/terraform/guide.md#%E7%AC%AC-2-%E7%AB%A0--%E4%BB%8E%E5%8F%98%E6%9B%B4%E9%A2%84%E8%A7%88%E5%88%B0%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD%E5%88%9B%E5%BB%BA%E4%B8%8E%E9%94%80%E6%AF%81"
+  },
+  {
+   "id": 77,
+   "topic": "terraform",
+   "heading": "将批准对象固定为一份制品",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/cloud-native/terraform/guide.md#%E5%B0%86%E6%89%B9%E5%87%86%E5%AF%B9%E8%B1%A1%E5%9B%BA%E5%AE%9A%E4%B8%BA%E4%B8%80%E4%BB%BD%E5%88%B6%E5%93%81"
+  },
+  {
+   "id": 78,
+   "topic": "llm-aiops",
+   "heading": "Plan 审查",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/aiops/llm-aiops/06-infrastructure-and-ai-platform.md#plan-%E5%AE%A1%E6%9F%A5"
+  },
+  {
+   "id": 79,
+   "topic": "terraform",
+   "heading": "同一次标签漂移对应两种计划",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/cloud-native/terraform/guide.md#%E5%90%8C%E4%B8%80%E6%AC%A1%E6%A0%87%E7%AD%BE%E6%BC%82%E7%A7%BB%E5%AF%B9%E5%BA%94%E4%B8%A4%E7%A7%8D%E8%AE%A1%E5%88%92"
+  },
+  {
+   "id": 80,
+   "topic": "gitops",
+   "heading": "对漂移先分类再决定动作",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/gitops/01-principles-workflow-and-adoption.md#%E5%AF%B9%E6%BC%82%E7%A7%BB%E5%85%88%E5%88%86%E7%B1%BB%E5%86%8D%E5%86%B3%E5%AE%9A%E5%8A%A8%E4%BD%9C"
+  },
+  {
+   "id": 81,
+   "topic": "llm-aiops",
+   "heading": "LLM 不是最终验证器",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/aiops/llm-aiops/06-infrastructure-and-ai-platform.md#llm-%E4%B8%8D%E6%98%AF%E6%9C%80%E7%BB%88%E9%AA%8C%E8%AF%81%E5%99%A8"
+  },
+  {
+   "id": 82,
+   "topic": "gitops",
+   "heading": "为指标门禁建立数据质量检查",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/gitops/02-supply-chain-security-and-operations.md#%E4%B8%BA%E6%8C%87%E6%A0%87%E9%97%A8%E7%A6%81%E5%BB%BA%E7%AB%8B%E6%95%B0%E6%8D%AE%E8%B4%A8%E9%87%8F%E6%A3%80%E6%9F%A5"
+  },
+  {
+   "id": 83,
+   "topic": "gitops",
+   "heading": "第 4 章 · 仓库、目录和环境如何建模",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/gitops/01-principles-workflow-and-adoption.md#%E7%AC%AC-4-%E7%AB%A0--%E4%BB%93%E5%BA%93%E7%9B%AE%E5%BD%95%E5%92%8C%E7%8E%AF%E5%A2%83%E5%A6%82%E4%BD%95%E5%BB%BA%E6%A8%A1"
+  },
+  {
+   "id": 84,
+   "topic": "argo-cd",
+   "heading": "第 5 章 · 从不同来源生成 Kubernetes Manifest",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/argo-cd/01-foundations-architecture-and-applications.md#%E7%AC%AC-5-%E7%AB%A0--%E4%BB%8E%E4%B8%8D%E5%90%8C%E6%9D%A5%E6%BA%90%E7%94%9F%E6%88%90-kubernetes-manifest"
+  },
+  {
+   "id": 85,
+   "topic": "gitops",
+   "heading": "不可变制品如何在开发、预生产和生产之间晋级",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/gitops/01-principles-workflow-and-adoption.md#%E4%B8%8D%E5%8F%AF%E5%8F%98%E5%88%B6%E5%93%81%E5%A6%82%E4%BD%95%E5%9C%A8%E5%BC%80%E5%8F%91%E9%A2%84%E7%94%9F%E4%BA%A7%E5%92%8C%E7%94%9F%E4%BA%A7%E4%B9%8B%E9%97%B4%E6%99%8B%E7%BA%A7"
+  },
+  {
+   "id": 86,
+   "topic": "argo-cd",
+   "heading": "第 1 章 · 从 Reconcile 理解状态比较与健康判断",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/argo-cd/02-sync-delivery-and-resource-governance.md#%E7%AC%AC-1-%E7%AB%A0--%E4%BB%8E-reconcile-%E7%90%86%E8%A7%A3%E7%8A%B6%E6%80%81%E6%AF%94%E8%BE%83%E4%B8%8E%E5%81%A5%E5%BA%B7%E5%88%A4%E6%96%AD"
+  },
+  {
+   "id": 87,
+   "topic": "argo-cd",
+   "heading": "第 2 章 · 建立可控的自动同步策略",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/argo-cd/02-sync-delivery-and-resource-governance.md#%E7%AC%AC-2-%E7%AB%A0--%E5%BB%BA%E7%AB%8B%E5%8F%AF%E6%8E%A7%E7%9A%84%E8%87%AA%E5%8A%A8%E5%90%8C%E6%AD%A5%E7%AD%96%E7%95%A5"
+  },
+  {
+   "id": 88,
+   "topic": "argo-cd",
+   "heading": "第 5 章 · 金丝雀发布如何逐步增加风险暴露",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/argo-cd/05-image-automation-and-progressive-delivery.md#%E7%AC%AC-5-%E7%AB%A0--%E9%87%91%E4%B8%9D%E9%9B%80%E5%8F%91%E5%B8%83%E5%A6%82%E4%BD%95%E9%80%90%E6%AD%A5%E5%A2%9E%E5%8A%A0%E9%A3%8E%E9%99%A9%E6%9A%B4%E9%9C%B2"
+  },
+  {
+   "id": 89,
+   "topic": "argo-cd",
+   "heading": "如何验证路由对象更新已经被代理真实应用",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/argo-cd/05-image-automation-and-progressive-delivery.md#%E5%A6%82%E4%BD%95%E9%AA%8C%E8%AF%81%E8%B7%AF%E7%94%B1%E5%AF%B9%E8%B1%A1%E6%9B%B4%E6%96%B0%E5%B7%B2%E7%BB%8F%E8%A2%AB%E4%BB%A3%E7%90%86%E7%9C%9F%E5%AE%9E%E5%BA%94%E7%94%A8"
+  },
+  {
+   "id": 90,
+   "topic": "argo-cd",
+   "heading": "PrePromotion 和 PostPromotion 应分别验证什么",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/argo-cd/05-image-automation-and-progressive-delivery.md#prepromotion-%E5%92%8C-postpromotion-%E5%BA%94%E5%88%86%E5%88%AB%E9%AA%8C%E8%AF%81%E4%BB%80%E4%B9%88"
+  },
+  {
+   "id": 91,
+   "topic": "gitops",
+   "heading": "Git Revert、应用回退和数据恢复如何选择",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/gitops/01-principles-workflow-and-adoption.md#git-revert%E5%BA%94%E7%94%A8%E5%9B%9E%E9%80%80%E5%92%8C%E6%95%B0%E6%8D%AE%E6%81%A2%E5%A4%8D%E5%A6%82%E4%BD%95%E9%80%89%E6%8B%A9"
+  },
+  {
+   "id": 92,
+   "topic": "argo-cd",
+   "heading": "回滚显示成功但业务未恢复时如何处理副作用",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/argo-cd/05-image-automation-and-progressive-delivery.md#%E5%9B%9E%E6%BB%9A%E6%98%BE%E7%A4%BA%E6%88%90%E5%8A%9F%E4%BD%86%E4%B8%9A%E5%8A%A1%E6%9C%AA%E6%81%A2%E5%A4%8D%E6%97%B6%E5%A6%82%E4%BD%95%E5%A4%84%E7%90%86%E5%89%AF%E4%BD%9C%E7%94%A8"
+  },
+  {
+   "id": 93,
+   "topic": "llm-aiops",
+   "heading": "回滚前置条件",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/aiops/llm-aiops/05-remediation-and-autonomy.md#%E5%9B%9E%E6%BB%9A%E5%89%8D%E7%BD%AE%E6%9D%A1%E4%BB%B6"
+  },
+  {
+   "id": 94,
+   "topic": "gitops",
+   "heading": "第 5 章 · 环境晋级、预览环境和多集群如何协作",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/gitops/01-principles-workflow-and-adoption.md#%E7%AC%AC-5-%E7%AB%A0--%E7%8E%AF%E5%A2%83%E6%99%8B%E7%BA%A7%E9%A2%84%E8%A7%88%E7%8E%AF%E5%A2%83%E5%92%8C%E5%A4%9A%E9%9B%86%E7%BE%A4%E5%A6%82%E4%BD%95%E5%8D%8F%E4%BD%9C"
+  },
+  {
+   "id": 95,
+   "topic": "gitops",
+   "heading": "环境差异如何通过策略阻止复制和隐式漂移",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/gitops/01-principles-workflow-and-adoption.md#%E7%8E%AF%E5%A2%83%E5%B7%AE%E5%BC%82%E5%A6%82%E4%BD%95%E9%80%9A%E8%BF%87%E7%AD%96%E7%95%A5%E9%98%BB%E6%AD%A2%E5%A4%8D%E5%88%B6%E5%92%8C%E9%9A%90%E5%BC%8F%E6%BC%82%E7%A7%BB"
+  },
+  {
+   "id": 96,
+   "topic": "ansible",
+   "heading": "第六章 · 控制复杂任务的执行 安全与故障行为",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/ansible/02-playbooks-operations-and-delivery.md#%E7%AC%AC%E5%85%AD%E7%AB%A0--%E6%8E%A7%E5%88%B6%E5%A4%8D%E6%9D%82%E4%BB%BB%E5%8A%A1%E7%9A%84%E6%89%A7%E8%A1%8C-%E5%AE%89%E5%85%A8%E4%B8%8E%E6%95%85%E9%9A%9C%E8%A1%8C%E4%B8%BA"
+  },
+  {
+   "id": 97,
+   "topic": "llm-aiops",
+   "heading": "幂等检查",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/aiops/llm-aiops/05-remediation-and-autonomy.md#%E5%B9%82%E7%AD%89%E6%A3%80%E6%9F%A5"
+  },
+  {
+   "id": 98,
+   "topic": "kubernetes",
+   "heading": "Deployment 到 Pod 的协同链路",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/cloud-native/kubernetes/02-scheduling-and-workloads.md#deployment-%E5%88%B0-pod-%E7%9A%84%E5%8D%8F%E5%90%8C%E9%93%BE%E8%B7%AF"
+  },
+  {
+   "id": 99,
+   "topic": "gitops",
+   "heading": "重试、并发和取消如何保持外部写入幂等",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/gitops/02-supply-chain-security-and-operations.md#%E9%87%8D%E8%AF%95%E5%B9%B6%E5%8F%91%E5%92%8C%E5%8F%96%E6%B6%88%E5%A6%82%E4%BD%95%E4%BF%9D%E6%8C%81%E5%A4%96%E9%83%A8%E5%86%99%E5%85%A5%E5%B9%82%E7%AD%89"
+  },
+  {
+   "id": 100,
+   "topic": "llm-aiops",
+   "heading": "第二阶段：把 Runbook 转成可执行工作流",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/aiops/llm-aiops/05-remediation-and-autonomy.md#%E7%AC%AC%E4%BA%8C%E9%98%B6%E6%AE%B5%E6%8A%8A-runbook-%E8%BD%AC%E6%88%90%E5%8F%AF%E6%89%A7%E8%A1%8C%E5%B7%A5%E4%BD%9C%E6%B5%81"
+  },
+  {
+   "id": 101,
+   "topic": "ansible",
+   "heading": "第四章 · 编写具备控制逻辑的 Playbook",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/ansible/02-playbooks-operations-and-delivery.md#%E7%AC%AC%E5%9B%9B%E7%AB%A0--%E7%BC%96%E5%86%99%E5%85%B7%E5%A4%87%E6%8E%A7%E5%88%B6%E9%80%BB%E8%BE%91%E7%9A%84-playbook"
+  },
+  {
+   "id": 102,
+   "topic": "prometheus",
+   "heading": "2.2 指标类型",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/observability/prometheus/guide.md#22-%E6%8C%87%E6%A0%87%E7%B1%BB%E5%9E%8B"
+  },
+  {
+   "id": 103,
+   "topic": "otel",
+   "heading": "第 12 章：OTel Metrics 与 Prometheus / VictoriaMetrics",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/observability/otel/02-collector-and-signal-integration.md#%E7%AC%AC-12-%E7%AB%A0otel-metrics-%E4%B8%8E-prometheus--victoriametrics"
+  },
+  {
+   "id": 104,
+   "topic": "elk",
+   "heading": "8.3 用 JSON、Dissect 和 Grok 解析日志",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/observability/elk/02-pipeline-and-reliability.md#83-%E7%94%A8-jsondissect-%E5%92%8C-grok-%E8%A7%A3%E6%9E%90%E6%97%A5%E5%BF%97"
+  },
+  {
+   "id": 105,
+   "topic": "elk",
+   "heading": "20.1 用分段证据定位采集、Kafka、Logstash 和后端瓶颈",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/observability/elk/04-production-operations-and-troubleshooting.md#201-%E7%94%A8%E5%88%86%E6%AE%B5%E8%AF%81%E6%8D%AE%E5%AE%9A%E4%BD%8D%E9%87%87%E9%9B%86kafkalogstash-%E5%92%8C%E5%90%8E%E7%AB%AF%E7%93%B6%E9%A2%88"
+  },
+  {
+   "id": 106,
+   "topic": "otel",
+   "heading": "第 19 章：队列、重试、持久化与背压",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/observability/otel/03-production-and-troubleshooting.md#%E7%AC%AC-19-%E7%AB%A0%E9%98%9F%E5%88%97%E9%87%8D%E8%AF%95%E6%8C%81%E4%B9%85%E5%8C%96%E4%B8%8E%E8%83%8C%E5%8E%8B"
+  },
+  {
+   "id": 107,
+   "topic": "llm-aiops",
+   "heading": "第二阶段：学习日志结构化",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/aiops/llm-aiops/03-observability-and-signals.md#%E7%AC%AC%E4%BA%8C%E9%98%B6%E6%AE%B5%E5%AD%A6%E4%B9%A0%E6%97%A5%E5%BF%97%E7%BB%93%E6%9E%84%E5%8C%96"
+  },
+  {
+   "id": 108,
+   "topic": "otel",
+   "heading": "第 2 章：Trace、Span 与错误的表达",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/observability/otel/01-foundations-and-instrumentation.md#%E7%AC%AC-2-%E7%AB%A0tracespan-%E4%B8%8E%E9%94%99%E8%AF%AF%E7%9A%84%E8%A1%A8%E8%BE%BE"
+  },
+  {
+   "id": 109,
+   "topic": "otel",
+   "heading": "第 3 章：上下文传播与断链排查",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/observability/otel/01-foundations-and-instrumentation.md#%E7%AC%AC-3-%E7%AB%A0%E4%B8%8A%E4%B8%8B%E6%96%87%E4%BC%A0%E6%92%AD%E4%B8%8E%E6%96%AD%E9%93%BE%E6%8E%92%E6%9F%A5"
+  },
+  {
+   "id": 110,
+   "topic": "otel",
+   "heading": "第 14 章：采样策略——比例、错误与慢请求",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/observability/otel/02-collector-and-signal-integration.md#%E7%AC%AC-14-%E7%AB%A0%E9%87%87%E6%A0%B7%E7%AD%96%E7%95%A5%E6%AF%94%E4%BE%8B%E9%94%99%E8%AF%AF%E4%B8%8E%E6%85%A2%E8%AF%B7%E6%B1%82"
+  },
+  {
+   "id": 111,
+   "topic": "ebpf",
+   "heading": "第 7 章 · 应用性能与运行时排查",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/systems/ebpf/01-ebpf-learning-notes.md#%E7%AC%AC-7-%E7%AB%A0--%E5%BA%94%E7%94%A8%E6%80%A7%E8%83%BD%E4%B8%8E%E8%BF%90%E8%A1%8C%E6%97%B6%E6%8E%92%E6%9F%A5"
+  },
+  {
+   "id": 112,
+   "topic": "otel",
+   "heading": "第 13 章：日志接入与 Trace 关联",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/observability/otel/02-collector-and-signal-integration.md#%E7%AC%AC-13-%E7%AB%A0%E6%97%A5%E5%BF%97%E6%8E%A5%E5%85%A5%E4%B8%8E-trace-%E5%85%B3%E8%81%94"
+  },
+  {
+   "id": 113,
+   "topic": "otel",
+   "heading": "第 23 章：综合实战——错误接口到可追溯证据",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/observability/otel/03-production-and-troubleshooting.md#%E7%AC%AC-23-%E7%AB%A0%E7%BB%BC%E5%90%88%E5%AE%9E%E6%88%98%E9%94%99%E8%AF%AF%E6%8E%A5%E5%8F%A3%E5%88%B0%E5%8F%AF%E8%BF%BD%E6%BA%AF%E8%AF%81%E6%8D%AE"
+  },
+  {
+   "id": 114,
+   "topic": "otel",
+   "heading": "13.5 在 Grafana 中从指标走到日志与 Trace",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/observability/otel/02-collector-and-signal-integration.md#135-%E5%9C%A8-grafana-%E4%B8%AD%E4%BB%8E%E6%8C%87%E6%A0%87%E8%B5%B0%E5%88%B0%E6%97%A5%E5%BF%97%E4%B8%8E-trace"
+  },
+  {
+   "id": 115,
+   "topic": "llm-aiops",
+   "heading": "多信号融合先对齐再推理",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/aiops/llm-aiops/03-observability-and-signals.md#%E5%A4%9A%E4%BF%A1%E5%8F%B7%E8%9E%8D%E5%90%88%E5%85%88%E5%AF%B9%E9%BD%90%E5%86%8D%E6%8E%A8%E7%90%86"
+  },
+  {
+   "id": 116,
+   "topic": "otel",
+   "heading": "第 21 章：安全、成本与数据治理",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/observability/otel/03-production-and-troubleshooting.md#%E7%AC%AC-21-%E7%AB%A0%E5%AE%89%E5%85%A8%E6%88%90%E6%9C%AC%E4%B8%8E%E6%95%B0%E6%8D%AE%E6%B2%BB%E7%90%86"
+  },
+  {
+   "id": 117,
+   "topic": "elk",
+   "heading": "14.4 判断策略卡住、迟到日志与实际保留时间",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/observability/elk/03-search-storage-and-visualization.md#144-%E5%88%A4%E6%96%AD%E7%AD%96%E7%95%A5%E5%8D%A1%E4%BD%8F%E8%BF%9F%E5%88%B0%E6%97%A5%E5%BF%97%E4%B8%8E%E5%AE%9E%E9%99%85%E4%BF%9D%E7%95%99%E6%97%B6%E9%97%B4"
+  },
+  {
+   "id": 118,
+   "topic": "llm-aiops",
+   "heading": "先做遥测质量和成本基线",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/aiops/llm-aiops/03-observability-and-signals.md#%E5%85%88%E5%81%9A%E9%81%A5%E6%B5%8B%E8%B4%A8%E9%87%8F%E5%92%8C%E6%88%90%E6%9C%AC%E5%9F%BA%E7%BA%BF"
+  },
+  {
+   "id": 119,
+   "topic": "kube-prometheus",
+   "heading": "7.2 告警规则 vs 记录规则",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/observability/kube-prometheus/guide.md#72-%E5%91%8A%E8%AD%A6%E8%A7%84%E5%88%99-vs-%E8%AE%B0%E5%BD%95%E8%A7%84%E5%88%99"
+  },
+  {
+   "id": 120,
+   "topic": "prometheus",
+   "heading": "3.4.2 告警规则 (Alerting Rules)",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/observability/prometheus/guide.md#342-%E5%91%8A%E8%AD%A6%E8%A7%84%E5%88%99-alerting-rules"
+  },
+  {
+   "id": 121,
+   "topic": "llm-aiops",
+   "heading": "MonitorAssistant：从自然语言到监控配置",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/aiops/llm-aiops/03-observability-and-signals.md#monitorassistant%E4%BB%8E%E8%87%AA%E7%84%B6%E8%AF%AD%E8%A8%80%E5%88%B0%E7%9B%91%E6%8E%A7%E9%85%8D%E7%BD%AE"
+  },
+  {
+   "id": 122,
+   "topic": "llm-aiops",
+   "heading": "规则生成闭环",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/aiops/llm-aiops/03-observability-and-signals.md#%E8%A7%84%E5%88%99%E7%94%9F%E6%88%90%E9%97%AD%E7%8E%AF"
+  },
+  {
+   "id": 123,
+   "topic": "llm-aiops",
+   "heading": "告警降噪与分组",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/aiops/llm-aiops/03-observability-and-signals.md#%E5%91%8A%E8%AD%A6%E9%99%8D%E5%99%AA%E4%B8%8E%E5%88%86%E7%BB%84"
+  },
+  {
+   "id": 124,
+   "topic": "llm-aiops",
+   "heading": "告警聚合解决什么问题",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/aiops/llm-aiops/02-ops-knowledge-and-collaboration.md#%E5%91%8A%E8%AD%A6%E8%81%9A%E5%90%88%E8%A7%A3%E5%86%B3%E4%BB%80%E4%B9%88%E9%97%AE%E9%A2%98"
+  },
+  {
+   "id": 125,
+   "topic": "llm-aiops",
+   "heading": "告警聚合的边界",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/aiops/llm-aiops/02-ops-knowledge-and-collaboration.md#%E5%91%8A%E8%AD%A6%E8%81%9A%E5%90%88%E7%9A%84%E8%BE%B9%E7%95%8C"
+  },
+  {
+   "id": 126,
+   "topic": "kube-prometheus",
+   "heading": "第四章:Alertmanager CRD 详解",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/observability/kube-prometheus/guide.md#%E7%AC%AC%E5%9B%9B%E7%AB%A0alertmanager-crd-%E8%AF%A6%E8%A7%A3"
+  },
+  {
+   "id": 127,
+   "topic": "llm-aiops",
+   "heading": "点级与事件级评价",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/aiops/llm-aiops/03-observability-and-signals.md#%E7%82%B9%E7%BA%A7%E4%B8%8E%E4%BA%8B%E4%BB%B6%E7%BA%A7%E8%AF%84%E4%BB%B7"
+  },
+  {
+   "id": 128,
+   "topic": "prometheus",
+   "heading": "3.3.4 服务发现配置",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/observability/prometheus/guide.md#334-%E6%9C%8D%E5%8A%A1%E5%8F%91%E7%8E%B0%E9%85%8D%E7%BD%AE"
+  },
+  {
+   "id": 129,
+   "topic": "otel",
+   "heading": "第 10 章：Collector 的组件与管道",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/observability/otel/02-collector-and-signal-integration.md#%E7%AC%AC-10-%E7%AB%A0collector-%E7%9A%84%E7%BB%84%E4%BB%B6%E4%B8%8E%E7%AE%A1%E9%81%93"
+  },
+  {
+   "id": 130,
+   "topic": "llm-aiops",
+   "heading": "遥测质量基线",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/aiops/llm-aiops/03-observability-and-signals.md#%E9%81%A5%E6%B5%8B%E8%B4%A8%E9%87%8F%E5%9F%BA%E7%BA%BF"
+  },
+  {
+   "id": 131,
+   "topic": "otel",
+   "heading": "第 11 章：数据处理、过滤与转换",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/observability/otel/02-collector-and-signal-integration.md#%E7%AC%AC-11-%E7%AB%A0%E6%95%B0%E6%8D%AE%E5%A4%84%E7%90%86%E8%BF%87%E6%BB%A4%E4%B8%8E%E8%BD%AC%E6%8D%A2"
+  },
+  {
+   "id": 132,
+   "topic": "elk",
+   "heading": "第 8 章 · 从采集事件到可维护的加工管道",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/observability/elk/02-pipeline-and-reliability.md#%E7%AC%AC-8-%E7%AB%A0--%E4%BB%8E%E9%87%87%E9%9B%86%E4%BA%8B%E4%BB%B6%E5%88%B0%E5%8F%AF%E7%BB%B4%E6%8A%A4%E7%9A%84%E5%8A%A0%E5%B7%A5%E7%AE%A1%E9%81%93"
+  },
+  {
+   "id": 133,
+   "topic": "elk",
+   "heading": "第 14 章 · 模板、别名与生命周期治理",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/observability/elk/03-search-storage-and-visualization.md#%E7%AC%AC-14-%E7%AB%A0--%E6%A8%A1%E6%9D%BF%E5%88%AB%E5%90%8D%E4%B8%8E%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F%E6%B2%BB%E7%90%86"
+  },
+  {
+   "id": 134,
+   "topic": "llm-aiops",
+   "heading": "第四阶段：理解时间序列与告警",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/aiops/llm-aiops/03-observability-and-signals.md#%E7%AC%AC%E5%9B%9B%E9%98%B6%E6%AE%B5%E7%90%86%E8%A7%A3%E6%97%B6%E9%97%B4%E5%BA%8F%E5%88%97%E4%B8%8E%E5%91%8A%E8%AD%A6"
+  },
+  {
+   "id": 135,
+   "topic": "llm-aiops",
+   "heading": "LLM 时间序列异常检测",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/aiops/llm-aiops/03-observability-and-signals.md#llm-%E6%97%B6%E9%97%B4%E5%BA%8F%E5%88%97%E5%BC%82%E5%B8%B8%E6%A3%80%E6%B5%8B"
+  },
+  {
+   "id": 136,
+   "topic": "llm-aiops",
+   "heading": "异常检测指标",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/aiops/llm-aiops/03-observability-and-signals.md#%E5%BC%82%E5%B8%B8%E6%A3%80%E6%B5%8B%E6%8C%87%E6%A0%87"
+  },
+  {
+   "id": 137,
+   "topic": "architecture",
+   "heading": "值班响应时间线",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/architecture/04-reliability-and-disaster-recovery.md#%E5%80%BC%E7%8F%AD%E5%93%8D%E5%BA%94%E6%97%B6%E9%97%B4%E7%BA%BF"
+  },
+  {
+   "id": 138,
+   "topic": "llm-aiops",
+   "heading": "值班交接是状态转移",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/aiops/llm-aiops/02-ops-knowledge-and-collaboration.md#%E5%80%BC%E7%8F%AD%E4%BA%A4%E6%8E%A5%E6%98%AF%E7%8A%B6%E6%80%81%E8%BD%AC%E7%A7%BB"
+  },
+  {
+   "id": 139,
+   "topic": "architecture",
+   "heading": "值班协作需要角色分离",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/architecture/04-reliability-and-disaster-recovery.md#%E5%80%BC%E7%8F%AD%E5%8D%8F%E4%BD%9C%E9%9C%80%E8%A6%81%E8%A7%92%E8%89%B2%E5%88%86%E7%A6%BB"
+  },
+  {
+   "id": 140,
+   "topic": "architecture",
+   "heading": "场景八：值班人员交接",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/architecture/04-reliability-and-disaster-recovery.md#%E5%9C%BA%E6%99%AF%E5%85%AB%E5%80%BC%E7%8F%AD%E4%BA%BA%E5%91%98%E4%BA%A4%E6%8E%A5"
+  },
+  {
+   "id": 141,
+   "topic": "llm-aiops",
+   "heading": "好日志从代码阶段开始",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/aiops/llm-aiops/03-observability-and-signals.md#%E5%A5%BD%E6%97%A5%E5%BF%97%E4%BB%8E%E4%BB%A3%E7%A0%81%E9%98%B6%E6%AE%B5%E5%BC%80%E5%A7%8B"
+  },
+  {
+   "id": 142,
+   "topic": "otel",
+   "heading": "13.4 从访问日志定位具体 Trace",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/observability/otel/02-collector-and-signal-integration.md#134-%E4%BB%8E%E8%AE%BF%E9%97%AE%E6%97%A5%E5%BF%97%E5%AE%9A%E4%BD%8D%E5%85%B7%E4%BD%93-trace"
+  },
+  {
+   "id": 143,
+   "topic": "llm-aiops",
+   "heading": "日志分析工具",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/aiops/llm-aiops/04-diagnosis-and-rca.md#%E6%97%A5%E5%BF%97%E5%88%86%E6%9E%90%E5%B7%A5%E5%85%B7"
+  },
+  {
+   "id": 144,
+   "topic": "architecture",
+   "heading": "告警与探针设计",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/architecture/04-reliability-and-disaster-recovery.md#%E5%91%8A%E8%AD%A6%E4%B8%8E%E6%8E%A2%E9%92%88%E8%AE%BE%E8%AE%A1"
+  },
+  {
+   "id": 145,
+   "topic": "llm-aiops",
+   "heading": "检查信号能否支撑目标决策",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/aiops/llm-aiops/03-observability-and-signals.md#%E6%A3%80%E6%9F%A5%E4%BF%A1%E5%8F%B7%E8%83%BD%E5%90%A6%E6%94%AF%E6%92%91%E7%9B%AE%E6%A0%87%E5%86%B3%E7%AD%96"
+  },
+  {
+   "id": 146,
+   "topic": "otel",
+   "heading": "23.2 从访问日志定位异常调用",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/observability/otel/03-production-and-troubleshooting.md#232-%E4%BB%8E%E8%AE%BF%E9%97%AE%E6%97%A5%E5%BF%97%E5%AE%9A%E4%BD%8D%E5%BC%82%E5%B8%B8%E8%B0%83%E7%94%A8"
+  },
+  {
+   "id": 147,
+   "topic": "llm-aiops",
+   "heading": "第三阶段：工具增强诊断",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/aiops/llm-aiops/04-diagnosis-and-rca.md#%E7%AC%AC%E4%B8%89%E9%98%B6%E6%AE%B5%E5%B7%A5%E5%85%B7%E5%A2%9E%E5%BC%BA%E8%AF%8A%E6%96%AD"
+  },
+  {
+   "id": 148,
+   "topic": "llm-aiops",
+   "heading": "工具轨迹评测",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/aiops/llm-aiops/04-diagnosis-and-rca.md#%E5%B7%A5%E5%85%B7%E8%BD%A8%E8%BF%B9%E8%AF%84%E6%B5%8B"
+  },
+  {
+   "id": 149,
+   "topic": "architecture",
+   "heading": "第 7 章 · 切换、回切与集群选主",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/architecture/04-reliability-and-disaster-recovery.md#%E7%AC%AC-7-%E7%AB%A0--%E5%88%87%E6%8D%A2%E5%9B%9E%E5%88%87%E4%B8%8E%E9%9B%86%E7%BE%A4%E9%80%89%E4%B8%BB"
+  },
+  {
+   "id": 150,
+   "topic": "llm-aiops",
+   "heading": "恢复后验证",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/aiops/llm-aiops/05-remediation-and-autonomy.md#%E6%81%A2%E5%A4%8D%E5%90%8E%E9%AA%8C%E8%AF%81"
+  },
+  {
+   "id": 151,
+   "topic": "llm-aiops",
+   "heading": "第三阶段：审批、验证、回滚与停止",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/aiops/llm-aiops/05-remediation-and-autonomy.md#%E7%AC%AC%E4%B8%89%E9%98%B6%E6%AE%B5%E5%AE%A1%E6%89%B9%E9%AA%8C%E8%AF%81%E5%9B%9E%E6%BB%9A%E4%B8%8E%E5%81%9C%E6%AD%A2"
+  },
+  {
+   "id": 152,
+   "topic": "architecture",
+   "heading": "用时间线衡量恢复工程",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/architecture/04-reliability-and-disaster-recovery.md#%E7%94%A8%E6%97%B6%E9%97%B4%E7%BA%BF%E8%A1%A1%E9%87%8F%E6%81%A2%E5%A4%8D%E5%B7%A5%E7%A8%8B"
+  },
+  {
+   "id": 153,
+   "topic": "architecture",
+   "heading": "事故复盘的证据链",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/architecture/04-reliability-and-disaster-recovery.md#%E4%BA%8B%E6%95%85%E5%A4%8D%E7%9B%98%E7%9A%84%E8%AF%81%E6%8D%AE%E9%93%BE"
+  },
+  {
+   "id": 154,
+   "topic": "gpu",
+   "heading": "第 10 章 · 从业务 SLO 到基础设施 SLI",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/ai-infrastructure/gpu/08-architecture-design.md#%E7%AC%AC-10-%E7%AB%A0--%E4%BB%8E%E4%B8%9A%E5%8A%A1-slo-%E5%88%B0%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD-sli"
+  },
+  {
+   "id": 155,
+   "topic": "llm-aiops",
+   "heading": "Recording Rule 与 SLI/SLO",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/aiops/llm-aiops/03-observability-and-signals.md#recording-rule-%E4%B8%8E-slislo"
+  },
+  {
+   "id": 156,
+   "topic": "architecture",
+   "heading": "SLO 与错误预算分配",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/architecture/04-reliability-and-disaster-recovery.md#slo-%E4%B8%8E%E9%94%99%E8%AF%AF%E9%A2%84%E7%AE%97%E5%88%86%E9%85%8D"
+  },
+  {
+   "id": 157,
+   "topic": "architecture",
+   "heading": "第 2 章 · 计算高可用与故障隔离",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/architecture/04-reliability-and-disaster-recovery.md#%E7%AC%AC-2-%E7%AB%A0--%E8%AE%A1%E7%AE%97%E9%AB%98%E5%8F%AF%E7%94%A8%E4%B8%8E%E6%95%85%E9%9A%9C%E9%9A%94%E7%A6%BB"
+  },
+  {
+   "id": 158,
+   "topic": "architecture",
+   "heading": "第 7 章·超时、重试、降级与熔断",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/architecture/02-performance-and-capacity.md#%E7%AC%AC-7-%E7%AB%A0%E8%B6%85%E6%97%B6%E9%87%8D%E8%AF%95%E9%99%8D%E7%BA%A7%E4%B8%8E%E7%86%94%E6%96%AD"
+  },
+  {
+   "id": 159,
+   "topic": "architecture",
+   "heading": "第 6 章·限流、排队与异步化",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/architecture/02-performance-and-capacity.md#%E7%AC%AC-6-%E7%AB%A0%E9%99%90%E6%B5%81%E6%8E%92%E9%98%9F%E4%B8%8E%E5%BC%82%E6%AD%A5%E5%8C%96"
+  },
+  {
+   "id": 160,
+   "topic": "llm-aiops",
+   "heading": "灾备、RTO 与 RPO",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/aiops/llm-aiops/06-infrastructure-and-ai-platform.md#%E7%81%BE%E5%A4%87rto-%E4%B8%8E-rpo"
+  },
+  {
+   "id": 161,
+   "topic": "architecture",
+   "heading": "备份策略要覆盖生命周期",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/architecture/04-reliability-and-disaster-recovery.md#%E5%A4%87%E4%BB%BD%E7%AD%96%E7%95%A5%E8%A6%81%E8%A6%86%E7%9B%96%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F"
+  },
+  {
+   "id": 162,
+   "topic": "delivery-governance",
+   "heading": "破坏性测试与混沌工程的引入时机",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/delivery-governance/02-engineering-governance.md#%E7%A0%B4%E5%9D%8F%E6%80%A7%E6%B5%8B%E8%AF%95%E4%B8%8E%E6%B7%B7%E6%B2%8C%E5%B7%A5%E7%A8%8B%E7%9A%84%E5%BC%95%E5%85%A5%E6%97%B6%E6%9C%BA"
+  },
+  {
+   "id": 163,
+   "topic": "architecture",
+   "heading": "第 8 章 · 演练、值班响应与高可用验收",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/architecture/04-reliability-and-disaster-recovery.md#%E7%AC%AC-8-%E7%AB%A0--%E6%BC%94%E7%BB%83%E5%80%BC%E7%8F%AD%E5%93%8D%E5%BA%94%E4%B8%8E%E9%AB%98%E5%8F%AF%E7%94%A8%E9%AA%8C%E6%94%B6"
+  },
+  {
+   "id": 164,
+   "topic": "architecture",
+   "heading": "数据恢复要验证业务语义",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/architecture/04-reliability-and-disaster-recovery.md#%E6%95%B0%E6%8D%AE%E6%81%A2%E5%A4%8D%E8%A6%81%E9%AA%8C%E8%AF%81%E4%B8%9A%E5%8A%A1%E8%AF%AD%E4%B9%89"
+  },
+  {
+   "id": 165,
+   "topic": "architecture",
+   "heading": "高可用验收清单",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/architecture/04-reliability-and-disaster-recovery.md#%E9%AB%98%E5%8F%AF%E7%94%A8%E9%AA%8C%E6%94%B6%E6%B8%85%E5%8D%95"
+  },
+  {
+   "id": 166,
+   "topic": "linux-performance",
+   "heading": "第 1 章 · CPU 性能分析与优化",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/systems/linux-performance/01-cpu-and-memory.md#%E7%AC%AC-1-%E7%AB%A0--cpu-%E6%80%A7%E8%83%BD%E5%88%86%E6%9E%90%E4%B8%8E%E4%BC%98%E5%8C%96"
+  },
+  {
+   "id": 167,
+   "topic": "linux-performance",
+   "heading": "第 2 章 · 内存性能分析与优化",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/systems/linux-performance/01-cpu-and-memory.md#%E7%AC%AC-2-%E7%AB%A0--%E5%86%85%E5%AD%98%E6%80%A7%E8%83%BD%E5%88%86%E6%9E%90%E4%B8%8E%E4%BC%98%E5%8C%96"
+  },
+  {
+   "id": 168,
+   "topic": "linux-performance",
+   "heading": "第 3 章 · 文件系统与磁盘 I/O 性能",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/systems/linux-performance/02-io-network-and-methodology.md#%E7%AC%AC-3-%E7%AB%A0--%E6%96%87%E4%BB%B6%E7%B3%BB%E7%BB%9F%E4%B8%8E%E7%A3%81%E7%9B%98-io-%E6%80%A7%E8%83%BD"
+  },
+  {
+   "id": 169,
+   "topic": "linux-performance",
+   "heading": "第 4 章 · 网络性能分析与优化",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/systems/linux-performance/02-io-network-and-methodology.md#%E7%AC%AC-4-%E7%AB%A0--%E7%BD%91%E7%BB%9C%E6%80%A7%E8%83%BD%E5%88%86%E6%9E%90%E4%B8%8E%E4%BC%98%E5%8C%96"
+  },
+  {
+   "id": 170,
+   "topic": "ebpf",
+   "heading": "第 1 章 · 运维为什么需要 eBPF",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/systems/ebpf/01-ebpf-learning-notes.md#%E7%AC%AC-1-%E7%AB%A0--%E8%BF%90%E7%BB%B4%E4%B8%BA%E4%BB%80%E4%B9%88%E9%9C%80%E8%A6%81-ebpf"
+  },
+  {
+   "id": 171,
+   "topic": "ebpf",
+   "heading": "第 2 章 · 部署工具链并跑通第一个观测案例",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/systems/ebpf/01-ebpf-learning-notes.md#%E7%AC%AC-2-%E7%AB%A0--%E9%83%A8%E7%BD%B2%E5%B7%A5%E5%85%B7%E9%93%BE%E5%B9%B6%E8%B7%91%E9%80%9A%E7%AC%AC%E4%B8%80%E4%B8%AA%E8%A7%82%E6%B5%8B%E6%A1%88%E4%BE%8B"
+  },
+  {
+   "id": 172,
+   "topic": "ebpf",
+   "heading": "第 3 章 · 看懂 eBPF 的运行限制",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/systems/ebpf/01-ebpf-learning-notes.md#%E7%AC%AC-3-%E7%AB%A0--%E7%9C%8B%E6%87%82-ebpf-%E7%9A%84%E8%BF%90%E8%A1%8C%E9%99%90%E5%88%B6"
+  },
+  {
+   "id": 173,
+   "topic": "linux-performance",
+   "heading": "第 5 章 · 综合实战与方法论",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/systems/linux-performance/02-io-network-and-methodology.md#%E7%AC%AC-5-%E7%AB%A0--%E7%BB%BC%E5%90%88%E5%AE%9E%E6%88%98%E4%B8%8E%E6%96%B9%E6%B3%95%E8%AE%BA"
+  },
+  {
+   "id": 174,
+   "topic": "ai-native-sdlc",
+   "heading": "区分程序测试与 AI 工作流评估",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/ai-native-sdlc/playbook.md#%E5%8C%BA%E5%88%86%E7%A8%8B%E5%BA%8F%E6%B5%8B%E8%AF%95%E4%B8%8E-ai-%E5%B7%A5%E4%BD%9C%E6%B5%81%E8%AF%84%E4%BC%B0"
+  },
+  {
+   "id": 175,
+   "topic": "architecture",
+   "heading": "第 8 章 · 演练、值班协作与验收",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/architecture/04-reliability-and-disaster-recovery.md#%E7%AC%AC-8-%E7%AB%A0--%E6%BC%94%E7%BB%83%E5%80%BC%E7%8F%AD%E5%8D%8F%E4%BD%9C%E4%B8%8E%E9%AA%8C%E6%94%B6"
+  },
+  {
+   "id": 176,
+   "topic": "architecture",
+   "heading": "可用性指标必须落到业务结果",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/architecture/04-reliability-and-disaster-recovery.md#%E5%8F%AF%E7%94%A8%E6%80%A7%E6%8C%87%E6%A0%87%E5%BF%85%E9%A1%BB%E8%90%BD%E5%88%B0%E4%B8%9A%E5%8A%A1%E7%BB%93%E6%9E%9C"
+  },
+  {
+   "id": 177,
+   "topic": "architecture",
+   "heading": "恢复顺序需要显式编排",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/architecture/04-reliability-and-disaster-recovery.md#%E6%81%A2%E5%A4%8D%E9%A1%BA%E5%BA%8F%E9%9C%80%E8%A6%81%E6%98%BE%E5%BC%8F%E7%BC%96%E6%8E%92"
+  },
+  {
+   "id": 178,
+   "topic": "architecture",
+   "heading": "备份恢复命令实验",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/architecture/04-reliability-and-disaster-recovery.md#%E5%A4%87%E4%BB%BD%E6%81%A2%E5%A4%8D%E5%91%BD%E4%BB%A4%E5%AE%9E%E9%AA%8C"
+  },
+  {
+   "id": 179,
+   "topic": "delivery-governance",
+   "heading": "第 1 章 · 容量目标的口径与量化",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/delivery-governance/04-capacity-and-stability.md#%E7%AC%AC-1-%E7%AB%A0--%E5%AE%B9%E9%87%8F%E7%9B%AE%E6%A0%87%E7%9A%84%E5%8F%A3%E5%BE%84%E4%B8%8E%E9%87%8F%E5%8C%96"
+  },
+  {
+   "id": 180,
+   "topic": "delivery-governance",
+   "heading": "第 6 章 · 容量预测与建模",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/delivery-governance/04-capacity-and-stability.md#%E7%AC%AC-6-%E7%AB%A0--%E5%AE%B9%E9%87%8F%E9%A2%84%E6%B5%8B%E4%B8%8E%E5%BB%BA%E6%A8%A1"
+  },
+  {
+   "id": 181,
+   "topic": "architecture",
+   "heading": "第 8 章·压测与排障闭环",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/architecture/02-performance-and-capacity.md#%E7%AC%AC-8-%E7%AB%A0%E5%8E%8B%E6%B5%8B%E4%B8%8E%E6%8E%92%E9%9A%9C%E9%97%AD%E7%8E%AF"
+  },
+  {
+   "id": 182,
+   "topic": "delivery-governance",
+   "heading": "弹性伸缩作为容量保障利器",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/delivery-governance/04-capacity-and-stability.md#%E5%BC%B9%E6%80%A7%E4%BC%B8%E7%BC%A9%E4%BD%9C%E4%B8%BA%E5%AE%B9%E9%87%8F%E4%BF%9D%E9%9A%9C%E5%88%A9%E5%99%A8"
+  },
+  {
+   "id": 183,
+   "topic": "delivery-governance",
+   "heading": "谁为容量负责：责任分配与团队运营",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/delivery-governance/04-capacity-and-stability.md#%E8%B0%81%E4%B8%BA%E5%AE%B9%E9%87%8F%E8%B4%9F%E8%B4%A3%E8%B4%A3%E4%BB%BB%E5%88%86%E9%85%8D%E4%B8%8E%E5%9B%A2%E9%98%9F%E8%BF%90%E8%90%A5"
+  },
+  {
+   "id": 184,
+   "topic": "architecture",
+   "heading": "第 2 章·单机性能模型",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/architecture/02-performance-and-capacity.md#%E7%AC%AC-2-%E7%AB%A0%E5%8D%95%E6%9C%BA%E6%80%A7%E8%83%BD%E6%A8%A1%E5%9E%8B"
+  },
+  {
+   "id": 185,
+   "topic": "kubernetes",
+   "heading": "Cluster Autoscaler 如何支撑节点自动伸缩",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/cloud-native/kubernetes/03-production-and-migration.md#cluster-autoscaler-%E5%A6%82%E4%BD%95%E6%94%AF%E6%92%91%E8%8A%82%E7%82%B9%E8%87%AA%E5%8A%A8%E4%BC%B8%E7%BC%A9"
+  },
+  {
+   "id": 186,
+   "topic": "delivery-governance",
+   "heading": "弹性伸缩的反馈闭环",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/delivery-governance/04-capacity-and-stability.md#%E5%BC%B9%E6%80%A7%E4%BC%B8%E7%BC%A9%E7%9A%84%E5%8F%8D%E9%A6%88%E9%97%AD%E7%8E%AF"
+  },
+  {
+   "id": 187,
+   "topic": "architecture",
+   "heading": "第 1 章 · 微服务拆分要服务于治理目标",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/architecture/05-evolution-and-operations-cases.md#%E7%AC%AC-1-%E7%AB%A0--%E5%BE%AE%E6%9C%8D%E5%8A%A1%E6%8B%86%E5%88%86%E8%A6%81%E6%9C%8D%E5%8A%A1%E4%BA%8E%E6%B2%BB%E7%90%86%E7%9B%AE%E6%A0%87"
+  },
+  {
+   "id": 188,
+   "topic": "architecture",
+   "heading": "第 12 章 · 微服务拆分的决策证据",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/architecture/05-evolution-and-operations-cases.md#%E7%AC%AC-12-%E7%AB%A0--%E5%BE%AE%E6%9C%8D%E5%8A%A1%E6%8B%86%E5%88%86%E7%9A%84%E5%86%B3%E7%AD%96%E8%AF%81%E6%8D%AE"
+  },
+  {
+   "id": 189,
+   "topic": "llm-aiops",
+   "heading": "先建立不用 LLM 的基线",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/aiops/llm-aiops/01-foundations-evaluation-trust.md#%E5%85%88%E5%BB%BA%E7%AB%8B%E4%B8%8D%E7%94%A8-llm-%E7%9A%84%E5%9F%BA%E7%BA%BF"
+  },
+  {
+   "id": 190,
+   "topic": "llm-aiops",
+   "heading": "基线漂移",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/aiops/llm-aiops/03-observability-and-signals.md#%E5%9F%BA%E7%BA%BF%E6%BC%82%E7%A7%BB"
+  },
+  {
+   "id": 191,
+   "topic": "llm-aiops",
+   "heading": "证据分级",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/aiops/llm-aiops/04-diagnosis-and-rca.md#%E8%AF%81%E6%8D%AE%E5%88%86%E7%BA%A7"
+  },
+  {
+   "id": 192,
+   "topic": "llm-aiops",
+   "heading": "停止、拒答和人工升级",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/aiops/llm-aiops/04-diagnosis-and-rca.md#%E5%81%9C%E6%AD%A2%E6%8B%92%E7%AD%94%E5%92%8C%E4%BA%BA%E5%B7%A5%E5%8D%87%E7%BA%A7"
+  },
+  {
+   "id": 193,
+   "topic": "llm-aiops",
+   "heading": "风险决定审批",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/aiops/llm-aiops/05-remediation-and-autonomy.md#%E9%A3%8E%E9%99%A9%E5%86%B3%E5%AE%9A%E5%AE%A1%E6%89%B9"
+  },
+  {
+   "id": 194,
+   "topic": "llm-aiops",
+   "heading": "动作质量指标",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/aiops/llm-aiops/05-remediation-and-autonomy.md#%E5%8A%A8%E4%BD%9C%E8%B4%A8%E9%87%8F%E6%8C%87%E6%A0%87"
+  },
+  {
+   "id": 195,
+   "topic": "llm-aiops",
+   "heading": "第三阶段：理解评测方法",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/aiops/llm-aiops/01-foundations-evaluation-trust.md#%E7%AC%AC%E4%B8%89%E9%98%B6%E6%AE%B5%E7%90%86%E8%A7%A3%E8%AF%84%E6%B5%8B%E6%96%B9%E6%B3%95"
+  },
+  {
+   "id": 196,
+   "topic": "llm-aiops",
+   "heading": "一次只读诊断评估的示例",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/aiops/llm-aiops/01-foundations-evaluation-trust.md#%E4%B8%80%E6%AC%A1%E5%8F%AA%E8%AF%BB%E8%AF%8A%E6%96%AD%E8%AF%84%E4%BC%B0%E7%9A%84%E7%A4%BA%E4%BE%8B"
+  },
+  {
+   "id": 197,
+   "topic": "llm-aiops",
+   "heading": "人工评价和自动评价如何结合",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/aiops/llm-aiops/01-foundations-evaluation-trust.md#%E4%BA%BA%E5%B7%A5%E8%AF%84%E4%BB%B7%E5%92%8C%E8%87%AA%E5%8A%A8%E8%AF%84%E4%BB%B7%E5%A6%82%E4%BD%95%E7%BB%93%E5%90%88"
+  },
+  {
+   "id": 198,
+   "topic": "llm-aiops",
+   "heading": "数据私有性和生产事件偏差",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/aiops/llm-aiops/01-foundations-evaluation-trust.md#%E6%95%B0%E6%8D%AE%E7%A7%81%E6%9C%89%E6%80%A7%E5%92%8C%E7%94%9F%E4%BA%A7%E4%BA%8B%E4%BB%B6%E5%81%8F%E5%B7%AE"
+  },
+  {
+   "id": 199,
+   "topic": "gpu",
+   "heading": "第 2 章 · 硬件健康和 DCGM",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/ai-infrastructure/gpu/07-observability-and-troubleshooting.md#%E7%AC%AC-2-%E7%AB%A0--%E7%A1%AC%E4%BB%B6%E5%81%A5%E5%BA%B7%E5%92%8C-dcgm"
+  },
+  {
+   "id": 200,
+   "topic": "gpu",
+   "heading": "第 5 章 · 硬件与驱动 Runbook",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/ai-infrastructure/gpu/07-observability-and-troubleshooting.md#%E7%AC%AC-5-%E7%AB%A0--%E7%A1%AC%E4%BB%B6%E4%B8%8E%E9%A9%B1%E5%8A%A8-runbook"
+  },
+  {
+   "id": 201,
+   "topic": "gpu",
+   "heading": "第 1 章 · 从框架到 GPU 的软件分层",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/ai-infrastructure/gpu/04-nvidia-software-stack.md#%E7%AC%AC-1-%E7%AB%A0--%E4%BB%8E%E6%A1%86%E6%9E%B6%E5%88%B0-gpu-%E7%9A%84%E8%BD%AF%E4%BB%B6%E5%88%86%E5%B1%82"
+  },
+  {
+   "id": 202,
+   "topic": "gpu",
+   "heading": "第 2 章 · CUDA 兼容性和版本矩阵",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/ai-infrastructure/gpu/04-nvidia-software-stack.md#%E7%AC%AC-2-%E7%AB%A0--cuda-%E5%85%BC%E5%AE%B9%E6%80%A7%E5%92%8C%E7%89%88%E6%9C%AC%E7%9F%A9%E9%98%B5"
+  },
+  {
+   "id": 203,
+   "topic": "gpu",
+   "heading": "第 5 章 · 容器和节点故障排查",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/ai-infrastructure/gpu/04-nvidia-software-stack.md#%E7%AC%AC-5-%E7%AB%A0--%E5%AE%B9%E5%99%A8%E5%92%8C%E8%8A%82%E7%82%B9%E6%95%85%E9%9A%9C%E6%8E%92%E6%9F%A5"
+  },
+  {
+   "id": 204,
+   "topic": "gpu",
+   "heading": "第 6 章 · Runtime 配置、软件发布与生产治理",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/ai-infrastructure/gpu/04-nvidia-software-stack.md#%E7%AC%AC-6-%E7%AB%A0--runtime-%E9%85%8D%E7%BD%AE%E8%BD%AF%E4%BB%B6%E5%8F%91%E5%B8%83%E4%B8%8E%E7%94%9F%E4%BA%A7%E6%B2%BB%E7%90%86"
+  },
+  {
+   "id": 205,
+   "topic": "gpu",
+   "heading": "第 2 章 · GPU 节点调度和拓扑",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/ai-infrastructure/gpu/06-kubernetes-gpu.md#%E7%AC%AC-2-%E7%AB%A0--gpu-%E8%8A%82%E7%82%B9%E8%B0%83%E5%BA%A6%E5%92%8C%E6%8B%93%E6%89%91"
+  },
+  {
+   "id": 206,
+   "topic": "gpu",
+   "heading": "第 6 章 · 调度、配额和碎片案例",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/ai-infrastructure/gpu/06-kubernetes-gpu.md#%E7%AC%AC-6-%E7%AB%A0--%E8%B0%83%E5%BA%A6%E9%85%8D%E9%A2%9D%E5%92%8C%E7%A2%8E%E7%89%87%E6%A1%88%E4%BE%8B"
+  },
+  {
+   "id": 207,
+   "topic": "gpu",
+   "heading": "第 4 章 · 队列、配额和资源碎片",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/ai-infrastructure/gpu/06-kubernetes-gpu.md#%E7%AC%AC-4-%E7%AB%A0--%E9%98%9F%E5%88%97%E9%85%8D%E9%A2%9D%E5%92%8C%E8%B5%84%E6%BA%90%E7%A2%8E%E7%89%87"
+  },
+  {
+   "id": 208,
+   "topic": "gpu",
+   "heading": "第 1 章 · GPU 资源共享方案",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/ai-infrastructure/gpu/05-gpu-resource-sharing-and-hami.md#%E7%AC%AC-1-%E7%AB%A0--gpu-%E8%B5%84%E6%BA%90%E5%85%B1%E4%BA%AB%E6%96%B9%E6%A1%88"
+  },
+  {
+   "id": 209,
+   "topic": "gpu",
+   "heading": "第 3 章 · MIG 配置和重配置生命周期",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/ai-infrastructure/gpu/05-gpu-resource-sharing-and-hami.md#%E7%AC%AC-3-%E7%AB%A0--mig-%E9%85%8D%E7%BD%AE%E5%92%8C%E9%87%8D%E9%85%8D%E7%BD%AE%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F"
+  },
+  {
+   "id": 210,
+   "topic": "gpu",
+   "heading": "第 4 章 · Time-Slicing、MPS 与隔离边界",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/ai-infrastructure/gpu/05-gpu-resource-sharing-and-hami.md#%E7%AC%AC-4-%E7%AB%A0--time-slicingmps-%E4%B8%8E%E9%9A%94%E7%A6%BB%E8%BE%B9%E7%95%8C"
+  },
+  {
+   "id": 211,
+   "topic": "gpu",
+   "heading": "第 1 章 · GPU 集合通信模型与拓扑执行",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/ai-infrastructure/gpu/03-nccl-rdma-and-network.md#%E7%AC%AC-1-%E7%AB%A0--gpu-%E9%9B%86%E5%90%88%E9%80%9A%E4%BF%A1%E6%A8%A1%E5%9E%8B%E4%B8%8E%E6%8B%93%E6%89%91%E6%89%A7%E8%A1%8C"
+  },
+  {
+   "id": 212,
+   "topic": "gpu",
+   "heading": "第 2 章 · Affinity 和数据路径",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/ai-infrastructure/gpu/02-topology-nvlink-and-nvswitch.md#%E7%AC%AC-2-%E7%AB%A0--affinity-%E5%92%8C%E6%95%B0%E6%8D%AE%E8%B7%AF%E5%BE%84"
+  },
+  {
+   "id": 213,
+   "topic": "gpu",
+   "heading": "第 3 章 · NCCL/RDMA 分层排障与网络运营",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/ai-infrastructure/gpu/03-nccl-rdma-and-network.md#%E7%AC%AC-3-%E7%AB%A0--ncclrdma-%E5%88%86%E5%B1%82%E6%8E%92%E9%9A%9C%E4%B8%8E%E7%BD%91%E7%BB%9C%E8%BF%90%E8%90%A5"
+  },
+  {
+   "id": 214,
+   "topic": "gpu",
+   "heading": "第 6 章 · 拓扑感知的设计原则",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/ai-infrastructure/gpu/02-topology-nvlink-and-nvswitch.md#%E7%AC%AC-6-%E7%AB%A0--%E6%8B%93%E6%89%91%E6%84%9F%E7%9F%A5%E7%9A%84%E8%AE%BE%E8%AE%A1%E5%8E%9F%E5%88%99"
+  },
+  {
+   "id": 215,
+   "topic": "gpu",
+   "heading": "Checkpoint 把硬件故障转换为可恢复计算损失",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/ai-infrastructure/gpu/08-architecture-design.md#checkpoint-%E6%8A%8A%E7%A1%AC%E4%BB%B6%E6%95%85%E9%9A%9C%E8%BD%AC%E6%8D%A2%E4%B8%BA%E5%8F%AF%E6%81%A2%E5%A4%8D%E8%AE%A1%E7%AE%97%E6%8D%9F%E5%A4%B1"
+  },
+  {
+   "id": 216,
+   "topic": "gpu",
+   "heading": "第 8 章 · 告警、隔离和恢复闭环",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/ai-infrastructure/gpu/07-observability-and-troubleshooting.md#%E7%AC%AC-8-%E7%AB%A0--%E5%91%8A%E8%AD%A6%E9%9A%94%E7%A6%BB%E5%92%8C%E6%81%A2%E5%A4%8D%E9%97%AD%E7%8E%AF"
+  },
+  {
+   "id": 217,
+   "topic": "gpu",
+   "heading": "第 5 章 · 利用率、Occupancy 与性能瓶颈",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/ai-infrastructure/gpu/01-gpu-architecture.md#%E7%AC%AC-5-%E7%AB%A0--%E5%88%A9%E7%94%A8%E7%8E%87occupancy-%E4%B8%8E%E6%80%A7%E8%83%BD%E7%93%B6%E9%A2%88"
+  },
+  {
+   "id": 218,
+   "topic": "gpu",
+   "heading": "存储吞吐不足表现为 GPU 空洞而非存储报错",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/ai-infrastructure/gpu/08-architecture-design.md#%E5%AD%98%E5%82%A8%E5%90%9E%E5%90%90%E4%B8%8D%E8%B6%B3%E8%A1%A8%E7%8E%B0%E4%B8%BA-gpu-%E7%A9%BA%E6%B4%9E%E8%80%8C%E9%9D%9E%E5%AD%98%E5%82%A8%E6%8A%A5%E9%94%99"
+  },
+  {
+   "id": 219,
+   "topic": "gpu",
+   "heading": "如何衡量有效利用和成本",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/ai-infrastructure/gpu/08-architecture-design.md#%E5%A6%82%E4%BD%95%E8%A1%A1%E9%87%8F%E6%9C%89%E6%95%88%E5%88%A9%E7%94%A8%E5%92%8C%E6%88%90%E6%9C%AC"
+  },
+  {
+   "id": 220,
+   "topic": "llm-aiops",
+   "heading": "交换机级诊断",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/aiops/llm-aiops/06-infrastructure-and-ai-platform.md#%E4%BA%A4%E6%8D%A2%E6%9C%BA%E7%BA%A7%E8%AF%8A%E6%96%AD"
+  },
+  {
+   "id": 221,
+   "topic": "gpu",
+   "heading": "TTFT、TPOT 和吞吐对应不同用户体验",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/ai-infrastructure/gpu/08-architecture-design.md#ttfttpot-%E5%92%8C%E5%90%9E%E5%90%90%E5%AF%B9%E5%BA%94%E4%B8%8D%E5%90%8C%E7%94%A8%E6%88%B7%E4%BD%93%E9%AA%8C"
+  },
+  {
+   "id": 222,
+   "topic": "gpu",
+   "heading": "第 7 章 · 推理工作负载的请求路径",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/ai-infrastructure/gpu/08-architecture-design.md#%E7%AC%AC-7-%E7%AB%A0--%E6%8E%A8%E7%90%86%E5%B7%A5%E4%BD%9C%E8%B4%9F%E8%BD%BD%E7%9A%84%E8%AF%B7%E6%B1%82%E8%B7%AF%E5%BE%84"
+  },
+  {
+   "id": 223,
+   "topic": "llm-aiops",
+   "heading": "推理服务的模型加载与预热",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/aiops/llm-aiops/06-infrastructure-and-ai-platform.md#%E6%8E%A8%E7%90%86%E6%9C%8D%E5%8A%A1%E7%9A%84%E6%A8%A1%E5%9E%8B%E5%8A%A0%E8%BD%BD%E4%B8%8E%E9%A2%84%E7%83%AD"
+  },
+  {
+   "id": 224,
+   "topic": "gpu",
+   "heading": "推理的 Prefill 和 Decode 画像不同",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/ai-infrastructure/gpu/08-architecture-design.md#%E6%8E%A8%E7%90%86%E7%9A%84-prefill-%E5%92%8C-decode-%E7%94%BB%E5%83%8F%E4%B8%8D%E5%90%8C"
+  },
+  {
+   "id": 225,
+   "topic": "llm-aiops",
+   "heading": "KV Cache、批处理和显存碎片",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/aiops/llm-aiops/06-infrastructure-and-ai-platform.md#kv-cache%E6%89%B9%E5%A4%84%E7%90%86%E5%92%8C%E6%98%BE%E5%AD%98%E7%A2%8E%E7%89%87"
+  },
+  {
+   "id": 226,
+   "topic": "gpu",
+   "heading": "第 9 章 · 数据和模型制品生命周期",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/ai-infrastructure/gpu/08-architecture-design.md#%E7%AC%AC-9-%E7%AB%A0--%E6%95%B0%E6%8D%AE%E5%92%8C%E6%A8%A1%E5%9E%8B%E5%88%B6%E5%93%81%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F"
+  },
+  {
+   "id": 227,
+   "topic": "llm-aiops",
+   "heading": "路由、灰度与版本回滚",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/aiops/llm-aiops/06-infrastructure-and-ai-platform.md#%E8%B7%AF%E7%94%B1%E7%81%B0%E5%BA%A6%E4%B8%8E%E7%89%88%E6%9C%AC%E5%9B%9E%E6%BB%9A"
+  },
+  {
+   "id": 228,
+   "topic": "gpu",
+   "heading": "在线请求经过排队、批处理、计算和流式返回",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/ai-infrastructure/gpu/08-architecture-design.md#%E5%9C%A8%E7%BA%BF%E8%AF%B7%E6%B1%82%E7%BB%8F%E8%BF%87%E6%8E%92%E9%98%9F%E6%89%B9%E5%A4%84%E7%90%86%E8%AE%A1%E7%AE%97%E5%92%8C%E6%B5%81%E5%BC%8F%E8%BF%94%E5%9B%9E"
+  },
+  {
+   "id": 229,
+   "topic": "llm-aiops",
+   "heading": "容量规划、配额与公平共享",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/aiops/llm-aiops/06-infrastructure-and-ai-platform.md#%E5%AE%B9%E9%87%8F%E8%A7%84%E5%88%92%E9%85%8D%E9%A2%9D%E4%B8%8E%E5%85%AC%E5%B9%B3%E5%85%B1%E4%BA%AB"
+  },
+  {
+   "id": 230,
+   "topic": "gpu",
+   "heading": "推理显存要包含 KV Cache 和并发模型实例",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/ai-infrastructure/gpu/08-architecture-design.md#%E6%8E%A8%E7%90%86%E6%98%BE%E5%AD%98%E8%A6%81%E5%8C%85%E5%90%AB-kv-cache-%E5%92%8C%E5%B9%B6%E5%8F%91%E6%A8%A1%E5%9E%8B%E5%AE%9E%E4%BE%8B"
+  },
+  {
+   "id": 231,
+   "topic": "gpu",
+   "heading": "成本按有效产出而不是分配小时衡量",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/ai-infrastructure/gpu/08-architecture-design.md#%E6%88%90%E6%9C%AC%E6%8C%89%E6%9C%89%E6%95%88%E4%BA%A7%E5%87%BA%E8%80%8C%E4%B8%8D%E6%98%AF%E5%88%86%E9%85%8D%E5%B0%8F%E6%97%B6%E8%A1%A1%E9%87%8F"
+  },
+  {
+   "id": 232,
+   "topic": "llm-aiops",
+   "heading": "成本优化 Agent",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/aiops/llm-aiops/06-infrastructure-and-ai-platform.md#%E6%88%90%E6%9C%AC%E4%BC%98%E5%8C%96-agent"
+  },
+  {
+   "id": 233,
+   "topic": "architecture",
+   "heading": "第 13 章 · 服务契约与数据所有权",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/architecture/05-evolution-and-operations-cases.md#%E7%AC%AC-13-%E7%AB%A0--%E6%9C%8D%E5%8A%A1%E5%A5%91%E7%BA%A6%E4%B8%8E%E6%95%B0%E6%8D%AE%E6%89%80%E6%9C%89%E6%9D%83"
+  },
+  {
+   "id": 234,
+   "topic": "ai-native-sdlc",
+   "heading": "阶段 3：构建",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/ai-native-sdlc/playbook.md#%E9%98%B6%E6%AE%B5-3%E6%9E%84%E5%BB%BA"
+  },
+  {
+   "id": 235,
+   "topic": "ai-native-sdlc",
+   "heading": "阶段 4：测试",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/ai-native-sdlc/playbook.md#%E9%98%B6%E6%AE%B5-4%E6%B5%8B%E8%AF%95"
+  },
+  {
+   "id": 236,
+   "topic": "ai-native-sdlc",
+   "heading": "运维开发落地：从巡检需求到持续改进",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/ai-native-sdlc/playbook.md#%E8%BF%90%E7%BB%B4%E5%BC%80%E5%8F%91%E8%90%BD%E5%9C%B0%E4%BB%8E%E5%B7%A1%E6%A3%80%E9%9C%80%E6%B1%82%E5%88%B0%E6%8C%81%E7%BB%AD%E6%94%B9%E8%BF%9B"
+  },
+  {
+   "id": 237,
+   "topic": "ai-native-sdlc",
+   "heading": "用交付证据和故障反馈闭合流程",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/ai-native-sdlc/playbook.md#%E7%94%A8%E4%BA%A4%E4%BB%98%E8%AF%81%E6%8D%AE%E5%92%8C%E6%95%85%E9%9A%9C%E5%8F%8D%E9%A6%88%E9%97%AD%E5%90%88%E6%B5%81%E7%A8%8B"
+  },
+  {
+   "id": 238,
+   "topic": "go-for-operations",
+   "heading": "租约和心跳",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/programming/go-for-operations/04-backend-and-service-engineering.md#%E7%A7%9F%E7%BA%A6%E5%92%8C%E5%BF%83%E8%B7%B3"
+  },
+  {
+   "id": 239,
+   "topic": "go-for-operations",
+   "heading": "第七章 · 共享状态不可避免时选择最小同步工具",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/programming/go-for-operations/02-concurrency-and-runtime.md#%E7%AC%AC%E4%B8%83%E7%AB%A0--%E5%85%B1%E4%BA%AB%E7%8A%B6%E6%80%81%E4%B8%8D%E5%8F%AF%E9%81%BF%E5%85%8D%E6%97%B6%E9%80%89%E6%8B%A9%E6%9C%80%E5%B0%8F%E5%90%8C%E6%AD%A5%E5%B7%A5%E5%85%B7"
+  },
+  {
+   "id": 240,
+   "topic": "go-for-operations",
+   "heading": "第六章 · 用 channel 传递任务，同时保留背压",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/programming/go-for-operations/02-concurrency-and-runtime.md#%E7%AC%AC%E5%85%AD%E7%AB%A0--%E7%94%A8-channel-%E4%BC%A0%E9%80%92%E4%BB%BB%E5%8A%A1%E5%90%8C%E6%97%B6%E4%BF%9D%E7%95%99%E8%83%8C%E5%8E%8B"
+  },
+  {
+   "id": 241,
+   "topic": "go-for-operations",
+   "heading": "第八章 · 用测试、竞争检测和性能证据关闭并发风险",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/programming/go-for-operations/02-concurrency-and-runtime.md#%E7%AC%AC%E5%85%AB%E7%AB%A0--%E7%94%A8%E6%B5%8B%E8%AF%95%E7%AB%9E%E4%BA%89%E6%A3%80%E6%B5%8B%E5%92%8C%E6%80%A7%E8%83%BD%E8%AF%81%E6%8D%AE%E5%85%B3%E9%97%AD%E5%B9%B6%E5%8F%91%E9%A3%8E%E9%99%A9"
+  },
+  {
+   "id": 242,
+   "topic": "llm-aiops",
+   "heading": "幂等键不能替代冲突检测",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/aiops/llm-aiops/05-remediation-and-autonomy.md#%E5%B9%82%E7%AD%89%E9%94%AE%E4%B8%8D%E8%83%BD%E6%9B%BF%E4%BB%A3%E5%86%B2%E7%AA%81%E6%A3%80%E6%B5%8B"
+  },
+  {
+   "id": 243,
+   "topic": "gitops",
+   "heading": "用重试矩阵验证构建幂等性",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/gitops/02-supply-chain-security-and-operations.md#%E7%94%A8%E9%87%8D%E8%AF%95%E7%9F%A9%E9%98%B5%E9%AA%8C%E8%AF%81%E6%9E%84%E5%BB%BA%E5%B9%82%E7%AD%89%E6%80%A7"
+  },
+  {
+   "id": 244,
+   "topic": "python-for-operations",
+   "heading": "第十五章 · 工具跑进生产后，失败和退出都要有安排",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/programming/python-for-operations/04-operations-tool-architecture.md#%E7%AC%AC%E5%8D%81%E4%BA%94%E7%AB%A0--%E5%B7%A5%E5%85%B7%E8%B7%91%E8%BF%9B%E7%94%9F%E4%BA%A7%E5%90%8E%E5%A4%B1%E8%B4%A5%E5%92%8C%E9%80%80%E5%87%BA%E9%83%BD%E8%A6%81%E6%9C%89%E5%AE%89%E6%8E%92"
+  },
+  {
+   "id": 245,
+   "topic": "go-for-operations",
+   "heading": "任务恢复 runbook",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/programming/go-for-operations/04-backend-and-service-engineering.md#%E4%BB%BB%E5%8A%A1%E6%81%A2%E5%A4%8D-runbook"
+  },
+  {
+   "id": 246,
+   "topic": "go-for-operations",
+   "heading": "不连接真实主机、网络和时钟，测试如何保持可重复？",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/programming/go-for-operations/02-concurrency-and-runtime.md#%E4%B8%8D%E8%BF%9E%E6%8E%A5%E7%9C%9F%E5%AE%9E%E4%B8%BB%E6%9C%BA%E7%BD%91%E7%BB%9C%E5%92%8C%E6%97%B6%E9%92%9F%E6%B5%8B%E8%AF%95%E5%A6%82%E4%BD%95%E4%BF%9D%E6%8C%81%E5%8F%AF%E9%87%8D%E5%A4%8D"
+  },
+  {
+   "id": 247,
+   "topic": "go-for-operations",
+   "heading": "第一个表驱动测试应该覆盖成功、失败和边界中的什么？",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/programming/go-for-operations/02-concurrency-and-runtime.md#%E7%AC%AC%E4%B8%80%E4%B8%AA%E8%A1%A8%E9%A9%B1%E5%8A%A8%E6%B5%8B%E8%AF%95%E5%BA%94%E8%AF%A5%E8%A6%86%E7%9B%96%E6%88%90%E5%8A%9F%E5%A4%B1%E8%B4%A5%E5%92%8C%E8%BE%B9%E7%95%8C%E4%B8%AD%E7%9A%84%E4%BB%80%E4%B9%88"
+  },
+  {
+   "id": 248,
+   "topic": "go-for-operations",
+   "heading": "第十五章 · 让日志、数据和任务状态能够支持排障与恢复",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/programming/go-for-operations/04-backend-and-service-engineering.md#%E7%AC%AC%E5%8D%81%E4%BA%94%E7%AB%A0--%E8%AE%A9%E6%97%A5%E5%BF%97%E6%95%B0%E6%8D%AE%E5%92%8C%E4%BB%BB%E5%8A%A1%E7%8A%B6%E6%80%81%E8%83%BD%E5%A4%9F%E6%94%AF%E6%8C%81%E6%8E%92%E9%9A%9C%E4%B8%8E%E6%81%A2%E5%A4%8D"
+  },
+  {
+   "id": 249,
+   "topic": "go-for-operations",
+   "heading": "第十六章 · 用一致的工程流程把服务交给团队维护",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/programming/go-for-operations/04-backend-and-service-engineering.md#%E7%AC%AC%E5%8D%81%E5%85%AD%E7%AB%A0--%E7%94%A8%E4%B8%80%E8%87%B4%E7%9A%84%E5%B7%A5%E7%A8%8B%E6%B5%81%E7%A8%8B%E6%8A%8A%E6%9C%8D%E5%8A%A1%E4%BA%A4%E7%BB%99%E5%9B%A2%E9%98%9F%E7%BB%B4%E6%8A%A4"
+  },
+  {
+   "id": 250,
+   "topic": "ai-native-sdlc",
+   "heading": "阶段 6：维护",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/ai-native-sdlc/playbook.md#%E9%98%B6%E6%AE%B5-6%E7%BB%B4%E6%8A%A4"
+  },
+  {
+   "id": 251,
+   "topic": "delivery-governance",
+   "heading": "第 1 章 · 配置、分支与依赖的治理",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/delivery-governance/02-engineering-governance.md#%E7%AC%AC-1-%E7%AB%A0--%E9%85%8D%E7%BD%AE%E5%88%86%E6%94%AF%E4%B8%8E%E4%BE%9D%E8%B5%96%E7%9A%84%E6%B2%BB%E7%90%86"
+  },
+  {
+   "id": 252,
+   "topic": "delivery-governance",
+   "heading": "分支策略选型要比较哪几个变量",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/delivery-governance/02-engineering-governance.md#%E5%88%86%E6%94%AF%E7%AD%96%E7%95%A5%E9%80%89%E5%9E%8B%E8%A6%81%E6%AF%94%E8%BE%83%E5%93%AA%E5%87%A0%E4%B8%AA%E5%8F%98%E9%87%8F"
+  },
+  {
+   "id": 253,
+   "topic": "jenkins",
+   "heading": "第五章：制品是 CI 与 CD 的边界",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/jenkins/delivery-practice.md#%E7%AC%AC%E4%BA%94%E7%AB%A0%E5%88%B6%E5%93%81%E6%98%AF-ci-%E4%B8%8E-cd-%E7%9A%84%E8%BE%B9%E7%95%8C"
+  },
+  {
+   "id": 254,
+   "topic": "gitops",
+   "heading": "第 1 章 · CI 与 GitOps 之间建立不可变制品契约",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/gitops/02-supply-chain-security-and-operations.md#%E7%AC%AC-1-%E7%AB%A0--ci-%E4%B8%8E-gitops-%E4%B9%8B%E9%97%B4%E5%BB%BA%E7%AB%8B%E4%B8%8D%E5%8F%AF%E5%8F%98%E5%88%B6%E5%93%81%E5%A5%91%E7%BA%A6"
+  },
+  {
+   "id": 255,
+   "topic": "gitops",
+   "heading": "第 3 章 · 从代码提交到运行实例建立完整证据链",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/gitops/01-principles-workflow-and-adoption.md#%E7%AC%AC-3-%E7%AB%A0--%E4%BB%8E%E4%BB%A3%E7%A0%81%E6%8F%90%E4%BA%A4%E5%88%B0%E8%BF%90%E8%A1%8C%E5%AE%9E%E4%BE%8B%E5%BB%BA%E7%AB%8B%E5%AE%8C%E6%95%B4%E8%AF%81%E6%8D%AE%E9%93%BE"
+  },
+  {
+   "id": 256,
+   "topic": "jenkins",
+   "heading": "第三章：设计标准化 CI 流水线",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/jenkins/delivery-practice.md#%E7%AC%AC%E4%B8%89%E7%AB%A0%E8%AE%BE%E8%AE%A1%E6%A0%87%E5%87%86%E5%8C%96-ci-%E6%B5%81%E6%B0%B4%E7%BA%BF"
+  },
+  {
+   "id": 257,
+   "topic": "jenkins",
+   "heading": "第一章：从代码事件到流水线触发",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/jenkins/delivery-practice.md#%E7%AC%AC%E4%B8%80%E7%AB%A0%E4%BB%8E%E4%BB%A3%E7%A0%81%E4%BA%8B%E4%BB%B6%E5%88%B0%E6%B5%81%E6%B0%B4%E7%BA%BF%E8%A7%A6%E5%8F%91"
+  },
+  {
+   "id": 258,
+   "topic": "jenkins",
+   "heading": "第四章：把质量门禁纳入流水线",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/jenkins/delivery-practice.md#%E7%AC%AC%E5%9B%9B%E7%AB%A0%E6%8A%8A%E8%B4%A8%E9%87%8F%E9%97%A8%E7%A6%81%E7%BA%B3%E5%85%A5%E6%B5%81%E6%B0%B4%E7%BA%BF"
+  },
+  {
+   "id": 259,
+   "topic": "jenkins",
+   "heading": "第 9 章 · 交付质量与流水线效率",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/jenkins/delivery-practice.md#%E7%AC%AC-9-%E7%AB%A0--%E4%BA%A4%E4%BB%98%E8%B4%A8%E9%87%8F%E4%B8%8E%E6%B5%81%E6%B0%B4%E7%BA%BF%E6%95%88%E7%8E%87"
+  },
+  {
+   "id": 260,
+   "topic": "delivery-governance",
+   "heading": "第 4 章 · 构建与制品治理",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/delivery-governance/02-engineering-governance.md#%E7%AC%AC-4-%E7%AB%A0--%E6%9E%84%E5%BB%BA%E4%B8%8E%E5%88%B6%E5%93%81%E6%B2%BB%E7%90%86"
+  },
+  {
+   "id": 261,
+   "topic": "gitops",
+   "heading": "第 9 章 · 构建输入与制品晋级",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/gitops/02-supply-chain-security-and-operations.md#%E7%AC%AC-9-%E7%AB%A0--%E6%9E%84%E5%BB%BA%E8%BE%93%E5%85%A5%E4%B8%8E%E5%88%B6%E5%93%81%E6%99%8B%E7%BA%A7"
+  },
+  {
+   "id": 262,
+   "topic": "delivery-governance",
+   "heading": "边界与风险：弹性的一致性与成本陷阱",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/delivery-governance/02-engineering-governance.md#%E8%BE%B9%E7%95%8C%E4%B8%8E%E9%A3%8E%E9%99%A9%E5%BC%B9%E6%80%A7%E7%9A%84%E4%B8%80%E8%87%B4%E6%80%A7%E4%B8%8E%E6%88%90%E6%9C%AC%E9%99%B7%E9%98%B1"
+  },
+  {
+   "id": 263,
+   "topic": "jenkins",
+   "heading": "失败结果要区分责任",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/jenkins/delivery-practice.md#%E5%A4%B1%E8%B4%A5%E7%BB%93%E6%9E%9C%E8%A6%81%E5%8C%BA%E5%88%86%E8%B4%A3%E4%BB%BB"
+  },
+  {
+   "id": 264,
+   "topic": "jenkins",
+   "heading": "第二章：建立可复用的流水线工程",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/jenkins/delivery-practice.md#%E7%AC%AC%E4%BA%8C%E7%AB%A0%E5%BB%BA%E7%AB%8B%E5%8F%AF%E5%A4%8D%E7%94%A8%E7%9A%84%E6%B5%81%E6%B0%B4%E7%BA%BF%E5%B7%A5%E7%A8%8B"
+  },
+  {
+   "id": 265,
+   "topic": "delivery-governance",
+   "heading": "第 2 章 · 环境治理与配置决策",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/delivery-governance/02-engineering-governance.md#%E7%AC%AC-2-%E7%AB%A0--%E7%8E%AF%E5%A2%83%E6%B2%BB%E7%90%86%E4%B8%8E%E9%85%8D%E7%BD%AE%E5%86%B3%E7%AD%96"
+  },
+  {
+   "id": 266,
+   "topic": "ansible",
+   "heading": "测试环境如何自动创建、隔离、观察和回收",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/ansible/02-playbooks-operations-and-delivery.md#%E6%B5%8B%E8%AF%95%E7%8E%AF%E5%A2%83%E5%A6%82%E4%BD%95%E8%87%AA%E5%8A%A8%E5%88%9B%E5%BB%BA%E9%9A%94%E7%A6%BB%E8%A7%82%E5%AF%9F%E5%92%8C%E5%9B%9E%E6%94%B6"
+  },
+  {
+   "id": 267,
+   "topic": "delivery-governance",
+   "heading": "定义与问题：运行时配置与环境配置分离",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/delivery-governance/02-engineering-governance.md#%E5%AE%9A%E4%B9%89%E4%B8%8E%E9%97%AE%E9%A2%98%E8%BF%90%E8%A1%8C%E6%97%B6%E9%85%8D%E7%BD%AE%E4%B8%8E%E7%8E%AF%E5%A2%83%E9%85%8D%E7%BD%AE%E5%88%86%E7%A6%BB"
+  },
+  {
+   "id": 268,
+   "topic": "delivery-governance",
+   "heading": "机制与链路：配置如何流到环境",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/delivery-governance/02-engineering-governance.md#%E6%9C%BA%E5%88%B6%E4%B8%8E%E9%93%BE%E8%B7%AF%E9%85%8D%E7%BD%AE%E5%A6%82%E4%BD%95%E6%B5%81%E5%88%B0%E7%8E%AF%E5%A2%83"
+  },
+  {
+   "id": 269,
+   "topic": "jenkins",
+   "heading": "一条 CI 流水线应有哪些阶段",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/jenkins/delivery-practice.md#%E4%B8%80%E6%9D%A1-ci-%E6%B5%81%E6%B0%B4%E7%BA%BF%E5%BA%94%E6%9C%89%E5%93%AA%E4%BA%9B%E9%98%B6%E6%AE%B5"
+  },
+  {
+   "id": 270,
+   "topic": "jenkins",
+   "heading": "第六章：设计可回滚的 CD 流水线",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/jenkins/delivery-practice.md#%E7%AC%AC%E5%85%AD%E7%AB%A0%E8%AE%BE%E8%AE%A1%E5%8F%AF%E5%9B%9E%E6%BB%9A%E7%9A%84-cd-%E6%B5%81%E6%B0%B4%E7%BA%BF"
+  },
+  {
+   "id": 271,
+   "topic": "ai-native-sdlc",
+   "heading": "阶段 5：部署",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/ai-native-sdlc/playbook.md#%E9%98%B6%E6%AE%B5-5%E9%83%A8%E7%BD%B2"
+  },
+  {
+   "id": 272,
+   "topic": "gitops",
+   "heading": "检测、生成、比较、计划、执行和观察六阶段如何排障",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/gitops/01-principles-workflow-and-adoption.md#%E6%A3%80%E6%B5%8B%E7%94%9F%E6%88%90%E6%AF%94%E8%BE%83%E8%AE%A1%E5%88%92%E6%89%A7%E8%A1%8C%E5%92%8C%E8%A7%82%E5%AF%9F%E5%85%AD%E9%98%B6%E6%AE%B5%E5%A6%82%E4%BD%95%E6%8E%92%E9%9A%9C"
+  },
+  {
+   "id": 273,
+   "topic": "jenkins",
+   "heading": "第 10 章 · 发布系统的控制面与用户体验",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/jenkins/delivery-practice.md#%E7%AC%AC-10-%E7%AB%A0--%E5%8F%91%E5%B8%83%E7%B3%BB%E7%BB%9F%E7%9A%84%E6%8E%A7%E5%88%B6%E9%9D%A2%E4%B8%8E%E7%94%A8%E6%88%B7%E4%BD%93%E9%AA%8C"
+  },
+  {
+   "id": 274,
+   "topic": "delivery-governance",
+   "heading": "不可变交付：变更一律经发布通道落地",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/delivery-governance/02-engineering-governance.md#%E4%B8%8D%E5%8F%AF%E5%8F%98%E4%BA%A4%E4%BB%98%E5%8F%98%E6%9B%B4%E4%B8%80%E5%BE%8B%E7%BB%8F%E5%8F%91%E5%B8%83%E9%80%9A%E9%81%93%E8%90%BD%E5%9C%B0"
+  },
+  {
+   "id": 275,
+   "topic": "argo-cd",
+   "heading": "第 3 章 · 用 Phase、Wave 与 Hook 编排发布顺序",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/argo-cd/02-sync-delivery-and-resource-governance.md#%E7%AC%AC-3-%E7%AB%A0--%E7%94%A8-phasewave-%E4%B8%8E-hook-%E7%BC%96%E6%8E%92%E5%8F%91%E5%B8%83%E9%A1%BA%E5%BA%8F"
+  },
+  {
+   "id": 276,
+   "topic": "argo-cd",
+   "heading": "第 4 章 · 蓝绿发布如何验证预览并完成流量切换",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/argo-cd/05-image-automation-and-progressive-delivery.md#%E7%AC%AC-4-%E7%AB%A0--%E8%93%9D%E7%BB%BF%E5%8F%91%E5%B8%83%E5%A6%82%E4%BD%95%E9%AA%8C%E8%AF%81%E9%A2%84%E8%A7%88%E5%B9%B6%E5%AE%8C%E6%88%90%E6%B5%81%E9%87%8F%E5%88%87%E6%8D%A2"
+  },
+  {
+   "id": 277,
+   "topic": "delivery-governance",
+   "heading": "用监控闭环发布质量",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/delivery-governance/02-engineering-governance.md#%E7%94%A8%E7%9B%91%E6%8E%A7%E9%97%AD%E7%8E%AF%E5%8F%91%E5%B8%83%E8%B4%A8%E9%87%8F"
+  },
+  {
+   "id": 278,
+   "topic": "gitops",
+   "heading": "第 7 章 · 发布证据如何连接健康、日志、指标和告警",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/gitops/02-supply-chain-security-and-operations.md#%E7%AC%AC-7-%E7%AB%A0--%E5%8F%91%E5%B8%83%E8%AF%81%E6%8D%AE%E5%A6%82%E4%BD%95%E8%BF%9E%E6%8E%A5%E5%81%A5%E5%BA%B7%E6%97%A5%E5%BF%97%E6%8C%87%E6%A0%87%E5%92%8C%E5%91%8A%E8%AD%A6"
+  },
+  {
+   "id": 279,
+   "topic": "delivery-governance",
+   "heading": "代码回滚与包回滚是两件不同的事",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/delivery-governance/02-engineering-governance.md#%E4%BB%A3%E7%A0%81%E5%9B%9E%E6%BB%9A%E4%B8%8E%E5%8C%85%E5%9B%9E%E6%BB%9A%E6%98%AF%E4%B8%A4%E4%BB%B6%E4%B8%8D%E5%90%8C%E7%9A%84%E4%BA%8B"
+  },
+  {
+   "id": 280,
+   "topic": "gitops",
+   "heading": "第 6 章 · 漂移、回滚、紧急变更和灾备如何闭环",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/gitops/01-principles-workflow-and-adoption.md#%E7%AC%AC-6-%E7%AB%A0--%E6%BC%82%E7%A7%BB%E5%9B%9E%E6%BB%9A%E7%B4%A7%E6%80%A5%E5%8F%98%E6%9B%B4%E5%92%8C%E7%81%BE%E5%A4%87%E5%A6%82%E4%BD%95%E9%97%AD%E7%8E%AF"
+  },
+  {
+   "id": 281,
+   "topic": "architecture",
+   "heading": "第 9 章 · 迁移、重平衡与运行闭环",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/architecture/03-data-and-distributed-systems.md#%E7%AC%AC-9-%E7%AB%A0--%E8%BF%81%E7%A7%BB%E9%87%8D%E5%B9%B3%E8%A1%A1%E4%B8%8E%E8%BF%90%E8%A1%8C%E9%97%AD%E7%8E%AF"
+  },
+  {
+   "id": 282,
+   "topic": "gitops",
+   "heading": "第 3 章 · Harbor 如何成为可运营的制品控制面",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/gitops/02-supply-chain-security-and-operations.md#%E7%AC%AC-3-%E7%AB%A0--harbor-%E5%A6%82%E4%BD%95%E6%88%90%E4%B8%BA%E5%8F%AF%E8%BF%90%E8%90%A5%E7%9A%84%E5%88%B6%E5%93%81%E6%8E%A7%E5%88%B6%E9%9D%A2"
+  },
+  {
+   "id": 283,
+   "topic": "gitops",
+   "heading": "如何从生产 Pod 逆向验证制品证明的故障实验与恢复",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/gitops/02-supply-chain-security-and-operations.md#%E5%A6%82%E4%BD%95%E4%BB%8E%E7%94%9F%E4%BA%A7-pod-%E9%80%86%E5%90%91%E9%AA%8C%E8%AF%81%E5%88%B6%E5%93%81%E8%AF%81%E6%98%8E%E7%9A%84%E6%95%85%E9%9A%9C%E5%AE%9E%E9%AA%8C%E4%B8%8E%E6%81%A2%E5%A4%8D"
+  },
+  {
+   "id": 284,
+   "topic": "gitops",
+   "heading": "第 4 章 · 供应链证据如何进入策略门禁",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/gitops/02-supply-chain-security-and-operations.md#%E7%AC%AC-4-%E7%AB%A0--%E4%BE%9B%E5%BA%94%E9%93%BE%E8%AF%81%E6%8D%AE%E5%A6%82%E4%BD%95%E8%BF%9B%E5%85%A5%E7%AD%96%E7%95%A5%E9%97%A8%E7%A6%81"
+  },
+  {
+   "id": 285,
+   "topic": "python-for-operations",
+   "heading": "代码风格不该靠争论，怎样交给工具自动检查？",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/programming/python-for-operations/03-engineering-quality-and-runtime.md#%E4%BB%A3%E7%A0%81%E9%A3%8E%E6%A0%BC%E4%B8%8D%E8%AF%A5%E9%9D%A0%E4%BA%89%E8%AE%BA%E6%80%8E%E6%A0%B7%E4%BA%A4%E7%BB%99%E5%B7%A5%E5%85%B7%E8%87%AA%E5%8A%A8%E6%A3%80%E6%9F%A5"
+  },
+  {
+   "id": 286,
+   "topic": "jenkins",
+   "heading": "SonarQube 在流水线中承担什么职责",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/jenkins/delivery-practice.md#sonarqube-%E5%9C%A8%E6%B5%81%E6%B0%B4%E7%BA%BF%E4%B8%AD%E6%89%BF%E6%8B%85%E4%BB%80%E4%B9%88%E8%81%8C%E8%B4%A3"
+  },
+  {
+   "id": 287,
+   "topic": "delivery-governance",
+   "heading": "内建质量：从下游检测转向上游预防",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/delivery-governance/02-engineering-governance.md#%E5%86%85%E5%BB%BA%E8%B4%A8%E9%87%8F%E4%BB%8E%E4%B8%8B%E6%B8%B8%E6%A3%80%E6%B5%8B%E8%BD%AC%E5%90%91%E4%B8%8A%E6%B8%B8%E9%A2%84%E9%98%B2"
+  },
+  {
+   "id": 288,
+   "topic": "delivery-governance",
+   "heading": "机制与链路：测试分层与反馈速度",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/delivery-governance/02-engineering-governance.md#%E6%9C%BA%E5%88%B6%E4%B8%8E%E9%93%BE%E8%B7%AF%E6%B5%8B%E8%AF%95%E5%88%86%E5%B1%82%E4%B8%8E%E5%8F%8D%E9%A6%88%E9%80%9F%E5%BA%A6"
+  },
+  {
+   "id": 289,
+   "topic": "delivery-governance",
+   "heading": "自动化测试：先投哪里、能覆盖什么",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/delivery-governance/02-engineering-governance.md#%E8%87%AA%E5%8A%A8%E5%8C%96%E6%B5%8B%E8%AF%95%E5%85%88%E6%8A%95%E5%93%AA%E9%87%8C%E8%83%BD%E8%A6%86%E7%9B%96%E4%BB%80%E4%B9%88"
+  },
+  {
+   "id": 290,
+   "topic": "python-for-operations",
+   "heading": "不连接真实服务器和数据库，测试还能怎样写？",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/programming/python-for-operations/03-engineering-quality-and-runtime.md#%E4%B8%8D%E8%BF%9E%E6%8E%A5%E7%9C%9F%E5%AE%9E%E6%9C%8D%E5%8A%A1%E5%99%A8%E5%92%8C%E6%95%B0%E6%8D%AE%E5%BA%93%E6%B5%8B%E8%AF%95%E8%BF%98%E8%83%BD%E6%80%8E%E6%A0%B7%E5%86%99"
+  },
+  {
+   "id": 291,
+   "topic": "elk",
+   "heading": "22.4 处理敏感字段、原始日志、隔离数据和审计证据",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/observability/elk/04-production-operations-and-troubleshooting.md#224-%E5%A4%84%E7%90%86%E6%95%8F%E6%84%9F%E5%AD%97%E6%AE%B5%E5%8E%9F%E5%A7%8B%E6%97%A5%E5%BF%97%E9%9A%94%E7%A6%BB%E6%95%B0%E6%8D%AE%E5%92%8C%E5%AE%A1%E8%AE%A1%E8%AF%81%E6%8D%AE"
+  },
+  {
+   "id": 292,
+   "topic": "otel",
+   "heading": "21.1 限制采集面与敏感字段",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/observability/otel/03-production-and-troubleshooting.md#211-%E9%99%90%E5%88%B6%E9%87%87%E9%9B%86%E9%9D%A2%E4%B8%8E%E6%95%8F%E6%84%9F%E5%AD%97%E6%AE%B5"
+  },
+  {
+   "id": 293,
+   "topic": "delivery-governance",
+   "heading": "用户视角如何转化为技术指标",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/delivery-governance/04-capacity-and-stability.md#%E7%94%A8%E6%88%B7%E8%A7%86%E8%A7%92%E5%A6%82%E4%BD%95%E8%BD%AC%E5%8C%96%E4%B8%BA%E6%8A%80%E6%9C%AF%E6%8C%87%E6%A0%87"
+  },
+  {
+   "id": 294,
+   "topic": "gitops",
+   "heading": "第 8 章 · DevOps 价值流与组织协作",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/gitops/01-principles-workflow-and-adoption.md#%E7%AC%AC-8-%E7%AB%A0--devops-%E4%BB%B7%E5%80%BC%E6%B5%81%E4%B8%8E%E7%BB%84%E7%BB%87%E5%8D%8F%E4%BD%9C"
+  },
+  {
+   "id": 295,
+   "topic": "gitops",
+   "heading": "DORA 指标和 PDCA 如何形成持续改进闭环",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/gitops/01-principles-workflow-and-adoption.md#dora-%E6%8C%87%E6%A0%87%E5%92%8C-pdca-%E5%A6%82%E4%BD%95%E5%BD%A2%E6%88%90%E6%8C%81%E7%BB%AD%E6%94%B9%E8%BF%9B%E9%97%AD%E7%8E%AF"
+  },
+  {
+   "id": 296,
+   "topic": "delivery-governance",
+   "heading": "正向度量：指标为什么会失真",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/delivery-governance/03-metrics-platform-and-organization.md#%E6%AD%A3%E5%90%91%E5%BA%A6%E9%87%8F%E6%8C%87%E6%A0%87%E4%B8%BA%E4%BB%80%E4%B9%88%E4%BC%9A%E5%A4%B1%E7%9C%9F"
+  },
+  {
+   "id": 297,
+   "topic": "delivery-governance",
+   "heading": "度量体系的分层：结果指标、过程指标与反指标",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/delivery-governance/03-metrics-platform-and-organization.md#%E5%BA%A6%E9%87%8F%E4%BD%93%E7%B3%BB%E7%9A%84%E5%88%86%E5%B1%82%E7%BB%93%E6%9E%9C%E6%8C%87%E6%A0%87%E8%BF%87%E7%A8%8B%E6%8C%87%E6%A0%87%E4%B8%8E%E5%8F%8D%E6%8C%87%E6%A0%87"
+  },
+  {
+   "id": 298,
+   "topic": "delivery-governance",
+   "heading": "组织级度量平台的组成与数据链路",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/delivery-governance/03-metrics-platform-and-organization.md#%E7%BB%84%E7%BB%87%E7%BA%A7%E5%BA%A6%E9%87%8F%E5%B9%B3%E5%8F%B0%E7%9A%84%E7%BB%84%E6%88%90%E4%B8%8E%E6%95%B0%E6%8D%AE%E9%93%BE%E8%B7%AF"
+  },
+  {
+   "id": 299,
+   "topic": "jenkins",
+   "heading": "部署、发布、灰度和回滚分别承担什么责任",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/jenkins/delivery-practice.md#%E9%83%A8%E7%BD%B2%E5%8F%91%E5%B8%83%E7%81%B0%E5%BA%A6%E5%92%8C%E5%9B%9E%E6%BB%9A%E5%88%86%E5%88%AB%E6%89%BF%E6%8B%85%E4%BB%80%E4%B9%88%E8%B4%A3%E4%BB%BB"
+  },
+  {
+   "id": 300,
+   "topic": "jenkins",
+   "heading": "脚本安全评审问题",
+   "url": "https://github.com/luozijian1990/ops-roadmap/blob/main/topics/delivery/jenkins/delivery-practice.md#%E8%84%9A%E6%9C%AC%E5%AE%89%E5%85%A8%E8%AF%84%E5%AE%A1%E9%97%AE%E9%A2%98"
+  }
+ ],
  "rules": [
   "本人明确没有在这一维度使用 AI。团队使用情况未知或本人参与程度不清时，记为未评估。",
   "本人能用原始资料核对模型解释，指出适用范围。",
@@ -10147,7 +14675,7 @@ td button span{white-space:normal;-webkit-line-clamp:4}
 }</script>
 <script>
 const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s))
-const {pages,rules}=JSON.parse($('#model').textContent)
+const {pages,rules,notes}=JSON.parse($('#model').textContent)
 const slugs=Object.keys(pages)
 const groups=[...new Set(slugs.map(key=>pages[key].category))]
 let current,page,model,symbols,titles
@@ -10574,6 +15102,29 @@ function openDetail(){
  d.scrollTop=0
  d.querySelector('button').focus()
 }
+function reading(card,track,index){
+ if(!card.notes||(!index&&track!=='org'))return ''
+ const key=track==='org'?'O'+(index+1):grade(track,index)
+ const exact=card.notes[key]
+ const list=exact||(track==='pro'?card.notes.L:null)
+ if(!list)return ''
+ const items=list.map(ref=>{
+  const note=notes[ref]
+  const category=note.topic==='llm-aiops'||note.topic==='ai-native-sdlc'?'AI 工程':'专业技术'
+  const path=note.url.split('/main/')[1].split('#')[0]
+  const fragment='#:~:text='+encodeURIComponent(note.heading).replaceAll('-','%2D')
+  const raw='https://raw.githubusercontent.com/luozijian1990/ops-roadmap/refs/heads/main/'+path+fragment
+  const attrs='target="_blank" rel="noopener noreferrer"'
+  return `<a class="chapter" href="${escapeText(note.url)}" ${attrs}>
+   <small>${category} · ${escapeText(note.topic)}</small>
+   <span>${escapeText(note.heading)}</span>
+   <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 14 20 4M10 5H5v14h14v-5"/></svg></a>
+   <div class="fallback">
+   <a href="${escapeText(raw)}" ${attrs}>GitHub 原文</a>
+   </div>`
+ })
+ return `<section class="reading"><div class="row"><h3>${exact?'关联学习笔记':'维度参考'}</h3><small>GitHub · 新标签页</small></div>${items.join('')}</section>`
+}
 function detail(id){
  $('#find').close()
  const [r,k,col]=id.split(':'), i=+r,j=+col,m=model[i]
@@ -10588,6 +15139,7 @@ function detail(id){
 
  $('#detail').innerHTML=dialogHead(escapeText(m.name))+`<article data-kind="${k}"><h3>${modes[k]} · ${level(k,j)}</h3><p class="maintext">${escapeText(m[k][j])}</p>${inherited}${relation}
  ${k==='ai'?'<h3>等级判定</h3><p>'+escapeText(rules[j])+'</p>':''}
+ ${reading(m,k,j)}
  ${[j-1,j+1].filter(t=>m[k][t]).map(t=>`<button data-cell="${i}:${k}:${t}">${t<j?'上一阶段':'下一阶段'} · ${grade(k,t)}${icon('arrow')}</button><p>${escapeText(m[k][t])}</p>`).join('')}</article>
  <button data-compare="${i}">对照该维度的各项等级 ${icon('arrow')}</button>`
  openDetail()

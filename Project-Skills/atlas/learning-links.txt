@@ -1,0 +1,514 @@
+# 模型标识与 maps.txt 一致；仅使用 ops-roadmap/topics 下已发布的 Markdown。
+# 维度 | L 专业、A AI、O 组织（带数字）；单独 L 为 L1–L4 维度参考 | 相对路径 | 原文标题
+[cluster]
+集群架构 | L1 | cloud-native/kubernetes/01-architecture-and-control-plane.md | Kubernetes 的控制面和节点组件如何协同
+集群架构 | L2,O2 | cloud-native/kubernetes/03-production-and-migration.md | 高可用集群如何构建和声明式管理
+集群架构 | L4,O5 | architecture/04-reliability-and-disaster-recovery.md | 第 6 章 · 异地多中心与多活模式
+集群架构 | A3,A4 | aiops/llm-aiops/04-diagnosis-and-rca.md | 第四阶段：拓扑、代码与因果推理
+节点生命周期 | L1,L2,O2,A2,A3 | cloud-native/kubernetes/07-version-evolution-and-upgrade.md | drain 和 PDB 如何决定维护能否继续
+节点生命周期 | L2 | cloud-native/kubernetes/07-version-evolution-and-upgrade.md | 插件、节点与备份如何形成升级准入条件
+节点生命周期 | L3 | cloud-native/kubernetes/07-version-evolution-and-upgrade.md | 升级失败如何选择重试、修复或恢复
+节点生命周期 | L4,O3,O4 | cloud-native/kubernetes/07-version-evolution-and-upgrade.md | kubeadm 升级如何分控制面和工作节点执行
+节点生命周期 | L4,O3,O4 | cloud-native/kubernetes/07-version-evolution-and-upgrade.md | 如何证明集群和业务都完成了升级
+节点生命周期 | A5 | aiops/llm-aiops/01-foundations-evaluation-trust.md | 离线回放、影子评估、灰度和回滚
+etcd 治理 | L1 | cloud-native/etcd/01-architecture-and-internals.md | 第5章 Raft 共识算法
+etcd 治理 | L2,O2 | cloud-native/etcd/02-production-practices.md | 13.5.3 定时数据备份
+etcd 治理 | L2,O2,A2 | cloud-native/kubernetes/01-architecture-and-control-plane.md | 快照备份
+etcd 治理 | L3,A3,O4 | cloud-native/etcd/02-production-practices.md | 15.4 磁盘 I/O 问题
+etcd 治理 | L3,A3,A4 | cloud-native/etcd/02-production-practices.md | 18.5 网络与磁盘 IO
+etcd 治理 | L4,O3,O5 | cloud-native/etcd/02-production-practices.md | 24.5 备份与还原
+etcd 治理 | A1 | cloud-native/kubernetes/01-architecture-and-control-plane.md | Raft 如何处理选举 日志复制和一致性
+etcd 治理 | A4,A3 | aiops/llm-aiops/04-diagnosis-and-rca.md | RCA 的最低证据标准
+etcd 治理 | A5 | aiops/llm-aiops/01-foundations-evaluation-trust.md | 离线回放、影子评估、灰度和回滚
+集群网络 | L1 | cloud-native/kubernetes/02-scheduling-and-workloads.md | Service Endpoint 和 EndpointSlice 如何表达后端集合
+集群网络 | L2,O2 | cloud-native/kubernetes-networking/01-network-foundations.md | 5.2 Pod 数据包转发路径
+集群网络 | L3,A3 | cloud-native/kubernetes-networking/04-calico-foundations.md | 36.3 MTU 配置
+集群网络 | L3 | cloud-native/kubernetes-networking/07-multus-and-ipam.md | 54.5 同节点 vs 跨节点
+集群网络 | L4,O4 | cloud-native/kubernetes-networking/07-multus-and-ipam.md | 60.9 IPAM 选型建议
+集群网络 | A3,A4 | aiops/llm-aiops/04-diagnosis-and-rca.md | NetAssistant 的对话式网络诊断
+调度与隔离 | L1 | cloud-native/kubernetes/06-application-runtime-readiness-lab.md | Requests 如何参与调度，Limits 如何影响运行时
+调度与隔离 | L2 | cloud-native/kubernetes/02-scheduling-and-workloads.md | nodeSelector 和 NodeAffinity
+调度与隔离 | L2 | cloud-native/kubernetes/02-scheduling-and-workloads.md | Taints 和 Tolerations
+调度与隔离 | L3,A3 | cloud-native/kubernetes/02-scheduling-and-workloads.md | 调度约束和优先级策略如何影响 Pod 落点
+调度与隔离 | L4,O3 | cloud-native/kubernetes/06-application-runtime-readiness-lab.md | 多副本、Topology Spread 和 PDB 如何应对计划中断
+调度与隔离 | A2 | cloud-native/kubernetes/03-production-and-migration.md | 节点资源管理如何处理 Capacity Allocatable 和驱逐
+集群安全 | L1 | cloud-native/kubernetes/01-architecture-and-control-plane.md | RBAC ABAC 和角色规划如何决定授权边界
+集群安全 | L2,L3,A2 | cloud-native/kubernetes/06-application-runtime-readiness-lab.md | ServiceAccount 和 RBAC 如何验证最小权限
+集群安全 | L4,O2,O4 | cloud-native/kubernetes/05-production-best-practices.md | RBAC 如何按实际操作收敛权限
+集群安全 | O3 | cloud-native/kubernetes/07-version-evolution-and-upgrade.md | 证书续期如何区分叶子证书、kubelet 和 CA
+故障自愈 | L1 | cloud-native/kubernetes/02-scheduling-and-workloads.md | 节点注册 心跳和 Pod 状态分别回答什么
+故障自愈 | L2,L3 | cloud-native/kubernetes/03-production-and-migration.md | 节点异常检测和 node-problem-detector 如何工作
+故障自愈 | A3 | aiops/llm-aiops/04-diagnosis-and-rca.md | 检查是否存在可用的诊断证据
+故障自愈 | A5 | aiops/llm-aiops/05-remediation-and-autonomy.md | 先用历史回放和 Game Day 验证闭环
+多集群管理 | L1 | cloud-native/kubernetes/04-istio-multicluster-and-security.md | 集群联邦模型和控制面架构如何设计
+多集群管理 | L2,L3 | cloud-native/kubernetes/04-istio-multicluster-and-security.md | Clusternet 如何管理多集群应用分发
+多集群管理 | L4,O4 | cloud-native/kubernetes/04-istio-multicluster-and-security.md | Istio 多集群部署如何处理跨地域流量
+多集群管理 | L4,O4 | delivery/gitops/01-principles-workflow-and-adoption.md | 多集群和多区域发布如何限制一次变更的故障半径
+节点生命周期 | A4 | aiops/llm-aiops/04-diagnosis-and-rca.md | 数据库、网络和集群工具
+故障自愈 | A4 | aiops/llm-aiops/05-remediation-and-autonomy.md | 选择最小自动化范围并写清退出条件
+集群安全 | A4 | aiops/llm-aiops/06-infrastructure-and-ai-platform.md | 最小权限分层
+
+[workloads]
+工作负载 | L1 | cloud-native/kubernetes/06-application-runtime-readiness-lab.md | Deployment、StatefulSet 和 DaemonSet 如何做场景决策
+工作负载 | L2,L3,L4,O3 | cloud-native/kubernetes/06-application-runtime-readiness-lab.md | Deployment 滚动更新如何受 Surge、Unavailable 和探针影响
+配置管理 | L1,L2,L3 | cloud-native/kubernetes/06-application-runtime-readiness-lab.md | 环境变量和卷挂载为什么具有不同更新语义
+配置管理 | L4,O3 | cloud-native/kubernetes/06-application-runtime-readiness-lab.md | 不可变 ConfigMap/Secret 与版本化名称如何控制发布
+配置管理 | O5 | cloud-native/kubernetes/06-application-runtime-readiness-lab.md | Secret 的最小暴露和轮换如何在应用侧验证
+健康检查 | L1,L2 | cloud-native/kubernetes/02-scheduling-and-workloads.md | 三类探针的职责
+健康检查 | L3,L4,O3 | cloud-native/kubernetes/06-application-runtime-readiness-lab.md | 第 7 章 · 探针、终止和中断预算如何保护可用性
+弹性伸缩 | L1,L2 | cloud-native/kubernetes/06-application-runtime-readiness-lab.md | Metrics Server 和 HPA v2 如何计算期望副本
+弹性伸缩 | L3,L4,O4 | cloud-native/kubernetes/06-application-runtime-readiness-lab.md | Stabilization Window 和 Scaling Policy 如何抑制抖动
+流量治理 | L1,L2 | cloud-native/kubernetes/06-application-runtime-readiness-lab.md | Service 和 EndpointSlice 如何把 Selector 变成后端集合
+流量治理 | L3,L4,O3 | cloud-native/kubernetes/06-application-runtime-readiness-lab.md | SIGTERM、preStop 和 Grace Period 如何实现优雅终止
+流量治理 | O4 | cloud-native/kubernetes/04-istio-multicluster-and-security.md | 超时 重试 故障注入 镜像和断路器如何治理流量
+有状态应用 | L1 | cloud-native/kubernetes/02-scheduling-and-workloads.md | StatefulSet 如何维持稳定身份
+有状态应用 | L2,L3,O3 | cloud-native/kubernetes/06-application-runtime-readiness-lab.md | PVC Pending、挂载失败和数据保留如何验证
+有状态应用 | L4 | cloud-native/kubernetes/02-scheduling-and-workloads.md | 调度 网络 存储的联动
+
+[platform]
+标准模板 | L1,L4 | delivery/gitops/01-principles-workflow-and-adoption.md | 平台黄金路径怎样提供自助而不隐藏风险
+平台 API | L1,L2,L4 | programming/go-for-operations/04-backend-and-service-engineering.md | 第十四章 · 在 API 边界完成校验、身份与错误表达
+权限治理 | L2,L3,L4 | programming/go-for-operations/04-backend-and-service-engineering.md | 角色、数据范围和高风险审批怎样分层，而不是只隐藏按钮？
+权限治理 | O4 | delivery/gitops/01-principles-workflow-and-adoption.md | 开发、平台、安全和 SRE 如何落实责任与权限
+开发者体验 | L2,L3,L4,O4 | delivery/delivery-governance/03-metrics-platform-and-organization.md | 平台化收益的四个可度量信号
+自助服务 | L1,L2,L4,O3 | delivery/gitops/01-principles-workflow-and-adoption.md | 平台黄金路径怎样提供自助而不隐藏风险
+
+[iac]
+资源建模 | L1,L2 | cloud-native/terraform/guide.md | 第 5 章 · 查看依赖关系、输出值与资源状态
+资源建模 | L3,O3 | cloud-native/terraform/guide.md | 第 6 章 · 将已有基础设施纳入 Terraform 管理
+资源建模 | L4 | cloud-native/terraform/guide.md | 第 8 章 · 重构资源配置并维护状态绑定
+资源建模 | A2,A3,A4 | aiops/llm-aiops/06-infrastructure-and-ai-platform.md | IaC 生成任务
+资源建模 | A5 | aiops/llm-aiops/06-infrastructure-and-ai-platform.md | 第一步：IaC 生成评测
+模块复用 | L2,L3 | cloud-native/terraform/guide.md | 如何从模块清单追踪来源与版本并支持依赖审计
+模块复用 | A3,A4 | aiops/llm-aiops/06-infrastructure-and-ai-platform.md | IaC 生成安全检查
+状态管理 | L1 | aiops/llm-aiops/06-infrastructure-and-ai-platform.md | State 的作用
+状态管理 | L2,L3,L4,O3,O5 | cloud-native/terraform/guide.md | 第 9 章 · 恢复状态备份并处理异常锁
+状态管理 | A3 | aiops/llm-aiops/06-infrastructure-and-ai-platform.md | State 锁丢失与双写
+状态管理 | A4 | aiops/llm-aiops/06-infrastructure-and-ai-platform.md | State 恢复与资源导入
+变更审查 | L1,L2 | cloud-native/terraform/guide.md | 第 2 章 · 从变更预览到基础设施创建与销毁
+变更审查 | L3,L4,O3 | cloud-native/terraform/guide.md | 将批准对象固定为一份制品
+变更审查 | A2,A3,A4 | aiops/llm-aiops/06-infrastructure-and-ai-platform.md | Plan 审查
+漂移检测 | L1,L2,L3 | cloud-native/terraform/guide.md | 同一次标签漂移对应两种计划
+漂移检测 | L4,O3 | delivery/gitops/01-principles-workflow-and-adoption.md | 对漂移先分类再决定动作
+策略治理 | A3,A4 | aiops/llm-aiops/06-infrastructure-and-ai-platform.md | IaC 生成安全检查
+策略治理 | A3,A4 | aiops/llm-aiops/06-infrastructure-and-ai-platform.md | LLM 不是最终验证器
+
+[gitops]
+质量门禁 | L3,L4,A3 | delivery/gitops/02-supply-chain-security-and-operations.md | 为指标门禁建立数据质量检查
+配置管理 | L1,L2,O2 | delivery/gitops/01-principles-workflow-and-adoption.md | 第 4 章 · 仓库、目录和环境如何建模
+配置管理 | L3 | delivery/argo-cd/01-foundations-architecture-and-applications.md | 第 5 章 · 从不同来源生成 Kubernetes Manifest
+配置管理 | L4,O3 | delivery/gitops/01-principles-workflow-and-adoption.md | 不可变制品如何在开发、预生产和生产之间晋级
+状态同步 | L1,L2,L3 | delivery/argo-cd/02-sync-delivery-and-resource-governance.md | 第 1 章 · 从 Reconcile 理解状态比较与健康判断
+状态同步 | L4,O3,O4 | delivery/argo-cd/02-sync-delivery-and-resource-governance.md | 第 2 章 · 建立可控的自动同步策略
+渐进发布 | L1,L2 | delivery/argo-cd/05-image-automation-and-progressive-delivery.md | 第 5 章 · 金丝雀发布如何逐步增加风险暴露
+渐进发布 | L3,L4,O3 | delivery/argo-cd/05-image-automation-and-progressive-delivery.md | 如何验证路由对象更新已经被代理真实应用
+质量门禁 | L1,L2,L4,O3 | delivery/argo-cd/05-image-automation-and-progressive-delivery.md | PrePromotion 和 PostPromotion 应分别验证什么
+回退恢复 | L1,L2,L3 | delivery/gitops/01-principles-workflow-and-adoption.md | Git Revert、应用回退和数据恢复如何选择
+回退恢复 | L4,O3,O5 | delivery/argo-cd/05-image-automation-and-progressive-delivery.md | 回滚显示成功但业务未恢复时如何处理副作用
+回退恢复 | A3,A4 | aiops/llm-aiops/05-remediation-and-autonomy.md | 回滚前置条件
+环境晋级 | L1,L2,L4,O3 | delivery/gitops/01-principles-workflow-and-adoption.md | 第 5 章 · 环境晋级、预览环境和多集群如何协作
+环境晋级 | L3 | delivery/gitops/01-principles-workflow-and-adoption.md | 环境差异如何通过策略阻止复制和隐式漂移
+
+[IaaS统一管控能力]
+执行任务类型 | L4 | delivery/ansible/02-playbooks-operations-and-delivery.md | 第六章 · 控制复杂任务的执行 安全与故障行为
+执行任务类型 | A3,A4 | aiops/llm-aiops/05-remediation-and-autonomy.md | 幂等检查
+
+[原子平台能力]
+容器管理 | L1,L2,L3 | cloud-native/kubernetes/02-scheduling-and-workloads.md | Deployment 到 Pod 的协同链路
+作业功能 | L3,L4 | delivery/gitops/02-supply-chain-security-and-operations.md | 重试、并发和取消如何保持外部写入幂等
+作业功能 | A4 | aiops/llm-aiops/05-remediation-and-autonomy.md | 第二阶段：把 Runbook 转成可执行工作流
+
+[运维场景能力]
+自动化运维能力 | L2,L4 | delivery/ansible/02-playbooks-operations-and-delivery.md | 第四章 · 编写具备控制逻辑的 Playbook
+自动化运维能力 | A3,A4 | aiops/llm-aiops/05-remediation-and-autonomy.md | 第二阶段：把 Runbook 转成可执行工作流
+
+[telemetry]
+指标 | L1 | observability/prometheus/guide.md | 2.2 指标类型
+指标 | L2,L3 | observability/otel/02-collector-and-signal-integration.md | 第 12 章：OTel Metrics 与 Prometheus / VictoriaMetrics
+日志 | L1,L2 | observability/elk/02-pipeline-and-reliability.md | 8.3 用 JSON、Dissect 和 Grok 解析日志
+日志 | L3 | observability/elk/04-production-operations-and-troubleshooting.md | 20.1 用分段证据定位采集、Kafka、Logstash 和后端瓶颈
+日志 | L4,O4 | observability/otel/03-production-and-troubleshooting.md | 第 19 章：队列、重试、持久化与背压
+日志 | A2,A4 | aiops/llm-aiops/03-observability-and-signals.md | 第二阶段：学习日志结构化
+分布式追踪 | L1 | observability/otel/01-foundations-and-instrumentation.md | 第 2 章：Trace、Span 与错误的表达
+分布式追踪 | L2,L3,O3 | observability/otel/01-foundations-and-instrumentation.md | 第 3 章：上下文传播与断链排查
+分布式追踪 | L4,O4 | observability/otel/02-collector-and-signal-integration.md | 第 14 章：采样策略——比例、错误与慢请求
+性能剖析 | L1,L2,L3 | systems/ebpf/01-ebpf-learning-notes.md | 第 7 章 · 应用性能与运行时排查
+信号关联 | L1,L2 | observability/otel/02-collector-and-signal-integration.md | 第 13 章：日志接入与 Trace 关联
+信号关联 | L3 | observability/otel/03-production-and-troubleshooting.md | 第 23 章：综合实战——错误接口到可追溯证据
+信号关联 | L4,O3 | observability/otel/02-collector-and-signal-integration.md | 13.5 在 Grafana 中从指标走到日志与 Trace
+信号关联 | A3,A4 | aiops/llm-aiops/03-observability-and-signals.md | 多信号融合先对齐再推理
+存储与成本 | L1,L2,L4 | observability/otel/03-production-and-troubleshooting.md | 第 21 章：安全、成本与数据治理
+存储与成本 | L3,O3 | observability/elk/03-search-storage-and-visualization.md | 14.4 判断策略卡住、迟到日志与实际保留时间
+存储与成本 | A4 | aiops/llm-aiops/03-observability-and-signals.md | 先做遥测质量和成本基线
+
+[alerts]
+规则设计 | L1,L2,O2 | observability/kube-prometheus/guide.md | 7.2 告警规则 vs 记录规则
+规则设计 | L3 | observability/prometheus/guide.md | 3.4.2 告警规则 (Alerting Rules)
+规则设计 | A2 | aiops/llm-aiops/03-observability-and-signals.md | MonitorAssistant：从自然语言到监控配置
+规则设计 | A4,A5 | aiops/llm-aiops/03-observability-and-signals.md | 规则生成闭环
+降噪 | L1,L3,A3,A4 | aiops/llm-aiops/03-observability-and-signals.md | 告警降噪与分组
+事件聚合 | L1,L4,A2,A4 | aiops/llm-aiops/02-ops-knowledge-and-collaboration.md | 告警聚合解决什么问题
+事件聚合 | L1,L4,A2,A4 | aiops/llm-aiops/02-ops-knowledge-and-collaboration.md | 告警聚合的边界
+通知路由 | L1,L2 | observability/kube-prometheus/guide.md | 第四章:Alertmanager CRD 详解
+效果度量 | L1,L3 | aiops/llm-aiops/03-observability-and-signals.md | 点级与事件级评价
+
+[指标采集]
+覆盖度 | L1,L2,L4 | observability/prometheus/guide.md | 3.3.4 服务发现配置
+采集方法 | L2,L3 | observability/otel/02-collector-and-signal-integration.md | 第 10 章：Collector 的组件与管道
+准确性 | A3,A4 | aiops/llm-aiops/03-observability-and-signals.md | 遥测质量基线
+及时性 | L3,L4 | observability/otel/03-production-and-troubleshooting.md | 第 19 章：队列、重试、持久化与背压
+
+[监控数据处理]
+ETL 功能 | L1,L2 | observability/otel/02-collector-and-signal-integration.md | 第 11 章：数据处理、过滤与转换
+ETL 功能 | L3,L4 | observability/elk/02-pipeline-and-reliability.md | 第 8 章 · 从采集事件到可维护的加工管道
+ETL 功能 | A4 | aiops/llm-aiops/03-observability-and-signals.md | 第二阶段：学习日志结构化
+处理能力 | L2,L3,L4,O4 | observability/otel/03-production-and-troubleshooting.md | 第 19 章：队列、重试、持久化与背压
+存储能力 | L1,L2,L4 | observability/elk/03-search-storage-and-visualization.md | 第 14 章 · 模板、别名与生命周期治理
+存储能力 | L3 | observability/elk/03-search-storage-and-visualization.md | 14.4 判断策略卡住、迟到日志与实际保留时间
+
+[监控可视化及通知]
+通知方式 | L1,L2 | observability/kube-prometheus/guide.md | 第四章:Alertmanager CRD 详解
+预处理手段 | A4 | aiops/llm-aiops/05-remediation-and-autonomy.md | 第二阶段：把 Runbook 转成可执行工作流
+
+[异常识别]
+识别方法 | L1,L3,L4 | aiops/llm-aiops/03-observability-and-signals.md | 第四阶段：理解时间序列与告警
+识别方法 | A3,A4 | aiops/llm-aiops/03-observability-and-signals.md | LLM 时间序列异常检测
+收敛策略 | L2,L3,L4,A3 | aiops/llm-aiops/03-observability-and-signals.md | 告警降噪与分组
+有效性 | L1,L2,L4,A4 | aiops/llm-aiops/03-observability-and-signals.md | 异常检测指标
+
+[事件发现]
+事件分类分级 | A3,A4 | aiops/llm-aiops/03-observability-and-signals.md | 点级与事件级评价
+
+[事件管理]
+事件处理机制 | L1,L2,L3 | architecture/04-reliability-and-disaster-recovery.md | 值班响应时间线
+事件处理机制 | A3,A4 | aiops/llm-aiops/02-ops-knowledge-and-collaboration.md | 值班交接是状态转移
+事件处理角色与考核 | L1,L2,L4 | architecture/04-reliability-and-disaster-recovery.md | 值班协作需要角色分离
+
+[应用事件管理]
+人员 | L3,L4 | architecture/04-reliability-and-disaster-recovery.md | 场景八：值班人员交接
+人员 | A4 | aiops/llm-aiops/02-ops-knowledge-and-collaboration.md | 值班交接是状态转移
+
+[故障处理]
+日志 | L1,L2 | aiops/llm-aiops/03-observability-and-signals.md | 好日志从代码阶段开始
+日志 | L3 | observability/otel/02-collector-and-signal-integration.md | 13.4 从访问日志定位具体 Trace
+日志 | A3,A4 | aiops/llm-aiops/04-diagnosis-and-rca.md | 日志分析工具
+监控 | L4 | architecture/04-reliability-and-disaster-recovery.md | 告警与探针设计
+监控 | A3 | aiops/llm-aiops/03-observability-and-signals.md | 检查信号能否支撑目标决策
+故障追踪 | L1 | observability/otel/01-foundations-and-instrumentation.md | 第 2 章：Trace、Span 与错误的表达
+故障追踪 | L2,L3 | observability/otel/03-production-and-troubleshooting.md | 23.2 从访问日志定位异常调用
+故障追踪 | L4 | observability/otel/03-production-and-troubleshooting.md | 第 23 章：综合实战——错误接口到可追溯证据
+故障追踪 | A2,A3 | aiops/llm-aiops/04-diagnosis-and-rca.md | RCA 的最低证据标准
+故障追踪 | A4 | aiops/llm-aiops/04-diagnosis-and-rca.md | 第三阶段：工具增强诊断
+故障追踪 | A5 | aiops/llm-aiops/04-diagnosis-and-rca.md | 工具轨迹评测
+故障修复 | L4 | architecture/04-reliability-and-disaster-recovery.md | 第 7 章 · 切换、回切与集群选主
+故障修复 | A2,A3 | aiops/llm-aiops/05-remediation-and-autonomy.md | 恢复后验证
+故障修复 | A4 | aiops/llm-aiops/05-remediation-and-autonomy.md | 第三阶段：审批、验证、回滚与停止
+故障修复 | A5 | aiops/llm-aiops/05-remediation-and-autonomy.md | 先用历史回放和 Game Day 验证闭环
+
+[事件回顾]
+系统可用性影响 | L1,L2 | architecture/04-reliability-and-disaster-recovery.md | 用时间线衡量恢复工程
+知识管理 | L1,L2,L3 | architecture/04-reliability-and-disaster-recovery.md | 事故复盘的证据链
+
+[slo]
+数据质量 | L2,L3,L4 | delivery/gitops/02-supply-chain-security-and-operations.md | 为指标门禁建立数据质量检查
+SLI 定义 | L1,L4 | ai-infrastructure/gpu/08-architecture-design.md | 第 10 章 · 从业务 SLO 到基础设施 SLI
+SLI 定义 | A2,A4 | aiops/llm-aiops/03-observability-and-signals.md | Recording Rule 与 SLI/SLO
+目标制定 | L1,L2,L4,O2 | architecture/04-reliability-and-disaster-recovery.md | SLO 与错误预算分配
+预算消耗 | L1,L2 | architecture/04-reliability-and-disaster-recovery.md | SLO 与错误预算分配
+
+[resilience]
+冗余架构 | L1,L3,L4,O3 | architecture/04-reliability-and-disaster-recovery.md | 第 2 章 · 计算高可用与故障隔离
+冗余架构 | O5 | architecture/04-reliability-and-disaster-recovery.md | 第 6 章 · 异地多中心与多活模式
+故障隔离 | L1,L2,L4 | architecture/04-reliability-and-disaster-recovery.md | 第 2 章 · 计算高可用与故障隔离
+故障隔离 | L3 | architecture/02-performance-and-capacity.md | 第 7 章·超时、重试、降级与熔断
+限流降级 | L1,L2 | architecture/02-performance-and-capacity.md | 第 6 章·限流、排队与异步化
+限流降级 | L3,L4,O3 | architecture/02-performance-and-capacity.md | 第 7 章·超时、重试、降级与熔断
+容灾恢复 | L1 | aiops/llm-aiops/06-infrastructure-and-ai-platform.md | 灾备、RTO 与 RPO
+容灾恢复 | L2 | architecture/04-reliability-and-disaster-recovery.md | 备份策略要覆盖生命周期
+容灾恢复 | L3,L4,O3,O5 | architecture/04-reliability-and-disaster-recovery.md | 第 7 章 · 切换、回切与集群选主
+容灾恢复 | A3 | aiops/llm-aiops/05-remediation-and-autonomy.md | 回滚前置条件
+混沌演练 | L1,L4 | delivery/delivery-governance/02-engineering-governance.md | 破坏性测试与混沌工程的引入时机
+混沌演练 | L2,L3,O3 | architecture/04-reliability-and-disaster-recovery.md | 第 8 章 · 演练、值班响应与高可用验收
+混沌演练 | A4 | aiops/llm-aiops/05-remediation-and-autonomy.md | 先用历史回放和 Game Day 验证闭环
+恢复验收 | L1,L3 | architecture/04-reliability-and-disaster-recovery.md | 数据恢复要验证业务语义
+恢复验收 | L2,L4,O3 | architecture/04-reliability-and-disaster-recovery.md | 高可用验收清单
+恢复验收 | A3,A4 | aiops/llm-aiops/05-remediation-and-autonomy.md | 恢复后验证
+
+[kernel]
+CPU 调度 | L | systems/linux-performance/01-cpu-and-memory.md | 第 1 章 · CPU 性能分析与优化
+内存回收 | L | systems/linux-performance/01-cpu-and-memory.md | 第 2 章 · 内存性能分析与优化
+存储路径 | L | systems/linux-performance/02-io-network-and-methodology.md | 第 3 章 · 文件系统与磁盘 I/O 性能
+网络栈 | L | systems/linux-performance/02-io-network-and-methodology.md | 第 4 章 · 网络性能分析与优化
+eBPF 观测 | L1 | systems/ebpf/01-ebpf-learning-notes.md | 第 1 章 · 运维为什么需要 eBPF
+eBPF 观测 | L2 | systems/ebpf/01-ebpf-learning-notes.md | 第 2 章 · 部署工具链并跑通第一个观测案例
+eBPF 观测 | L3,L4 | systems/ebpf/01-ebpf-learning-notes.md | 第 3 章 · 看懂 eBPF 的运行限制
+性能验证 | L | systems/linux-performance/02-io-network-and-methodology.md | 第 5 章 · 综合实战与方法论
+eBPF 观测 | A4 | delivery/ai-native-sdlc/playbook.md | 区分程序测试与 AI 工作流评估
+
+[可用性管理]
+高可用服务架构 | L1,L2 | architecture/04-reliability-and-disaster-recovery.md | 第 2 章 · 计算高可用与故障隔离
+高可用服务架构 | L3,L4,O3,O5 | architecture/04-reliability-and-disaster-recovery.md | 第 6 章 · 异地多中心与多活模式
+可用性管理 | L1,L2,L4 | architecture/04-reliability-and-disaster-recovery.md | SLO 与错误预算分配
+可用性组织 | L4 | architecture/04-reliability-and-disaster-recovery.md | 第 8 章 · 演练、值班协作与验收
+业务可用性指标 | L1,L2,L3 | architecture/04-reliability-and-disaster-recovery.md | 可用性指标必须落到业务结果
+MTTR | L1,L2,L3 | architecture/04-reliability-and-disaster-recovery.md | 用时间线衡量恢复工程
+
+[连续性管理]
+连续性计划和流程 | L1,L4 | architecture/04-reliability-and-disaster-recovery.md | 恢复顺序需要显式编排
+数据备份活动 | L1,L4 | architecture/04-reliability-and-disaster-recovery.md | 备份策略要覆盖生命周期
+数据备份活动 | L2,L3,O3 | architecture/04-reliability-and-disaster-recovery.md | 备份恢复命令实验
+演习演练 | L1,L2,L4,O4 | architecture/04-reliability-and-disaster-recovery.md | 第 8 章 · 演练、值班响应与高可用验收
+演习演练 | A4 | aiops/llm-aiops/05-remediation-and-autonomy.md | 先用历史回放和 Game Day 验证闭环
+关键业务容灾能力 | L1 | aiops/llm-aiops/06-infrastructure-and-ai-platform.md | 灾备、RTO 与 RPO
+关键业务容灾能力 | L2,L3,L4 | architecture/04-reliability-and-disaster-recovery.md | 第 7 章 · 切换、回切与集群选主
+人员 | L4 | architecture/04-reliability-and-disaster-recovery.md | 第 8 章 · 演练、值班协作与验收
+人员 | L3,L4 | architecture/04-reliability-and-disaster-recovery.md | 场景八：值班人员交接
+
+[容量管理]
+管理范围与策略 | L1,L2 | delivery/delivery-governance/04-capacity-and-stability.md | 第 1 章 · 容量目标的口径与量化
+管理范围与策略 | L3,L4 | delivery/delivery-governance/04-capacity-and-stability.md | 第 6 章 · 容量预测与建模
+应用架构 | L1,L3 | architecture/02-performance-and-capacity.md | 第 8 章·压测与排障闭环
+应用架构 | L4,O5 | delivery/delivery-governance/04-capacity-and-stability.md | 弹性伸缩作为容量保障利器
+工具 | L2,L3,L4 | delivery/delivery-governance/04-capacity-and-stability.md | 第 6 章 · 容量预测与建模
+
+[性能管理]
+管理范围与策略 | L3,L4 | architecture/02-performance-and-capacity.md | 第 8 章·压测与排障闭环
+人员机制 | L4 | delivery/delivery-governance/04-capacity-and-stability.md | 谁为容量负责：责任分配与团队运营
+
+[应用性能]
+实际性能 | L1,L2 | architecture/02-performance-and-capacity.md | 第 2 章·单机性能模型
+实际性能 | L3 | observability/otel/03-production-and-troubleshooting.md | 23.2 从访问日志定位异常调用
+实际性能 | L4 | architecture/02-performance-and-capacity.md | 第 8 章·压测与排障闭环
+可用性 | L1,L4 | architecture/04-reliability-and-disaster-recovery.md | 第 2 章 · 计算高可用与故障隔离
+可用性 | L3 | architecture/04-reliability-and-disaster-recovery.md | 第 7 章 · 切换、回切与集群选主
+
+[应用扩展]
+水平扩展 | L1,L2 | cloud-native/kubernetes/03-production-and-migration.md | Cluster Autoscaler 如何支撑节点自动伸缩
+水平扩展 | L3,L4,O4 | delivery/delivery-governance/04-capacity-and-stability.md | 弹性伸缩的反馈闭环
+垂直扩展 | L1,L2 | architecture/05-evolution-and-operations-cases.md | 第 1 章 · 微服务拆分要服务于治理目标
+垂直扩展 | L3,L4,O4 | architecture/05-evolution-and-operations-cases.md | 第 12 章 · 微服务拆分的决策证据
+
+[aiops]
+异常检测 | L1,L2 | aiops/llm-aiops/01-foundations-evaluation-trust.md | 先建立不用 LLM 的基线
+异常检测 | L3,L4,A3,A4 | aiops/llm-aiops/03-observability-and-signals.md | LLM 时间序列异常检测
+异常检测 | A5 | aiops/llm-aiops/03-observability-and-signals.md | 基线漂移
+事件关联 | L1,L2 | aiops/llm-aiops/02-ops-knowledge-and-collaboration.md | 告警聚合解决什么问题
+事件关联 | L3,L4,A3,A4 | aiops/llm-aiops/02-ops-knowledge-and-collaboration.md | 告警聚合的边界
+辅助归因 | L1,L2 | aiops/llm-aiops/04-diagnosis-and-rca.md | RCA 的最低证据标准
+辅助归因 | L3,A3 | aiops/llm-aiops/04-diagnosis-and-rca.md | 证据分级
+辅助归因 | L4,A4 | aiops/llm-aiops/04-diagnosis-and-rca.md | 停止、拒答和人工升级
+辅助归因 | A5 | aiops/llm-aiops/04-diagnosis-and-rca.md | 工具轨迹评测
+受控处置 | L1,L2 | aiops/llm-aiops/05-remediation-and-autonomy.md | 风险决定审批
+受控处置 | L3 | aiops/llm-aiops/05-remediation-and-autonomy.md | 恢复后验证
+受控处置 | L4,A4,O3 | aiops/llm-aiops/05-remediation-and-autonomy.md | 第三阶段：审批、验证、回滚与停止
+受控处置 | A5,O4 | aiops/llm-aiops/05-remediation-and-autonomy.md | 动作质量指标
+效果评估 | L1,L2 | aiops/llm-aiops/01-foundations-evaluation-trust.md | 第三阶段：理解评测方法
+效果评估 | L3,A3 | aiops/llm-aiops/01-foundations-evaluation-trust.md | 一次只读诊断评估的示例
+效果评估 | L4,A4 | aiops/llm-aiops/01-foundations-evaluation-trust.md | 人工评价和自动评价如何结合
+效果评估 | A5,O5 | aiops/llm-aiops/01-foundations-evaluation-trust.md | 离线回放、影子评估、灰度和回滚
+数据治理 | L3,A3 | aiops/llm-aiops/01-foundations-evaluation-trust.md | 数据私有性和生产事件偏差
+数据治理 | L4,A4 | aiops/llm-aiops/03-observability-and-signals.md | 遥测质量基线
+
+[gpu]
+硬件健康 | L1,L2 | ai-infrastructure/gpu/07-observability-and-troubleshooting.md | 第 2 章 · 硬件健康和 DCGM
+硬件健康 | L3,L4,O3 | ai-infrastructure/gpu/07-observability-and-troubleshooting.md | 第 5 章 · 硬件与驱动 Runbook
+驱动环境 | L1 | ai-infrastructure/gpu/04-nvidia-software-stack.md | 第 1 章 · 从框架到 GPU 的软件分层
+驱动环境 | L2 | ai-infrastructure/gpu/04-nvidia-software-stack.md | 第 2 章 · CUDA 兼容性和版本矩阵
+驱动环境 | L3 | ai-infrastructure/gpu/04-nvidia-software-stack.md | 第 5 章 · 容器和节点故障排查
+驱动环境 | L4,O4 | ai-infrastructure/gpu/04-nvidia-software-stack.md | 第 6 章 · Runtime 配置、软件发布与生产治理
+作业调度 | L1,L2 | ai-infrastructure/gpu/06-kubernetes-gpu.md | 第 2 章 · GPU 节点调度和拓扑
+作业调度 | L3,L4 | ai-infrastructure/gpu/06-kubernetes-gpu.md | 第 6 章 · 调度、配额和碎片案例
+作业调度 | O4 | ai-infrastructure/gpu/06-kubernetes-gpu.md | 第 4 章 · 队列、配额和资源碎片
+资源共享 | L1 | ai-infrastructure/gpu/05-gpu-resource-sharing-and-hami.md | 第 1 章 · GPU 资源共享方案
+资源共享 | L2 | ai-infrastructure/gpu/05-gpu-resource-sharing-and-hami.md | 第 3 章 · MIG 配置和重配置生命周期
+资源共享 | L3,L4 | ai-infrastructure/gpu/05-gpu-resource-sharing-and-hami.md | 第 4 章 · Time-Slicing、MPS 与隔离边界
+高速互联 | L1 | ai-infrastructure/gpu/03-nccl-rdma-and-network.md | 第 1 章 · GPU 集合通信模型与拓扑执行
+高速互联 | L2 | ai-infrastructure/gpu/02-topology-nvlink-and-nvswitch.md | 第 2 章 · Affinity 和数据路径
+高速互联 | L3 | ai-infrastructure/gpu/03-nccl-rdma-and-network.md | 第 3 章 · NCCL/RDMA 分层排障与网络运营
+高速互联 | L4,O3 | ai-infrastructure/gpu/02-topology-nvlink-and-nvswitch.md | 第 6 章 · 拓扑感知的设计原则
+故障恢复 | L1,L2,L4 | ai-infrastructure/gpu/08-architecture-design.md | Checkpoint 把硬件故障转换为可恢复计算损失
+故障恢复 | L3 | ai-infrastructure/gpu/07-observability-and-troubleshooting.md | 第 8 章 · 告警、隔离和恢复闭环
+有效利用 | L1,L2 | ai-infrastructure/gpu/01-gpu-architecture.md | 第 5 章 · 利用率、Occupancy 与性能瓶颈
+有效利用 | L3 | ai-infrastructure/gpu/08-architecture-design.md | 存储吞吐不足表现为 GPU 空洞而非存储报错
+有效利用 | L4 | ai-infrastructure/gpu/08-architecture-design.md | 如何衡量有效利用和成本
+高速互联 | A3,A4 | aiops/llm-aiops/06-infrastructure-and-ai-platform.md | 交换机级诊断
+
+[llmops]
+推理优化 | L1,L2,L4 | ai-infrastructure/gpu/08-architecture-design.md | TTFT、TPOT 和吞吐对应不同用户体验
+模型部署 | L1 | ai-infrastructure/gpu/08-architecture-design.md | 第 7 章 · 推理工作负载的请求路径
+模型部署 | L2,L3,L4,A4 | aiops/llm-aiops/06-infrastructure-and-ai-platform.md | 推理服务的模型加载与预热
+推理优化 | L1,L2 | ai-infrastructure/gpu/08-architecture-design.md | 推理的 Prefill 和 Decode 画像不同
+推理优化 | L3,L4,A3,A4 | aiops/llm-aiops/06-infrastructure-and-ai-platform.md | KV Cache、批处理和显存碎片
+版本管理 | L2 | ai-infrastructure/gpu/08-architecture-design.md | 第 9 章 · 数据和模型制品生命周期
+版本管理 | L4,A4 | aiops/llm-aiops/06-infrastructure-and-ai-platform.md | 路由、灰度与版本回滚
+弹性容量 | L1,L3 | ai-infrastructure/gpu/08-architecture-design.md | 在线请求经过排队、批处理、计算和流式返回
+弹性容量 | L4 | aiops/llm-aiops/06-infrastructure-and-ai-platform.md | 容量规划、配额与公平共享
+质量评估 | L2,L4,A3,A4 | aiops/llm-aiops/01-foundations-evaluation-trust.md | 人工评价和自动评价如何结合
+推理优化 | L1 | ai-infrastructure/gpu/08-architecture-design.md | 推理显存要包含 KV Cache 和并发模型实例
+服务成本 | L | ai-infrastructure/gpu/08-architecture-design.md | 成本按有效产出而不是分配小时衡量
+
+[finops]
+资源优化 | A3,A4 | aiops/llm-aiops/06-infrastructure-and-ai-platform.md | 成本优化 Agent
+
+[成本优化]
+资源管理 | A3,A4 | aiops/llm-aiops/06-infrastructure-and-ai-platform.md | 成本优化 Agent
+应用架构 | L4 | delivery/delivery-governance/04-capacity-and-stability.md | 弹性伸缩作为容量保障利器
+
+[engineering]
+软件设计 | L1,L2 | programming/go-for-operations/04-backend-and-service-engineering.md | 第十四章 · 在 API 边界完成校验、身份与错误表达
+软件设计 | L4 | architecture/05-evolution-and-operations-cases.md | 第 13 章 · 服务契约与数据所有权
+软件设计 | A1,A2 | delivery/ai-native-sdlc/playbook.md | 阶段 3：构建
+软件设计 | A3 | delivery/ai-native-sdlc/playbook.md | 阶段 4：测试
+软件设计 | A4 | delivery/ai-native-sdlc/playbook.md | 运维开发落地：从巡检需求到持续改进
+软件设计 | A5 | delivery/ai-native-sdlc/playbook.md | 用交付证据和故障反馈闭合流程
+任务调度 | L1,L3,L4 | programming/go-for-operations/04-backend-and-service-engineering.md | 租约和心跳
+并发控制 | L1,L3,A3 | programming/go-for-operations/02-concurrency-and-runtime.md | 第七章 · 共享状态不可避免时选择最小同步工具
+并发控制 | L4 | programming/go-for-operations/02-concurrency-and-runtime.md | 第六章 · 用 channel 传递任务，同时保留背压
+并发控制 | A4 | programming/go-for-operations/02-concurrency-and-runtime.md | 第八章 · 用测试、竞争检测和性能证据关闭并发风险
+幂等性 | L1,L2,L3 | delivery/gitops/02-supply-chain-security-and-operations.md | 重试、并发和取消如何保持外部写入幂等
+幂等性 | L4,A3 | aiops/llm-aiops/05-remediation-and-autonomy.md | 幂等键不能替代冲突检测
+幂等性 | A4 | delivery/gitops/02-supply-chain-security-and-operations.md | 用重试矩阵验证构建幂等性
+异常恢复 | L1,L2,L4 | programming/python-for-operations/04-operations-tool-architecture.md | 第十五章 · 工具跑进生产后，失败和退出都要有安排
+异常恢复 | L3 | programming/go-for-operations/04-backend-and-service-engineering.md | 任务恢复 runbook
+异常恢复 | A3 | aiops/llm-aiops/05-remediation-and-autonomy.md | 幂等检查
+测试保障 | L1 | programming/go-for-operations/02-concurrency-and-runtime.md | 不连接真实主机、网络和时钟，测试如何保持可重复？
+测试保障 | L2 | programming/go-for-operations/02-concurrency-and-runtime.md | 第一个表驱动测试应该覆盖成功、失败和边界中的什么？
+测试保障 | L3,L4 | programming/go-for-operations/02-concurrency-and-runtime.md | 第八章 · 用测试、竞争检测和性能证据关闭并发风险
+测试保障 | A2,A3 | delivery/ai-native-sdlc/playbook.md | 阶段 4：测试
+测试保障 | A4,A5 | delivery/ai-native-sdlc/playbook.md | 区分程序测试与 AI 工作流评估
+可维护性 | L2,L3 | programming/go-for-operations/04-backend-and-service-engineering.md | 第十五章 · 让日志、数据和任务状态能够支持排障与恢复
+可维护性 | L4 | programming/go-for-operations/04-backend-and-service-engineering.md | 第十六章 · 用一致的工程流程把服务交给团队维护
+可维护性 | A4 | delivery/ai-native-sdlc/playbook.md | 阶段 6：维护
+
+[版本控制]
+版本控制系统 | L1,L2 | delivery/delivery-governance/02-engineering-governance.md | 第 1 章 · 配置、分支与依赖的治理
+分支管理 | L1,L2,L4 | delivery/delivery-governance/02-engineering-governance.md | 分支策略选型要比较哪几个变量
+制品管理 | L1,L2 | delivery/jenkins/delivery-practice.md | 第五章：制品是 CI 与 CD 的边界
+制品管理 | L3,L4 | delivery/gitops/02-supply-chain-security-and-operations.md | 第 1 章 · CI 与 GitOps 之间建立不可变制品契约
+单一可信数据源 | L2,L3,L4 | delivery/gitops/01-principles-workflow-and-adoption.md | 第 3 章 · 从代码提交到运行实例建立完整证据链
+
+[持续集成]
+集成服务 | L1,L2,L4 | delivery/jenkins/delivery-practice.md | 第三章：设计标准化 CI 流水线
+集成方式 | L1,L2,O3 | delivery/jenkins/delivery-practice.md | 第一章：从代码事件到流水线触发
+集成方式 | L4 | delivery/jenkins/delivery-practice.md | 第四章：把质量门禁纳入流水线
+反馈周期 | L2,L3,L4 | delivery/jenkins/delivery-practice.md | 第 9 章 · 交付质量与流水线效率
+
+[构建与持续集成]
+构建方式 | L1,L2 | delivery/delivery-governance/02-engineering-governance.md | 第 4 章 · 构建与制品治理
+构建方式 | L3,L4 | delivery/gitops/02-supply-chain-security-and-operations.md | 第 9 章 · 构建输入与制品晋级
+构建环境 | L3,L4 | delivery/delivery-governance/02-engineering-governance.md | 边界与风险：弹性的一致性与成本陷阱
+构建计划 | L1,L2,L3 | delivery/jenkins/delivery-practice.md | 第一章：从代码事件到流水线触发
+构建职责 | L2,L3 | delivery/jenkins/delivery-practice.md | 失败结果要区分责任
+过程自动化 | L2,L3,L4 | delivery/jenkins/delivery-practice.md | 第二章：建立可复用的流水线工程
+
+[环境管理]
+环境类型 | L1,L2,L4 | delivery/delivery-governance/02-engineering-governance.md | 第 2 章 · 环境治理与配置决策
+环境构建 | L2,L3,L4,O3 | delivery/ansible/02-playbooks-operations-and-delivery.md | 测试环境如何自动创建、隔离、观察和回收
+环境构建 | A4 | aiops/llm-aiops/06-infrastructure-and-ai-platform.md | IaC 生成任务
+环境依赖与配置管理 | L1,L2 | delivery/delivery-governance/02-engineering-governance.md | 定义与问题：运行时配置与环境配置分离
+环境依赖与配置管理 | L3,L4 | delivery/delivery-governance/02-engineering-governance.md | 机制与链路：配置如何流到环境
+
+[部署流水线]
+协作模式 | L4 | delivery/gitops/01-principles-workflow-and-adoption.md | 开发、平台、安全和 SRE 如何落实责任与权限
+流水线过程 | L1,L2 | delivery/jenkins/delivery-practice.md | 一条 CI 流水线应有哪些阶段
+流水线过程 | L3,L4,O3 | delivery/jenkins/delivery-practice.md | 第六章：设计可回滚的 CD 流水线
+流水线过程 | A3 | delivery/ai-native-sdlc/playbook.md | 阶段 5：部署
+过程可视化 | L3 | delivery/gitops/01-principles-workflow-and-adoption.md | 检测、生成、比较、计划、执行和观察六阶段如何排障
+过程可视化 | L4 | delivery/jenkins/delivery-practice.md | 第 10 章 · 发布系统的控制面与用户体验
+
+[部署与发布模式]
+部署方式 | L1,L2 | delivery/jenkins/delivery-practice.md | 第五章：制品是 CI 与 CD 的边界
+部署方式 | L4 | delivery/delivery-governance/02-engineering-governance.md | 不可变交付：变更一律经发布通道落地
+部署过程 | L1,L2,L3 | delivery/argo-cd/02-sync-delivery-and-resource-governance.md | 第 3 章 · 用 Phase、Wave 与 Hook 编排发布顺序
+部署过程 | L4 | delivery/jenkins/delivery-practice.md | 第六章：设计可回滚的 CD 流水线
+部署策略 | L1,L2 | delivery/argo-cd/05-image-automation-and-progressive-delivery.md | 第 5 章 · 金丝雀发布如何逐步增加风险暴露
+部署策略 | L3 | delivery/argo-cd/05-image-automation-and-progressive-delivery.md | 如何验证路由对象更新已经被代理真实应用
+部署策略 | L4 | delivery/argo-cd/05-image-automation-and-progressive-delivery.md | 第 4 章 · 蓝绿发布如何验证预览并完成流量切换
+部署质量 | L1,L2,L4,O4 | delivery/delivery-governance/02-engineering-governance.md | 用监控闭环发布质量
+部署质量 | L3 | delivery/gitops/02-supply-chain-security-and-operations.md | 第 7 章 · 发布证据如何连接健康、日志、指标和告警
+
+[变更管理]
+变更过程 | L4,O3 | delivery/gitops/01-principles-workflow-and-adoption.md | 多集群和多区域发布如何限制一次变更的故障半径
+变更追溯 | L1,L2,L3,L4,O4 | delivery/gitops/01-principles-workflow-and-adoption.md | 第 3 章 · 从代码提交到运行实例建立完整证据链
+变更回滚 | L1,L2 | delivery/delivery-governance/02-engineering-governance.md | 代码回滚与包回滚是两件不同的事
+变更回滚 | L3 | delivery/argo-cd/05-image-automation-and-progressive-delivery.md | 回滚显示成功但业务未恢复时如何处理副作用
+变更回滚 | L4,O3 | delivery/gitops/01-principles-workflow-and-adoption.md | Git Revert、应用回退和数据恢复如何选择
+
+[计划内普通变更]
+变更管理流程 | L4 | delivery/gitops/01-principles-workflow-and-adoption.md | 多集群和多区域发布如何限制一次变更的故障半径
+变更管理工具 | L3,L4 | delivery/ansible/02-playbooks-operations-and-delivery.md | 第六章 · 控制复杂任务的执行 安全与故障行为
+
+[计划外紧急变更]
+变更管理流程 | L | delivery/gitops/01-principles-workflow-and-adoption.md | 第 6 章 · 漂移、回滚、紧急变更和灾备如何闭环
+
+[数据变更管理]
+变更过程 | L3,L4 | architecture/03-data-and-distributed-systems.md | 第 9 章 · 迁移、重平衡与运行闭环
+兼容回滚 | L4 | delivery/gitops/01-principles-workflow-and-adoption.md | Git Revert、应用回退和数据恢复如何选择
+
+[supply]
+代码安全 | L2,L4 | delivery/jenkins/delivery-practice.md | 第四章：把质量门禁纳入流水线
+制品管理 | L1,L2,L4 | delivery/gitops/02-supply-chain-security-and-operations.md | 第 3 章 · Harbor 如何成为可运营的制品控制面
+制品管理 | L3 | delivery/gitops/02-supply-chain-security-and-operations.md | 第 1 章 · CI 与 GitOps 之间建立不可变制品契约
+来源追溯 | L1,L2 | delivery/gitops/02-supply-chain-security-and-operations.md | 第 1 章 · CI 与 GitOps 之间建立不可变制品契约
+来源追溯 | L3,L4,O3 | delivery/gitops/02-supply-chain-security-and-operations.md | 如何从生产 Pod 逆向验证制品证明的故障实验与恢复
+发布准入 | L1,L2,L3,L4,O3 | delivery/gitops/02-supply-chain-security-and-operations.md | 第 4 章 · 供应链证据如何进入策略门禁
+运行时治理 | L2,L3 | delivery/gitops/02-supply-chain-security-and-operations.md | 如何从生产 Pod 逆向验证制品证明的故障实验与恢复
+
+[代码质量管理]
+质量规约 | L1,L2 | programming/python-for-operations/03-engineering-quality-and-runtime.md | 代码风格不该靠争论，怎样交给工具自动检查？
+检查方式 | L1,L2 | delivery/jenkins/delivery-practice.md | SonarQube 在流水线中承担什么职责
+检查方式 | L4,O3 | delivery/jenkins/delivery-practice.md | 第四章：把质量门禁纳入流水线
+反馈处理 | L3,L4 | delivery/delivery-governance/02-engineering-governance.md | 内建质量：从下游检测转向上游预防
+
+[测试分层策略]
+分层方法 | L1,L2,L4 | delivery/delivery-governance/02-engineering-governance.md | 机制与链路：测试分层与反馈速度
+分层策略 | L1,L2,L3,L4 | delivery/delivery-governance/02-engineering-governance.md | 自动化测试：先投哪里、能覆盖什么
+测试时机 | L3,L4 | delivery/delivery-governance/02-engineering-governance.md | 内建质量：从下游检测转向上游预防
+
+[测试数据管理]
+数据独立性 | L1,L4 | programming/go-for-operations/02-concurrency-and-runtime.md | 不连接真实主机、网络和时钟，测试如何保持可重复？
+
+[自动化测试]
+自动化设计 | L1,L2 | programming/go-for-operations/02-concurrency-and-runtime.md | 第一个表驱动测试应该覆盖成功、失败和边界中的什么？
+自动化设计 | L4 | delivery/delivery-governance/02-engineering-governance.md | 自动化测试：先投哪里、能覆盖什么
+自动化设计 | A2,A4 | delivery/ai-native-sdlc/playbook.md | 阶段 4：测试
+自动化开发 | L1,L2 | programming/python-for-operations/03-engineering-quality-and-runtime.md | 不连接真实服务器和数据库，测试还能怎样写？
+自动化开发 | L3,L4 | programming/go-for-operations/02-concurrency-and-runtime.md | 不连接真实主机、网络和时钟，测试如何保持可重复？
+自动化开发 | A3,A4 | delivery/ai-native-sdlc/playbook.md | 区分程序测试与 AI 工作流评估
+
+[交付风险]
+数据管理 | L2,L3,L4 | observability/elk/04-production-operations-and-troubleshooting.md | 22.4 处理敏感字段、原始日志、隔离数据和审计证据
+测试管理 | L4 | delivery/gitops/02-supply-chain-security-and-operations.md | 第 4 章 · 供应链证据如何进入策略门禁
+
+[运维安全风险]
+数据服务 | L2,L3 | observability/otel/03-production-and-troubleshooting.md | 21.1 限制采集面与敏感字段
+数据服务 | L4 | observability/otel/03-production-and-troubleshooting.md | 第 21 章：安全、成本与数据治理
+
+[业务认知]
+工具 | L1 | delivery/delivery-governance/04-capacity-and-stability.md | 用户视角如何转化为技术指标
+
+[价值流]
+交付与需求 | L1,L2,L4 | delivery/gitops/01-principles-workflow-and-adoption.md | 第 8 章 · DevOps 价值流与组织协作
+交付质量 | L2,L4 | delivery/jenkins/delivery-practice.md | 第 9 章 · 交付质量与流水线效率
+交付反馈与度量 | L4 | delivery/gitops/01-principles-workflow-and-adoption.md | DORA 指标和 PDCA 如何形成持续改进闭环
+价值流动 | L | delivery/gitops/01-principles-workflow-and-adoption.md | 第 8 章 · DevOps 价值流与组织协作
+
+[度量指标]
+度量指标定义 | L1,L3 | delivery/delivery-governance/03-metrics-platform-and-organization.md | 正向度量：指标为什么会失真
+度量指标类型 | L1,L2,L4 | delivery/delivery-governance/03-metrics-platform-and-organization.md | 度量体系的分层：结果指标、过程指标与反指标
+度量数据管理 | L1,L4 | delivery/delivery-governance/03-metrics-platform-and-organization.md | 组织级度量平台的组成与数据链路
+
+[度量驱动改进]
+内容和生成方式 | L1,L4 | delivery/delivery-governance/03-metrics-platform-and-organization.md | 组织级度量平台的组成与数据链路
+反馈改进 | L1,L4,O4 | delivery/gitops/01-principles-workflow-and-adoption.md | DORA 指标和 PDCA 如何形成持续改进闭环
+
+[指标]
+构建阶段 | L | delivery/jenkins/delivery-practice.md | 第 9 章 · 交付质量与流水线效率
+代码质量 | L2 | delivery/jenkins/delivery-practice.md | SonarQube 在流水线中承担什么职责
+部署阶段 | L1 | delivery/jenkins/delivery-practice.md | 部署、发布、灰度和回滚分别承担什么责任
+
+[开发风险]
+需求管理 | L2 | delivery/jenkins/delivery-practice.md | 脚本安全评审问题
+
+[数据管理]
+数据采集 | L1,L2,L3,L4 | observability/otel/03-production-and-troubleshooting.md | 21.1 限制采集面与敏感字段

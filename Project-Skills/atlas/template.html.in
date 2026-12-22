@@ -267,6 +267,19 @@ td button span{white-space:normal;-webkit-line-clamp:4}
  .guide strong{max-width:38vw;line-height:1.3}
 }
 @media(max-width:375px){#browse .ico{display:none}}
+#detail .reading{border-top:1px solid var(--line);margin-top:22px;padding-top:16px}
+#detail .reading h3{margin:0;color:var(--ink);font-size:15px}
+.reading .row small{color:var(--muted);font-size:12px}
+.reading .chapter{display:grid;grid-template-columns:minmax(0,1fr) 18px;gap:2px 12px;
+ padding:11px 13px;border:1px solid var(--line);border-radius:10px;text-decoration:none;
+ margin-top:9px;color:var(--accent);font-size:14px;overflow-wrap:anywhere}
+.reading .chapter small{color:var(--muted);font-size:12px}
+.reading .chapter span{font-weight:550}
+.reading .chapter svg{grid-column:2;grid-row:1/3;align-self:center;width:16px}
+.reading .fallback{display:flex;gap:14px;justify-content:flex-end;margin:4px 1px 10px}
+.reading .fallback a{font-size:12px;color:var(--muted);text-underline-offset:3px}
+.reading .fallback a:hover{color:var(--accent)}
+.reading .chapter:hover,.reading .chapter:focus-visible{background:var(--soft);border-color:currentColor}
 </style>
 <header><nav>
 <div class="brand"><svg viewBox="0 0 32 32" fill="#2266df"><path d="M16 0 32 8 16 16 0 8Z M0 12 16 20 32 12V18L16 26 0 18Z M0 22 16 30 32 22V25L16 32 0 25Z"/></svg>SRE 能力图谱</div>
@@ -294,7 +307,7 @@ td button span{white-space:normal;-webkit-line-clamp:4}
 <script id="model" type="application/json"><!--ATLAS_DATA--></script>
 <script>
 const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s))
-const {pages,rules}=JSON.parse($('#model').textContent)
+const {pages,rules,notes}=JSON.parse($('#model').textContent)
 const slugs=Object.keys(pages)
 const groups=[...new Set(slugs.map(key=>pages[key].category))]
 let current,page,model,symbols,titles
@@ -721,6 +734,29 @@ function openDetail(){
  d.scrollTop=0
  d.querySelector('button').focus()
 }
+function reading(card,track,index){
+ if(!card.notes||(!index&&track!=='org'))return ''
+ const key=track==='org'?'O'+(index+1):grade(track,index)
+ const exact=card.notes[key]
+ const list=exact||(track==='pro'?card.notes.L:null)
+ if(!list)return ''
+ const items=list.map(ref=>{
+  const note=notes[ref]
+  const category=note.topic==='llm-aiops'||note.topic==='ai-native-sdlc'?'AI 工程':'专业技术'
+  const path=note.url.split('/main/')[1].split('#')[0]
+  const fragment='#:~:text='+encodeURIComponent(note.heading).replaceAll('-','%2D')
+  const raw='https://raw.githubusercontent.com/luozijian1990/ops-roadmap/refs/heads/main/'+path+fragment
+  const attrs='target="_blank" rel="noopener noreferrer"'
+  return `<a class="chapter" href="${escapeText(note.url)}" ${attrs}>
+   <small>${category} · ${escapeText(note.topic)}</small>
+   <span>${escapeText(note.heading)}</span>
+   <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 14 20 4M10 5H5v14h14v-5"/></svg></a>
+   <div class="fallback">
+   <a href="${escapeText(raw)}" ${attrs}>GitHub 原文</a>
+   </div>`
+ })
+ return `<section class="reading"><div class="row"><h3>${exact?'关联学习笔记':'维度参考'}</h3><small>GitHub · 新标签页</small></div>${items.join('')}</section>`
+}
 function detail(id){
  $('#find').close()
  const [r,k,col]=id.split(':'), i=+r,j=+col,m=model[i]
@@ -735,6 +771,7 @@ function detail(id){
 
  $('#detail').innerHTML=dialogHead(escapeText(m.name))+`<article data-kind="${k}"><h3>${modes[k]} · ${level(k,j)}</h3><p class="maintext">${escapeText(m[k][j])}</p>${inherited}${relation}
  ${k==='ai'?'<h3>等级判定</h3><p>'+escapeText(rules[j])+'</p>':''}
+ ${reading(m,k,j)}
  ${[j-1,j+1].filter(t=>m[k][t]).map(t=>`<button data-cell="${i}:${k}:${t}">${t<j?'上一阶段':'下一阶段'} · ${grade(k,t)}${icon('arrow')}</button><p>${escapeText(m[k][t])}</p>`).join('')}</article>
  <button data-compare="${i}">对照该维度的各项等级 ${icon('arrow')}</button>`
  openDetail()

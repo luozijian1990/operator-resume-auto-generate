@@ -3,6 +3,8 @@ import json
 import re
 from pathlib import Path
 
+import learning
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 LEVELS = {
@@ -97,7 +99,8 @@ def build():
     rules = re.findall(r'^\| (A[0-5]) \| (.+?) \|$', grading, re.M)
     if [code for code, _ in rules] != LEVELS['ai'].split():
         raise ValueError('AI 分级条件不完整')
-    data = json.dumps(dict(pages=pages,rules=[r[1] for r in rules]), ensure_ascii=False,
+    notes = learning.attach(pages)
+    data = json.dumps(dict(pages=pages,notes=notes,rules=[r[1] for r in rules]), ensure_ascii=False,
                       indent=1).replace('<',r'\u003c')
     template = (HERE/'template.html.in').read_text(encoding='utf-8')
     if template.count('<!--ATLAS_DATA-->') != 1:
