@@ -2,39 +2,38 @@
   "schema_version": 2,
   "diagram_type": "workflow",
   "meta": {
-    "title": "从浏览记录到目标市场",
+    "title": "子流程 1：市场调研与求职画像",
     "locale": "zh-CN",
     "quality_profile": "showcase"
   },
   "lanes": [
     {
       "id": "lane0",
-      "label": "采集"
+      "label": "采集导入"
     },
     {
       "id": "lane1",
-      "label": "清洗与范围"
+      "label": "市场分析"
     },
     {
       "id": "lane2",
-      "label": "标签与比较"
+      "label": "画像与规划"
     }
   ],
   "mainPath": [
     "intake",
     "batch",
-    "clean",
-    "overall",
+    "analyze",
     "target",
-    "gap"
+    "roadmap"
   ],
   "nodes": [
     {
       "id": "intake",
       "lane": "lane0",
       "col": 0,
-      "label": "浏览招聘网站",
-      "sublabel": "BOSS或其他来源",
+      "label": "采集岗位样本",
+      "sublabel": "BOSS插件 / 外部JSON",
       "type": "external",
       "width": 176
     },
@@ -42,45 +41,27 @@
       "id": "batch",
       "lane": "lane0",
       "col": 1,
-      "label": "统一记录",
-      "sublabel": "按来源保留标识",
+      "label": "工作台导入批次",
+      "sublabel": "按来源保留标识与原文",
       "type": "database",
       "width": 176
     },
     {
-      "id": "clean",
+      "id": "analyze",
       "lane": "lane1",
       "col": 1,
-      "label": "复核原文",
-      "sublabel": "去重与噪音分类",
+      "label": "清洗与市场雷达",
+      "sublabel": "sre-job-market-analysis",
       "type": "backend",
       "width": 176
     },
     {
-      "id": "overall",
+      "id": "versions",
       "lane": "lane1",
       "col": 2,
-      "label": "整体市场",
-      "sublabel": "按研究范围统计",
-      "type": "backend",
-      "width": 176
-    },
-    {
-      "id": "target",
-      "lane": "lane2",
-      "col": 2,
-      "label": "目标市场",
-      "sublabel": "应用个人硬条件",
-      "type": "frontend",
-      "width": 176
-    },
-    {
-      "id": "gap",
-      "lane": "lane2",
-      "col": 3,
-      "label": "能力对比",
-      "sublabel": "区分四类差距",
-      "type": "backend",
+      "label": "历史批次对照",
+      "sublabel": "核对样本口径与可比性",
+      "type": "database",
       "width": 176
     },
     {
@@ -88,17 +69,26 @@
       "lane": "lane2",
       "col": 1,
       "label": "求职画像",
-      "sublabel": "续期或变更",
-      "type": "database",
+      "sublabel": "sre-career-profile",
+      "type": "frontend",
       "width": 176
     },
     {
-      "id": "versions",
-      "lane": "lane1",
+      "id": "target",
+      "lane": "lane2",
+      "col": 2,
+      "label": "目标市场筛选",
+      "sublabel": "叠加方向、薪资与硬条件",
+      "type": "backend",
+      "width": 176
+    },
+    {
+      "id": "roadmap",
+      "lane": "lane2",
       "col": 3,
-      "label": "历史批次",
-      "sublabel": "复核样本可比性",
-      "type": "database",
+      "label": "长期学习路线",
+      "sublabel": "sre-learning-roadmap",
+      "type": "messagebus",
       "width": 176
     }
   ],
@@ -112,36 +102,32 @@
     {
       "id": "path2",
       "from": "batch",
-      "to": "clean",
+      "to": "analyze",
       "variant": "emphasis"
     },
     {
       "id": "path3",
-      "from": "clean",
-      "to": "overall",
+      "from": "analyze",
+      "to": "target",
       "variant": "emphasis"
     },
     {
       "id": "path4",
-      "from": "overall",
-      "to": "target",
-      "variant": "emphasis"
-    },
-    {
-      "id": "path5",
       "from": "target",
-      "to": "gap",
-      "variant": "emphasis"
+      "to": "roadmap",
+      "variant": "emphasis",
+      "label": "同向样本 ≥ 5"
     },
     {
-      "id": "side5",
+      "id": "side1",
       "from": "profile",
       "to": "target",
-      "variant": "dashed"
+      "variant": "dashed",
+      "label": "硬条件过滤"
     },
     {
-      "id": "side6",
-      "from": "overall",
+      "id": "side2",
+      "from": "analyze",
       "to": "versions",
       "variant": "dashed"
     }

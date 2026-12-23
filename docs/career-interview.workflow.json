@@ -2,153 +2,154 @@
   "schema_version": 2,
   "diagram_type": "workflow",
   "meta": {
-    "title": "从投递选择到下一次能力验证",
+    "title": "子流程 4：模拟面试、复盘与投递再决策",
     "locale": "zh-CN",
     "quality_profile": "showcase"
   },
   "lanes": [
     {
       "id": "lane0",
-      "label": "决策"
+      "label": "实战面试"
     },
     {
       "id": "lane1",
-      "label": "面试准备"
+      "label": "复盘与沉淀"
     },
     {
       "id": "lane2",
-      "label": "复盘与训练"
+      "label": "补强与再决策"
     }
   ],
   "mainPath": [
-    "rank",
-    "deep",
-    "match",
     "mock",
+    "raw_log",
     "summary",
-    "retest"
+    "profile_cap",
+    "re_decide"
   ],
   "nodes": [
     {
-      "id": "rank",
+      "id": "mock",
       "lane": "lane0",
       "col": 0,
-      "label": "投递排序",
-      "sublabel": "硬冲突单列",
-      "type": "frontend",
+      "label": "实时模拟面试",
+      "sublabel": "sre-mock-interview",
+      "type": "backend",
       "width": 176
     },
     {
-      "id": "deep",
+      "id": "raw_log",
       "lane": "lane0",
       "col": 1,
-      "label": "单岗深析",
-      "sublabel": "核实门槛与差距",
-      "type": "backend",
-      "width": 176
-    },
-    {
-      "id": "match",
-      "lane": "lane1",
-      "col": 1,
-      "label": "定制项目组合",
-      "sublabel": "核对职责与成果",
-      "type": "frontend",
-      "width": 176
-    },
-    {
-      "id": "mock",
-      "lane": "lane1",
-      "col": 2,
-      "label": "模拟面试",
-      "sublabel": "独立回答与评分",
-      "type": "backend",
-      "width": 176
-    },
-    {
-      "id": "summary",
-      "lane": "lane2",
-      "col": 2,
-      "label": "复盘与训练",
-      "sublabel": "按问题专项补强",
-      "type": "backend",
+      "label": "原始问答落盘",
+      "sublabel": "interviews/ 冻结原答",
+      "type": "database",
       "width": 176
     },
     {
       "id": "retest",
-      "lane": "lane2",
-      "col": 3,
-      "label": "再次验证",
-      "sublabel": "比较新旧证据",
+      "lane": "lane0",
+      "col": 2,
+      "label": "间隔复测验证",
+      "sublabel": "新场景重答对比旧证据",
       "type": "frontend",
       "width": 176
     },
     {
-      "id": "history",
-      "lane": "lane0",
+      "id": "coach",
+      "lane": "lane1",
+      "col": 1,
+      "label": "单题表达辅导",
+      "sublabel": "sre-interview-answer-coach",
+      "type": "messagebus",
+      "width": 176
+    },
+    {
+      "id": "summary",
+      "lane": "lane1",
       "col": 2,
-      "label": "历史面试",
-      "sublabel": "只供准备与分析",
+      "label": "单岗与跨场复盘",
+      "sublabel": "sre-interview-summary",
+      "type": "backend",
+      "width": 176
+    },
+    {
+      "id": "profile_cap",
+      "lane": "lane1",
+      "col": 3,
+      "label": "更新能力档案",
+      "sublabel": "sre-competency-profile",
       "type": "database",
       "width": 176
     },
     {
-      "id": "record",
-      "lane": "lane1",
+      "id": "roadmap",
+      "lane": "lane2",
+      "col": 2,
+      "label": "定向补课计划",
+      "sublabel": "sre-learning-roadmap",
+      "type": "messagebus",
+      "width": 176
+    },
+    {
+      "id": "re_decide",
+      "lane": "lane2",
       "col": 3,
-      "label": "原始问答",
-      "sublabel": "按轮次保存",
-      "type": "database",
+      "label": "最终投递建议",
+      "sublabel": "sre-job-deep-dive / ranker",
+      "type": "security",
       "width": 176
     }
   ],
   "edges": [
     {
       "id": "path1",
-      "from": "rank",
-      "to": "deep",
+      "from": "mock",
+      "to": "raw_log",
       "variant": "emphasis"
     },
     {
       "id": "path2",
-      "from": "deep",
-      "to": "match",
-      "variant": "emphasis"
-    },
-    {
-      "id": "path3",
-      "from": "match",
-      "to": "mock",
-      "variant": "emphasis"
-    },
-    {
-      "id": "path4",
-      "from": "mock",
+      "from": "raw_log",
       "to": "summary",
       "variant": "emphasis"
     },
     {
-      "id": "path5",
+      "id": "path3",
       "from": "summary",
-      "to": "retest",
+      "to": "profile_cap",
       "variant": "emphasis"
     },
     {
-      "id": "side5",
-      "from": "history",
-      "to": "deep",
+      "id": "path4",
+      "from": "profile_cap",
+      "to": "re_decide",
+      "variant": "emphasis"
+    },
+    {
+      "id": "side1",
+      "from": "raw_log",
+      "to": "coach",
+      "variant": "dashed",
+      "label": "单题深挖"
+    },
+    {
+      "id": "side2",
+      "from": "summary",
+      "to": "roadmap",
       "variant": "dashed"
     },
     {
-      "id": "side6",
-      "from": "mock",
-      "to": "record",
-      "variant": "dashed"
+      "id": "side3",
+      "from": "roadmap",
+      "to": "retest",
+      "variant": "dashed",
+      "label": "补强后复测"
     },
     {
-      "id": "side7",
+      "id": "side4",
       "from": "retest",
-      "to": "record",
+      "to": "raw_log",
       "variant": "dashed"
     }
   ]

@@ -1,0 +1,154 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "子流程 3：投递决策与单岗备考",
+    "locale": "zh-CN",
+    "quality_profile": "showcase"
+  },
+  "lanes": [
+    {
+      "id": "lane0",
+      "label": "投递决策"
+    },
+    {
+      "id": "lane1",
+      "label": "备考与定制"
+    },
+    {
+      "id": "lane2",
+      "label": "批改与证据"
+    }
+  ],
+  "mainPath": [
+    "candidates",
+    "ranker",
+    "deep_dive",
+    "practice",
+    "review"
+  ],
+  "nodes": [
+    {
+      "id": "candidates",
+      "lane": "lane0",
+      "col": 0,
+      "label": "候选 JD 与简历",
+      "sublabel": "目标样本 / 画像 / 基础简历",
+      "type": "external",
+      "width": 176
+    },
+    {
+      "id": "ranker",
+      "lane": "lane0",
+      "col": 1,
+      "label": "多岗投递排序",
+      "sublabel": "sre-application-ranker",
+      "type": "frontend",
+      "width": 176
+    },
+    {
+      "id": "deep_dive",
+      "lane": "lane0",
+      "col": 2,
+      "label": "单岗深度分析",
+      "sublabel": "sre-job-deep-dive",
+      "type": "backend",
+      "width": 176
+    },
+    {
+      "id": "tailor_select",
+      "lane": "lane0",
+      "col": 3,
+      "label": "单岗项目组合",
+      "sublabel": "sre-resume-project-selector",
+      "type": "frontend",
+      "width": 176
+    },
+    {
+      "id": "evidence_in",
+      "lane": "lane1",
+      "col": 1,
+      "label": "能力档案与历史证据",
+      "sublabel": "复盘后回流辅助再决策",
+      "type": "database",
+      "width": 176
+    },
+    {
+      "id": "practice",
+      "lane": "lane1",
+      "col": 2,
+      "label": "按 JD 选题刷题",
+      "sublabel": "sre-interview-practice",
+      "type": "messagebus",
+      "width": 176
+    },
+    {
+      "id": "tailor_resume",
+      "lane": "lane1",
+      "col": 3,
+      "label": "定制岗位简历",
+      "sublabel": "sre-resume-generator/optimizer",
+      "type": "backend",
+      "width": 176
+    },
+    {
+      "id": "review",
+      "lane": "lane2",
+      "col": 2,
+      "label": "批改刷题提交",
+      "sublabel": "sre-interview-practice-review",
+      "type": "security",
+      "width": 176
+    }
+  ],
+  "edges": [
+    {
+      "id": "path1",
+      "from": "candidates",
+      "to": "ranker",
+      "variant": "emphasis"
+    },
+    {
+      "id": "path2",
+      "from": "ranker",
+      "to": "deep_dive",
+      "variant": "emphasis"
+    },
+    {
+      "id": "path3",
+      "from": "deep_dive",
+      "to": "practice",
+      "variant": "emphasis"
+    },
+    {
+      "id": "path4",
+      "from": "practice",
+      "to": "review",
+      "variant": "emphasis"
+    },
+    {
+      "id": "side1",
+      "from": "evidence_in",
+      "to": "ranker",
+      "variant": "dashed"
+    },
+    {
+      "id": "side2",
+      "from": "evidence_in",
+      "to": "deep_dive",
+      "variant": "dashed"
+    },
+    {
+      "id": "side3",
+      "from": "deep_dive",
+      "to": "tailor_select",
+      "variant": "dashed"
+    },
+    {
+      "id": "side4",
+      "from": "tailor_select",
+      "to": "tailor_resume",
+      "variant": "dashed"
+    }
+  ]
+}

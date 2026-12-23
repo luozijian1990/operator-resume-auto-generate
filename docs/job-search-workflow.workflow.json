@@ -2,22 +2,22 @@
   "schema_version": 2,
   "diagram_type": "workflow",
   "meta": {
-    "title": "从市场研究到面试验证",
+    "title": "运维 / SRE 求职全流程总览",
     "locale": "zh-CN",
     "quality_profile": "showcase"
   },
   "lanes": [
     {
       "id": "lane0",
-      "label": "求职方向"
+      "label": "方向与档案"
     },
     {
       "id": "lane1",
-      "label": "经历与简历"
+      "label": "经历与补强"
     },
     {
       "id": "lane2",
-      "label": "投递与成长"
+      "label": "投递与验证"
     }
   ],
   "mainPath": [
@@ -34,7 +34,7 @@
       "lane": "lane0",
       "col": 0,
       "label": "市场认知",
-      "sublabel": "多来源岗位样本",
+      "sublabel": "子图 1 · 样本与雷达",
       "type": "external",
       "width": 176
     },
@@ -43,7 +43,7 @@
       "lane": "lane0",
       "col": 1,
       "label": "求职画像",
-      "sublabel": "目标与硬性限制",
+      "sublabel": "子图 1 · 方向与硬条件",
       "type": "frontend",
       "width": 176
     },
@@ -52,7 +52,7 @@
       "lane": "lane1",
       "col": 1,
       "label": "盘点项目",
-      "sublabel": "经历与个人贡献",
+      "sublabel": "子图 2 · 事实与边界",
       "type": "database",
       "width": 176
     },
@@ -60,8 +60,8 @@
       "id": "resume",
       "lane": "lane1",
       "col": 2,
-      "label": "设计简历",
-      "sublabel": "基础版与方向版",
+      "label": "简历打磨与自查",
+      "sublabel": "子图 2 · 生成/优化/自查",
       "type": "backend",
       "width": 176
     },
@@ -69,8 +69,8 @@
       "id": "target",
       "lane": "lane2",
       "col": 2,
-      "label": "精准投递",
-      "sublabel": "岗位深析与定制",
+      "label": "投递决策与备考",
+      "sublabel": "子图 3 · 排序/深析/刷题",
       "type": "frontend",
       "width": 176
     },
@@ -78,8 +78,8 @@
       "id": "interview",
       "lane": "lane2",
       "col": 3,
-      "label": "面试与复盘",
-      "sublabel": "独立复测与验证",
+      "label": "模拟面试与复盘",
+      "sublabel": "子图 4 · 实战/辅导/聚合",
       "type": "backend",
       "width": 176
     },
@@ -88,7 +88,7 @@
       "lane": "lane1",
       "col": 3,
       "label": "能力补强",
-      "sublabel": "按缺口安排练习",
+      "sublabel": "学习路线 · 专项练习",
       "type": "messagebus",
       "width": 176
     },
@@ -97,7 +97,7 @@
       "lane": "lane0",
       "col": 3,
       "label": "能力档案",
-      "sublabel": "汇总历史证据",
+      "sublabel": "沉淀证据 · 反哺再投递",
       "type": "database",
       "width": 176
     }
@@ -134,22 +134,36 @@
       "variant": "emphasis"
     },
     {
-      "id": "side5",
+      "id": "side1",
       "from": "resume",
       "to": "learning",
       "variant": "dashed"
     },
     {
-      "id": "side6",
+      "id": "side2",
       "from": "learning",
       "to": "interview",
       "variant": "dashed"
     },
     {
-      "id": "side7",
+      "id": "side3",
+      "from": "interview",
+      "to": "record",
+      "variant": "dashed",
+      "label": "沉淀证据"
+    },
+    {
+      "id": "side4",
       "from": "record",
       "to": "learning",
       "variant": "dashed"
+    },
+    {
+      "id": "side5",
+      "from": "record",
+      "to": "target",
+      "variant": "dashed",
+      "label": "复判投递"
     }
   ]
 }
