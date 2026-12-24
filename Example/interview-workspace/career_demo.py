@@ -133,7 +133,7 @@ def seed():
         "",
         [],
         "D（个人值班笔记草稿，尚缺清理前后变更单）",
-        "缺少清理前后的活跃序列数（`prometheus_tsdb_head_series`）与内存变化操作日志，核实原始记录前不写入任何投递简历，避免面试追问无法自证。",
+        "缺少清理前后的活跃序列数（`prometheus_tsdb_head_series`）、Prometheus 内存 RSS 降幅及 `metric_relabel_configs` 变更单记录；仅凭口头记忆无法在面试中证明收益口径与是否误伤下游看板，核实原始操作日志前不写入任何投递简历。",
         False,
     )
 

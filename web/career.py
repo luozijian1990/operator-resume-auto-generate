@@ -363,11 +363,40 @@ def gaps(run, items, resumes, rows):
     draft = next((r for r in resumes if r["confirmed"]), None)
     for v in items.values():
         if not v["confirmed"]:
+            missing = [
+                label
+                for key, label in [
+                    ("problem", "背景痛点"),
+                    ("role", "职责边界"),
+                    ("action", "核心动作"),
+                    ("result", "量化结果"),
+                    ("source", "原始来源"),
+                ]
+                if not v.get(key)
+            ]
+            basis_parts = []
+            if v.get("problem"):
+                basis_parts.append(f"背景：{v['problem']}")
+            if v.get("role"):
+                basis_parts.append(f"已记职责：{v['role']}")
+            basis_parts.append(
+                f"当前边界风险：{v['boundary'] or '项目尚未确认，暂不进入投递简历。'}"
+            )
+            steps = []
+            if v.get("source"):
+                steps.append(f"1）先回查原始材料：{v['source']}")
+            else:
+                steps.append("1）先定位可回查的工单、变更单、监控截图或复盘文档")
+            if missing:
+                steps.append(f"2）逐项补齐缺失字段（{'、'.join(missing)}），写清前后基线口径与分母")
+            steps.append(
+                "3）确认“谁拍板、谁执行、有无副作用”后再在项目素材库勾选确认入库；若确实缺少实证，继续留在草稿池，不写入投递简历"
+            )
             add(
                 "项目证据",
                 v["title"],
-                v["boundary"] or "项目尚未确认",
-                "先查原始记录，核实本人动作与结果。",
+                "\n".join(basis_parts),
+                "\n".join(steps),
                 "projects",
             )
         elif (
@@ -378,16 +407,20 @@ def gaps(run, items, resumes, rows):
             add(
                 "简历表达",
                 v["title"],
-                "引用该项目的简历早于现有素材。",
-                "核对新旧职责边界，按需生成新版本。",
+                f"当前最新简历《{draft['title']}》引用的仍是旧版项目素材，与素材库最新核对的职责边界或量化结果不一致。",
+                "1）打开项目素材库核对最新修改的动作、结果与边界；\n2）在简历管理中基于新版素材重新组合并导出投递稿，避免面试口述与简历文本打架。",
                 "resumes",
             )
     if draft and rows:
         mentioned = {}
+        hit_jobs = {}
         for j in rows:
             for v in j["screening"]["skillEvidence"]:
                 if "description" in v["sources"]:
                     mentioned[v["id"]] = mentioned.get(v["id"], 0) + 1
+                    hit_jobs.setdefault(v["id"], []).append(
+                        f"#{j['n']} {j['company_name']}·{j['job_name']}"
+                    )
         for k, count in sorted(mentioned.items(), key=lambda pair: -pair[1])[:6]:
             skill = next((s for s in registry if s["id"] == k), None)
             if not skill:
@@ -410,43 +443,85 @@ def gaps(run, items, resumes, rows):
                 for p in items.values()
                 if p["confirmed"] and has_term(" ".join([p["action"], *p["skills"]]))
             ]
+            pct = round(100 * count / len(rows))
+            sample_jobs = "、".join(hit_jobs.get(k, [])[:3])
+            basis = (
+                f"目标市场正文提及率 {count}/{len(rows)}（{pct}%），代表岗位包括：{sample_jobs}。\n"
+                f"但最近核实的简历《{draft['title']}》中未明确出现 `{skill['name']}` 相关的具体实操证据。"
+            )
+            if matches:
+                action = (
+                    f"1）素材库已有相关已确认项目：{'、'.join(matches)}，说明并非不会，而是当前版本简历未前置；\n"
+                    f"2）回到简历管理，把上述项目中与 `{skill['name']}` 直接相关的动作与可核实结果补充到技能栏或 STAR 核心动作中，同时标清本人操作权限边界。"
+                )
+            else:
+                action = (
+                    f"1）先回查历史工单、Git 提交、日常排障脚本或运维文档，确认是否有真实 `{skill['name']}` 实操经历（未查实前不推定不会，也不虚构写进简历）；\n"
+                    f"2）若目标岗位首问确认该项属于入职核心必需，再针对性设计最小隔离实验补齐可验证证据；若属加分项，则暂缓投入。"
+                )
             add(
                 "简历表达" if matches else "项目证据",
                 skill["name"],
-                f"目标正文 {count}/{len(rows)} 条提及。最近核实的《{draft['title']}》未明确呈现。",
-                ("回查项目：" + "、".join(matches))
-                if matches
-                else "先查是否有相关工作记录。未找到前不推定不会，也不自动列入学习任务。",
+                basis,
+                action,
                 "resumes" if matches else "projects",
             )
     if run:
         report = recruiting.result(run)
         for stage in report["roadmap"][:3]:
             if set(stage.get("jobs", [])) & {j["n"] for j in rows}:
+                job_tags = "、".join(f"#{n}" for n in stage.get("jobs", []))
+                ref_tags = "、".join(stage.get("refs", []))
+                basis_lines = [f"核心短板：{stage['why']}"]
+                if stage.get("target"):
+                    basis_lines.append(f"阶段目标：{stage['target']}")
+                if job_tags or ref_tags:
+                    extra = []
+                    if job_tags:
+                        extra.append(f"直接影响岗位：{job_tags}")
+                    if ref_tags:
+                        extra.append(f"历史失分引用：{ref_tags}")
+                    basis_lines.append("；".join(extra) + "。")
+                action_lines = []
+                if stage.get("action"):
+                    action_lines.append(f"1）实操训练：{stage['action']}")
+                action_lines.append(f"2）验收标准：{stage['verify']}")
+                if stage.get("deliverable"):
+                    action_lines.append(f"3）必须产出：{stage['deliverable']}")
                 add(
                     "能力验证",
                     stage["title"],
-                    stage["why"],
-                    stage["verify"],
+                    "\n".join(basis_lines),
+                    "\n".join(action_lines),
                     "market/" + run + "/roadmap",
                 )
         for n, dive in report["dives"].items():
             if n not in {j["n"] for j in rows}:
                 continue
+            job_meta = next((j for j in rows if j["n"] == n), None)
+            job_label = (
+                f"岗位 #{n} · {job_meta['company_name']}（{job_meta['job_name']}）"
+                if job_meta
+                else f"岗位 #{n}"
+            )
             if dive.get("resume_change"):
+                basis_lines = [f"岗位契合度：{dive['fit']}"]
+                if dive.get("risk"):
+                    basis_lines.append(f"关键投递风险：{dive['risk']}")
                 add(
                     "简历表达",
-                    f"岗位 #{n}",
-                    dive["fit"],
-                    dive["resume_change"],
+                    job_label,
+                    "\n".join(basis_lines),
+                    f"1）简历调整重点：{dive['resume_change']}\n2）投前核实：{dive['plan'][0] if dive.get('plan') else '先核实岗位实际职责分工后再定制投递。'}",
                     f"market/{run}/dive-{n}",
                 )
             if dive.get("probes"):
+                probe_q, probe_a = dive["probes"][0]
                 add(
                     "面试表达",
-                    dive["probes"][0][0],
-                    dive["progress"],
-                    dive["probes"][0][1],
+                    f"{job_label} · {probe_q}",
+                    f"历史实战证据：{dive['progress']}",
+                    f"1）面试官验收要点：{probe_a}\n2）训练建议：脱离参考答案，用 30 秒核心结论 + 90 秒排障/决策链路完整口述，并主动亮明权限与数据边界。",
                     f"market/{run}/dive-{n}",
                 )
     if not result:
@@ -516,6 +591,7 @@ def view(run: str = "", n: int = 0):
             if not (path.parent / "result.yaml").exists()
         ],
         "gaps": gaps(run, items, records("resumes"), focus),
+        "comparison": recruiting.result(run).get("comparison", {}) if run else {},
         "profiles": profiles,
         "days": remaining(p),
         "projects": list(items.values()),

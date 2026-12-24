@@ -145,6 +145,50 @@
   white-space: pre-wrap;
   color: var(--ink);
 }
+.cv-gap-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 4px;
+}
+.cv-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  vertical-align: middle;
+  background: var(--soft);
+  color: var(--muted);
+}
+.cv-badge.ok {
+  background: #e7f6ec;
+  color: #166534;
+}
+.cv-badge.info {
+  background: var(--light);
+  color: var(--blue);
+}
+.cv-badge.warn {
+  background: #fef3c7;
+  color: #92400e;
+}
+.cv-badge.high {
+  background: #fee2e2;
+  color: #991b1b;
+}
+.dark .cv-badge.ok {
+  background: #143322;
+  color: #86efac;
+}
+.dark .cv-badge.warn {
+  background: #3b2a10;
+  color: #fcd34d;
+}
+.dark .cv-badge.high {
+  background: #3d1616;
+  color: #fca5a5;
+}
 #career .row label {
   max-width: 100%;
   min-width: 0;

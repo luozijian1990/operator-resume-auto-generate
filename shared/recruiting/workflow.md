@@ -26,5 +26,5 @@
 - 真实反馈改变硬性条件时，在同一次 review.yaml 更新中按岗位编号核对已有 ranking 与 dives。确认冲突时两处 stop 用同一原因，排名项移除 scores。解除时删除两处 stop，重评 gate、scores 和相邻排名。两种变化都复核 reason、risk、ask、selection.comparison 以及深析 verdict、gate、risk、plan，注明来源和时间。只更新当前岗位相关判断，保留旧版及无关分析。没有另一份分析时无需新建。发布后核对排名、硬性冲突列表和已有深析；不得为通过校验删除深析或捏造分数。
 - dives 每项另填 role、fit、gate、risk、confidence、progress、resume_change，probes 为问题与验收要点的二列数组，plan 依次写今天、三天内、一周内的行动。refs 采用申请ID/轮次/题号，和 relations 的申请一一对应。无历史时两者均为空。questions 是已作答题号。能力截止到本次 build 的证据快照。
 - assessments 以词典技能 ID 为键。每项含 level、status、quote（适用简历连续原文）、refs（可为空）、basis 和 limit。只有明确直接证据才定级。与已有等级矛盾时先核实画像。未评技能不需要增加占位记录。
-- roadmap 每项另填 jobs（有效岗位编号数组）、why、target、deliverable，可选 refs 及 questions。priority 用必须补齐或职业增长。顶层 defer 写暂缓任务与调整条件。阶段按标题和验收条件识别，重新排序不会借用别的任务的进度。
+- roadmap 每项另填 jobs（有效岗位编号数组）、why、target、deliverable，可选 refs 及 questions。priority 用必须补齐或职业增长。顶层 defer 写暂缓任务与调整条件。阶段按标题和验收条件识别，重新排序不会借用别的任务的进度。发布 roadmap 时同步填写 `comparison`（覆盖 facts.axes 全部维度，缺证时 `current: null`），以供工作台「能力差距」页展示能力域对照矩阵。
 - 市场报告仍使用 market.source.md。个人和市场结果分别输出 Markdown、独立 HTML、结构化 YAML。阅读页默认展示结论和行动，完整报告在 #market/RUN/full-ranking、full-dive-N、full-roadmap。

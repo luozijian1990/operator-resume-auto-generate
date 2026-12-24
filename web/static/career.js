@@ -657,28 +657,87 @@ function careerPage(page, d, selected) {
           )
         : "");
   } else if (page === "growth") {
+    const cmp = Object.entries(d.comparison || {});
+    const lvl = (n) => (n == null ? "待定级" : "L" + n);
+    const diffTag = (cur, tgt) => {
+      if (cur == null) return '<span class="cv-badge warn">缺证待定级</span>';
+      const delta = tgt - cur;
+      if (delta <= 0) return '<span class="cv-badge ok">已达标</span>';
+      return `<span class="cv-badge ${delta >= 2 ? "high" : "warn"}">差 ${delta} 级</span>`;
+    };
+    const kindClass = {
+      项目证据: "warn",
+      简历表达: "info",
+      能力验证: "high",
+      面试表达: "ok",
+    };
+    const types = [...new Set(d.gaps.map((g) => g.type))];
+    const renderCards = (filter = "") =>
+      d.gaps
+        .filter((g) => !filter || g.type === filter)
+        .map((g) =>
+          card(
+            `<div class="line"><h3><span class="cv-badge ${kindClass[g.type] || ""}">${e(
+              g.type
+            )}</span> ${e(g.topic)}</h3>${link(g.href, "查看依据 →")}</div>` +
+              `<div class="cv-star">` +
+              `<div class="cv-star-row"><b>现状与依据</b><span>${inline(g.basis)}</span></div>` +
+              `<div class="cv-star-row"><b>核实与行动</b><span>${inline(g.action)}</span></div>` +
+              `</div>`
+          )
+        )
+        .join("");
     root.innerHTML =
       heading(
         "先辨别缺口，再决定是否学习",
         link(market + "/roadmap", "学习路线 →")
       ) +
       note(
-        "按已发布的分析和本人确认的经历复核。简历未写时先查素材，不直接判定能力不足。"
+        "区分「缺原始证据」「简历未呈现」「需实操复测」与「面试表达」四类缺口。简历未写时先查素材，不直接判定能力不足。"
       ) +
-      d.gaps
-        .map((g) =>
-          card(
-            `<h3>${e(g.type)} · ${e(g.topic)}</h3><p>${e(g.basis)}</p><p>${e(
-              g.action
-            )}</p>` + actions(link(g.href, "查看依据 →"))
+      (cmp.length
+        ? heading("能力域目标与当前验证对照") +
+          table(
+            "能力差距矩阵",
+            ["能力域", "参考岗位", "市场目标", "当前验证", "差距", "核查说明"],
+            cmp.map(([axis, v]) => [
+              e(axis),
+              v.n ? link(market + "/pool-valid", "#" + v.n) : "—",
+              lvl(v.target),
+              lvl(v.current),
+              diffTag(v.current, v.target),
+              inline(v.note || ""),
+            ])
           )
+        : "") +
+      heading("逐项缺口诊断与行动清单") +
+      `<div class="cv-gap-tabs">${[
+        ["", `全部 ${d.gaps.length}`],
+        ...types.map((t) => [
+          t,
+          `${t} ${d.gaps.filter((g) => g.type === t).length}`,
+        ]),
+      ]
+        .map(
+          ([val, label], idx) =>
+            `<button type="button" data-gap="${e(val)}" class="${
+              idx === 0 ? "primary" : ""
+            }">${e(label)}</button>`
         )
-        .join("") +
+        .join("")}</div>` +
+      `<div id="cv-gap-list">${renderCards()}</div>` +
       heading("下一步") +
       actions(
         link("projects", "查找项目证据", "button") +
           link("resumes", "调整简历", "button") +
           link("profile", "复核能力档案", "button")
       );
+    for (const b of root.querySelectorAll("[data-gap]")) {
+      b.onclick = () => {
+        for (const x of root.querySelectorAll("[data-gap]"))
+          x.classList.toggle("primary", x === b);
+        $("cv-gap-list").innerHTML = renderCards(b.dataset.gap);
+      };
+    }
   }
 }

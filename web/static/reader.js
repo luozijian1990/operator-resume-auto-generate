@@ -1,19 +1,25 @@
 "use strict";
 function splitLayers(raw) {
   const s = String(raw || "").trim();
-  const re = /(?:^|\n)\s*\[(L\d+)\]\s*/g;
-  const parts = [];
-  let m;
-  while ((m = re.exec(s))) {
-    parts.push({ level: m[1], start: m.index + m[0].length, head: m.index });
+  for (const [re, fmt] of [
+    [/(?:^|\n)\s*\[(L\d+)\]\s*/g, (m) => m[1]],
+    [/(?:^|\n)\s*(\d+)\.\s+/g, (m) => "L" + m[1]],
+  ]) {
+    const parts = [];
+    let m;
+    while ((m = re.exec(s))) {
+      parts.push({ level: fmt(m), start: m.index + m[0].length, head: m.index });
+    }
+    if (parts.length >= 2 || (parts.length === 1 && parts[0].head === 0 && re.source.includes("\\["))) {
+      return parts.map((p, idx) => ({
+        level: p.level,
+        text: s
+          .slice(p.start, idx + 1 < parts.length ? parts[idx + 1].head : s.length)
+          .trim(),
+      }));
+    }
   }
-  if (!parts.length) return null;
-  return parts.map((p, idx) => ({
-    level: p.level,
-    text: s
-      .slice(p.start, idx + 1 < parts.length ? parts[idx + 1].head : s.length)
-      .trim(),
-  }));
+  return null;
 }
 function renderQA(q) {
   const qs = splitLayers(q.question);
