@@ -1,15 +1,16 @@
-# 林舟的面试工作台
+# 林舟的求职与面试工作台
 
-**5 份岗位 · 42 次提交 · 8 轮模拟 · 2026 年 11 月 3 日至 12 月 15 日**
+**93 条脱敏市场样本（36 条有效） · 5 项项目素材 · 4 份定制简历 · 5 份岗位 · 42 次提交 · 8 轮模拟 · 2026 年 11 月 3 日至 12 月 19 日**
 
-**从这里开始读：[林舟应聘潮汐集市高级 SRE 的四阶段完整案例](data/applications/tide-sre/workflow.md)。** 启动后也可[在工作台中阅读](http://127.0.0.1:8766/#read/applications%2Ftide-sre%2Fworkflow.md)。
+**从这里开始读：[林舟 18-Skill 全流程案例](data/applications/tide-sre/workflow.md)。** 启动后也可在工作台浏览[求职概览](http://127.0.0.1:8766/#career)、[招聘分析](http://127.0.0.1:8766/#market/shanghai-ops/overview)与[四阶段案例](http://127.0.0.1:8766/#read/applications%2Ftide-sre%2Fworkflow.md)。
 
 | 阶段 | 按顺序打开 |
 |---|---|
-| 1　简历准备 | [原稿](data/applications/tide-sre/preparation/01-original.md) → [项目素材](data/applications/tide-sre/preparation/02-materials.md) → [选项目](data/applications/tide-sre/preparation/03-selection.md) → [诊断对照](data/applications/tide-sre/preparation/04-diagnosis.md) → [投递版](data/applications/tide-sre/preparation/05-optimized.md) |
+| 0　市场与选岗 | [市场研究（93 条样本）](data/recruiting/shanghai-ops/market.md) → [多岗排序与硬冲突](data/recruiting/shanghai-ops/ranking.md) → [#58 深挖](data/recruiting/shanghai-ops/dive-58.md) / [#1 深挖](data/recruiting/shanghai-ops/dive-1.md) / [#59 深挖](data/recruiting/shanghai-ops/dive-59.md) → [学习路线](data/recruiting/shanghai-ops/roadmap.md) |
+| 1　简历准备 | [原稿](data/applications/tide-sre/preparation/01-original.md) → [项目素材](data/applications/tide-sre/preparation/02-materials.md) → [选项目](data/applications/tide-sre/preparation/03-selection.md) → [30 秒快读 + STAR + 去 AI 腔](data/applications/tide-sre/preparation/04-diagnosis.md) → [投递版](data/applications/tide-sre/preparation/05-optimized.md) |
 | 2　面试备考 | [自查题单](data/applications/tide-sre/preparation/06-questions.md) → [60 条原答](data/applications/tide-sre/preparation/07-answers.md) → [逐题评分](data/applications/tide-sre/preparation/08-assessment.md) → [专项选题](data/applications/tide-sre/preparation/09-training.md) → [刷题与批改](data/applications/tide-sre/practice/report.md) |
-| 3　模拟面试 | [技术一面](data/applications/tide-sre/interviews/1.yaml) → [经理二面](data/applications/tide-sre/interviews/2.yaml) → [HR 终面](data/applications/tide-sre/interviews/3.yaml) |
-| 4　面试复盘 | [本岗位判断](data/applications/tide-sre/summary.md) → [五份申请对照](data/reports/2026-12-15-summary.md) → [下一次复测计划](data/profile/能力档案.md) |
+| 3　模拟面试 | [技术一面](data/applications/tide-sre/interviews/1.yaml)（[反馈](data/applications/tide-sre/round-1.md)） → [经理二面](data/applications/tide-sre/interviews/2.yaml)（[反馈](data/applications/tide-sre/round-2.md)） → [HR 终面](data/applications/tide-sre/interviews/3.yaml)（[反馈](data/applications/tide-sre/round-3.md)） |
+| 4　面试复盘 | [单题回答教练](data/applications/tide-sre/preparation/11-answer-coach.md) → [本岗位判断](data/applications/tide-sre/summary.md) → [五份申请对照](data/reports/2026-12-15-summary.md) → [下一次复测计划](data/profile/能力档案.md) |
 
 项目自查是独立的书面训练，不计入 42 次专项提交。主线的准备材料根据现有虚构记录回溯整理；其余四份申请用于跨岗位对照。
 
@@ -35,7 +36,19 @@ Windows CMD / PowerShell 使用：
 
 首次启动需要安装项目依赖。示例使用临时副本，可以任意作答，Ctrl+C 退出后重启即可还原。个人数据与旧版面试记录不会被载入。端口冲突可加 `--port 8877`。
 
-![概览显示织云集群题、近期申请及训练频次](screenshots/home.png)
+![求职工作台全景概览](screenshots/career.png)
+
+| 招聘分析雷达图 | 投递排序与硬冲突 |
+|---|---|
+| [![招聘分析雷达图](screenshots/market.png)](screenshots/market.png) | [![投递排序与硬冲突](screenshots/market-ranking.png)](screenshots/market-ranking.png) |
+
+| 单岗深挖 | 阶段学习路线 |
+|---|---|
+| [![单岗深挖](screenshots/market-dive.png)](screenshots/market-dive.png) | [![阶段学习路线](screenshots/market-roadmap.png)](screenshots/market-roadmap.png) |
+
+| 项目素材库 | 多版本简历管理 |
+|---|---|
+| [![项目素材库](screenshots/projects.png)](screenshots/projects.png) | [![多版本简历管理](screenshots/resumes.png)](screenshots/resumes.png) |
 
 ## 核对主线如何跑通
 
@@ -66,7 +79,7 @@ Windows CMD / PowerShell 使用：
 | [溪桥账务 · 数据库运维](data/applications/brook-db/summary.md) | 62 | [12/12](data/applications/brook-db/practice/report.md) | 技术面未通过 | 接管前如何证明旧主不能写入？ |
 | [飞梭物流 · 稳定性](data/applications/parcel-ops/summary.md) | 77 | [12/12](data/applications/parcel-ops/practice/report.md) | 经理面未通过 | 怎样从分拨截止时间推算所需吞吐？ |
 | [织云协作 · 平台运维](data/applications/loom-platform/summary.md) | 77 | [11/12](data/applications/loom-platform/practice/report.md) | 待经理面 | 临时放行如何到期？另一可用区容量够吗？ |
-| [潮汐集市 · 高级 SRE](data/applications/tide-sre/summary.md) | 88 | [5/5](data/applications/tide-sre/practice/report.md) | 三轮通过 | 回滚由谁决定，演练收益是否可以验证？ |
+| [潮汐集市 · 高级 SRE](data/applications/tide-sre/summary.md) | 88 | [5/15](data/applications/tide-sre/practice/report.md) | 三轮通过 | 回滚由谁决定，采集盲区与容量估算是否可验证？ |
 | [栈灯云 · 可观测性](data/applications/beacon-observability/summary.md) | 68 | [2/2](data/applications/beacon-observability/practice/report.md) | 技术面待定 | 怎样限制一个租户且不影响其他租户？ |
 
 | 节点概览 | 右侧详情 |

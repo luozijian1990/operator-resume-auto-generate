@@ -1,12 +1,19 @@
-answer: '先暂停继续放量，对照新旧版本的结算成功率。查看 Deployment 的条件和两个 ReplicaSet 的期望、就绪副本数，再看新 Pod 的事件和探针日志。
+answer: '处理 Deployment 滚动更新卡住（stuck rollout），我会按“先止损保护在线流量 → 分层定界卡点 → 判断回滚或前滚 → 业务验收”四步排查：
 
-  如果只有新版失败，确认数据库变更仍兼容旧版后回滚。最后用合成订单和分版本错误率确认恢复，再解除发布冻结。'
-note: 先保住旧副本，再判断发布卡在哪一步。回滚前要检查数据兼容性。
+  1. 先冻结扩大影响：立刻执行 `kubectl rollout pause deploy/<name>` 或暂停 ArgoCD 自动同步，同时看网关/业务监控确认旧版本 ReplicaSet 是否仍承载正常流量、交易成功率是否受影响，避免继续创建异常新 Pod 挤占配额或打爆镜像仓库。
+  2. 分层定位卡住环节：
+     - 看发布状态：`kubectl rollout status` 与 `kubectl describe deploy/<name>`，确认是卡在 `ProgressDeadlineExceeded`、`MinimumReplicasUnavailable`，还是新 RS 一直 `0/N Ready`。
+     - 查新 RS 事件：`kubectl describe rs <new-rs>`，排查是否触发 `ResourceQuota`、`LimitRange` 或节点资源不足导致 Pod 未创建。
+     - 查新 Pod 阶段：`kubectl get pods -l <app> -o wide` + `kubectl describe pod <new-pod>`，区分 4 类典型卡点：① Pending（调度资源/亲和性/PVC 绑定失败）；② ImagePullBackOff（镜像 tag 不存在或 Secret 权限）；③ CrashLoopBackOff（启动报错、配置缺失或 OOMKilled）；④ Running 但 0/1 Ready（ReadinessProbe 路径/端口/超时配置错误，或新版本依赖下游不通）。
+     - 查启动日志：`kubectl logs <new-pod> --previous` 与实时日志，确认应用自身异常堆栈。
+  3. 决策回滚还是修复：若是核心交易链路且业务错误率已抬头，先与研发确认本次发布是否含不可逆 DB Schema/缓存格式变更；确认可逆且经当班负责人批准后，执行 `kubectl rollout undo deploy/<name>` 回退到上一健康版本；若卡在非核心环境且原因明确（如镜像 tag 拼错），修正声明并 `resume`。
+  4. 恢复验证与防复发：回滚后不只看 `rollout status` 返回 successfully，而是按版本对比结算成功率、P99 耗时与合成订单结果；事后核查 `maxUnavailable`、`readinessProbe` 阈值和发布前制品校验，把同类卡点拦截在预发阶段。'
+note: 区分 Pod Running 与业务 Ready；回滚前必须先确认 DB/配置兼容性，且同步暂停 GitOps 自动调谐防回滚被覆盖。
 grade: 3
-star: false
+star: true
 assisted: false
-revision: 3
+revision: 2
 id: 20261215210909689805-22e90981
 application: tide-sre
 question: 002-002-046
-submitted: '2026-12-13T09:30:00+08:00'
+submitted: '2026-12-13T10:05:00+08:00'

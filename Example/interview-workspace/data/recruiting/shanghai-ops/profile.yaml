@@ -1,0 +1,12 @@
+name: 林舟
+resume: applications/beacon-observability/resume.md
+goal: 跟进生产事件从发现、恢复到复盘与整改的全过程，并向容量与 SLO 治理延伸
+target_roles: SRE, 业务稳定性, 平台运维
+adjacent_roles: 应用运维, 云平台运维, 可观测性运维
+years_experience: 6 年
+degree: 本科
+core_skills: Kubernetes, Prometheus, 发布与回滚验证, 告警路由维护
+target_cities: 上海
+expected_salary: 28-38K
+minimum_salary: 25
+current_role: 平台运维工程师

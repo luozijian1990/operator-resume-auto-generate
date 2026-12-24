@@ -316,12 +316,20 @@ def resume(body: Draft):
                     )
                 )
             )
+            star_labels = {
+                "problem": "**背景与痛点（S）**",
+                "role": "**目标与职责（T）**",
+                "action": "**核心动作与方案（A）**",
+                "result": "**量化结果与沉淀（R）**",
+            }
             order = {
                 "技术": ["action", "role", "problem", "result"],
                 "业务": ["problem", "result", "role", "action"],
                 "结合": ["problem", "role", "action", "result"],
             }[body.style]
-            lines.append("\n".join("- " + v[k] for k in order))
+            lines.append(
+                "\n".join(f"- {star_labels[k]}：{v[k]}" for k in order if v.get(k))
+            )
         row = store(
             "resumes",
             {

@@ -1,10 +1,13 @@
-answer: 看 up 是否为 0，再登录主机检查 Exporter 进程和端口，从本机请求 /metrics。如果没有响应就重启进程，等监控恢复。
-note: 要从采集端验证，另外确认目标有没有从服务发现中消失。
+answer: '遇到看板没数据或报 Target down 时，我平时会先 SSH 登录到 Exporter 所在宿主机：
+  1. 执行 `systemctl status node_exporter` 或 `ps aux | grep exporter` 看进程还在不在，有没有频繁重启。
+  2. 用 `ss -tlnp` 看监听端口（如 9100）是否正常监听，再用 `curl -s http://127.0.0.1:9100/metrics | head` 确认本机能吐出指标。
+  3. 如果进程、端口和本机 `/metrics` 都能正常返回，我一般就觉得采集端应该没问题，会回到 Grafana 面板里检查 PromQL 语句、时间范围筛选或者数据源变量是不是选错了。'
+note: 当时把本机正常直接当成了采集正常，忽略了 Prometheus 服务端 Targets 列表、服务发现和网络抓取路径。
 grade: 3
 star: true
 assisted: false
-revision: 2
+revision: 1
 id: 20261215210911538464-6dc4fb7a
 application: tide-sre
 question: 016-004-008
-submitted: '2026-12-13T10:00:00+08:00'
+submitted: '2026-12-13T10:20:00+08:00'

@@ -7,35 +7,75 @@ jd: '负责跨境商城结算链路的发布与值班，维护约 80 个节点�
   要求五年以上运维经验，能处理滚动发布失败、Pod 无法调度和容器重启，能独立排查 Prometheus 采集故障。
 
   推动大促前跨团队演练，控制告警风暴。参与过电商大促与自动化回滚设计者优先。'
-analysis: 先判断结算服务还能不能继续发布，再定位容器和调度故障。监控部分要求区分采集失败和业务失败，最后处理告警风暴。
+analysis: 结合项目自查暴露的 3 类关键盲区（回滚命令结束≠业务恢复、本机正常≠采集链路正常、演练收益缺基线）与潮汐集市 JD 核心职责，按 3 大题库专题安排 15 道分优先级（P0/P1/P2）专项题：先打通 Kubernetes 发布与调度高频必考项，再补齐 Prometheus 采集/告警链路，最后通过 8 道线上排障、回滚异常分支与跨可用区容量场景题完成闭环。
 categories:
 - name: Kubernetes
-  reason: 发布卡住时，先解释如何保护正在下单的用户。
+  reason: 覆盖结算链路滚动发布卡住、回滚策略、Pod Pending 与节点资源驱逐 4 个高频生产场景。
   questions:
   - id: 002-002-046
     reason: 发布自查 · 技术第 10、13 题。区分回滚命令结束与业务恢复。
     priority: P0
     path: 002-K8s/002-Pod_工作负载与发布生命周期/046-Deployment_滚动更新卡住_stuck_rollout_时_如何系统性地排查.md
+  - id: 002-002-049
+    reason: 岗位核心 · 滚动更新节奏控制（maxSurge/maxUnavailable）与灰度/蓝绿/金丝雀选型。
+    priority: P0
+    path: 002-K8s/002-Pod_工作负载与发布生命周期/049-如何控制_Deployment_滚动更新的快慢_回滚操作有什么注.md
   - id: 002-003-023
     reason: 岗位要求 · Pod 调度失败。解释为什么平均利用率低仍无法调度。
-    priority: P1
+    priority: P0
     path: 002-K8s/003-调度_资源_伸缩与容量管理/023-Pending_原因_资源不足与调度失败排查应该如何排查和验.md
+  - id: 002-003-024
+    reason: 大促高峰 · 节点内存/磁盘压力触发大规模 Evicted 驱逐的处置与预防。
+    priority: P1
+    path: 002-K8s/003-调度_资源_伸缩与容量管理/024-Evicted_大量驱逐与资源压力处理应该怎么向面试官讲清.md
 - name: Prometheus
-  reason: 确认链路上哪些指标仍然可信。
+  reason: 针对自查与一面暴露的采集端盲区，打通 Target 排障、Alertmanager 降噪与高可用集群。
   questions:
   - id: 016-004-008
     reason: 采集自查 · 技术第 2、5、9 题。验证监控链路中的证据边界。
     priority: P0
     path: 016-Prometheus/004-服务发现_Exporter_与接入实践/008-Target_down_或_Exporter_停止工作时如何排查和监控_.md
+  - id: 016-005-003
+    reason: 岗位要求 · 通过分组、去重、静默和抑制控制大促告警风暴。
+    priority: P0
+    path: 016-Prometheus/005-告警规则_Alertmanager_与告警体系/003-Alertmanager_如何通过分组_去重_静默和抑制减少告警噪声.md
+  - id: 016-005-004
+    reason: 高可用追问 · 双副本 Alertmanager 集群如何避免重复通知与脑裂漏报。
+    priority: P1
+    path: 016-Prometheus/005-告警规则_Alertmanager_与告警体系/004-Alertmanager_高可用和告警链路_HA_应该怎么设计_.md
 - name: 场景题
-  reason: 跟着现场证据区分根因与伴随现象。
+  reason: 还原真实 On-call 现场，覆盖容器重启、告警风暴、入口 502、高基数隔离、监控失明、回滚受阻与跨可用区容量决策。
   questions:
   - id: 023-003-007
-    reason: 岗位要求 · 容器重启。检查能否用独立证据判断根因。
+    reason: 岗位要求 · 容器重启。检查能否用独立证据区分 OOMKilled 与探针误杀。
     priority: P0
     path: 023-场景题/003-Kubernetes_与容器/007-CrashLoopBackOff_是_OOM_还是探针误杀_.md
   - id: 023-007-009
     reason: 采集自查 · 业务第 12 题。明确哪些关键通知不能被噪声淹没。
     priority: P0
     path: 023-场景题/007-可观测性/009-告警风暴掩盖真正故障_.md
+  - id: 023-007-010
+    reason: 进阶边界 · 共享采集任务下高基数导致 OOM 如何单租户止损而不误伤全局。
+    priority: P1
+    path: 023-场景题/007-可观测性/010-Prometheus_高基数导致_OOM_.md
+  - id: 023-004-007
+    reason: 发布常见故障 · Ingress 502 只命中新版本 Pod 的流量与探针排查。
+    priority: P1
+    path: 023-场景题/004-网络与入口/007-Ingress_502_只命中新版本_Pod_.md
+  - id: 023-007-018
+    reason: 经理面场景 · 大促期间监控看板失明时如何用替代证据做放量/回滚决策。
+    priority: P1
+    path: 023-场景题/007-可观测性/018-故障期间监控也失明_.md
+  - id: 023-008-007
+    reason: 面试高频追问 · 数据库变更不向后兼容导致回滚受阻时的止损与前滚决策。
+    priority: P0
+    path: 023-场景题/008-CI_CD_与发布/007-数据库变更不向后兼容导致回滚受阻_.md
+  - id: 023-008-013
+    reason: 业务验收核心 · 回滚命令执行成功但交易指标仍未恢复的深层原因排查。
+    priority: P1
+    path: 023-场景题/008-CI_CD_与发布/013-回滚成功但业务仍未恢复_.md
+  - id: 023-009-011
+    reason: 跨岗共同短板 · 多可用区容量不足导致故障转移失败时的计算与降级次序。
+    priority: P2
+    path: 023-场景题/009-云平台与架构/011-多可用区容量不足导致故障转移失败_.md
 created: '2026-12-13T09:10:00+08:00'

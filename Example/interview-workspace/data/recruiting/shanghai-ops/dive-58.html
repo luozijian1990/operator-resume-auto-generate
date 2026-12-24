@@ -1,0 +1,572 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>58 · 高级运维工程师</title><style>.standalone {
+  --ink: #18263a;
+  --muted: #556881;
+  --line: #dfe5ef;
+  --soft: #f4f7fb;
+  --paper: #fff;
+  --blue: #304ebc;
+  --light: #eef2ff;
+  background: var(--paper);
+  color: var(--ink);
+  margin: 0;
+  padding: 34px 4vw 100px;
+  font: 16px/1.8 system-ui, "PingFang SC", sans-serif;
+}
+.standalone * {
+  box-sizing: border-box;
+}
+.hiring-study {
+  max-width: 1190px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 195px minmax(0, 1fr);
+  gap: clamp(18px, 3vw, 42px);
+  align-items: start;
+}
+.hiring-study aside {
+  position: sticky;
+  top: 20px;
+  max-height: 94vh;
+  overflow: auto;
+  border-left: 1px solid var(--line);
+  padding: 4px 0;
+  display: grid;
+  gap: 3px;
+}
+.hiring-study aside strong {
+  font-size: 13px;
+  color: var(--muted);
+  padding: 4px 10px 12px;
+}
+.hiring-study aside button,
+.study-ref {
+  cursor: pointer;
+  background: none;
+  border: 0;
+  color: var(--muted);
+  font: inherit;
+  font-size: 13px;
+  border-radius: 0;
+  text-align: left;
+  line-height: 1.6;
+  padding: 7px 10px;
+}
+.hiring-study aside button.on,
+.hiring-study aside button:hover {
+  color: var(--blue);
+  background: var(--light);
+  box-shadow: inset 3px 0 var(--blue);
+}
+.hiring-study aside button:last-child {
+  border-top: 1px solid var(--line);
+  margin-top: 10px;
+  padding-top: 14px;
+  color: var(--blue);
+}
+.hiring-study article {
+  min-width: 0;
+  line-height: 1.9;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+.hiring-study h1 {
+  font-size: clamp(24px, 2.6vw, 36px);
+  line-height: 1.4;
+  letter-spacing: -0.025em;
+  margin: 0 0 10px;
+}
+.hiring-study h1 + p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 0;
+}
+.hiring-study blockquote {
+  margin: 22px 0 32px;
+  padding: 18px 22px;
+  background: var(--light);
+  border-left: 4px solid var(--blue);
+  border-radius: 0 10px 10px 0;
+}
+.hiring-study blockquote p {
+  margin: 0;
+}
+.hiring-study h2 {
+  font-size: 24px;
+  line-height: 1.4;
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
+  margin: 50px 0 20px;
+  scroll-margin-top: 12px;
+}
+.hiring-study h2:first-of-type {
+  margin-top: 22px;
+}
+.hiring-study h3 {
+  font-size: 18px;
+  line-height: 1.6;
+  margin: 26px 0 10px;
+  color: var(--blue);
+}
+.hiring-study p {
+  margin: 9px 0 17px;
+}
+.hiring-study .study-ref {
+  font-weight: 600;
+  color: var(--blue);
+  padding: 0 3px;
+  font-size: 0.95em;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+}
+.hiring-study .study-ref:hover {
+  background: var(--light);
+}
+.study-table {
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin: 16px 0 22px;
+}
+.hiring-study table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.65;
+}
+.hiring-study table :is(td, th) {
+  white-space: normal;
+  padding: 11px 12px;
+  min-width: 94px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.hiring-study th {
+  background: var(--soft);
+  font-weight: 600;
+  color: var(--ink);
+}
+.hiring-study tr:last-child td {
+  border-bottom: none;
+}
+.hiring-study tr:hover {
+  background: var(--soft);
+}
+.hiring-study td.frequency {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.hiring-study progress {
+  display: block;
+  margin-top: 6px;
+  height: 6px;
+  appearance: none;
+  width: 100%;
+  border: 0;
+  border-radius: 4px;
+  background: var(--line);
+}
+.hiring-study progress::-webkit-progress-bar {
+  background: var(--line);
+  border-radius: 4px;
+}
+.hiring-study progress::-webkit-progress-value {
+  background: var(--blue);
+  border-radius: 4px;
+}
+.hiring-study > select {
+  display: none;
+}
+@media (max-width: 1100px) {
+  .hiring-study {
+    display: block;
+  }
+  .hiring-study aside {
+    display: none;
+  }
+  .hiring-study > select {
+    display: block;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    width: 100%;
+    padding: 10px;
+    font: inherit;
+    color: var(--blue);
+    border: 1px solid var(--line);
+    background: var(--paper);
+    margin-bottom: 16px;
+  }
+  .hiring-study h2 {
+    scroll-margin-top: 55px;
+  }
+  .hiring-study article {
+    font-size: 15px;
+  }
+  .hiring-study h2 {
+    font-size: 21px;
+  }
+  .hiring-study h3 {
+    font-size: 17px;
+  }
+  .hiring-study table {
+    min-width: 550px;
+  }
+}
+@media print {
+  .hiring-study {
+    display: block;
+  }
+  .hiring-study aside,
+  .hiring-study > select,
+  #market > .line {
+    display: none;
+  }
+  .hiring-study article {
+    font-size: 11pt;
+  }
+  .study-table {
+    overflow: visible;
+  }
+  .hiring-study table {
+    min-width: 0;
+    font-size: 8pt;
+  }
+  .hiring-study table :is(td, th) {
+    min-width: 0;
+    white-space: normal;
+    padding: 5px;
+  }
+  .hiring-study tr,
+  .hiring-study blockquote {
+    break-inside: avoid;
+  }
+  .hiring-study h2,
+  .hiring-study h3 {
+    break-after: avoid;
+  }
+}
+@media screen and (max-width: 660px) {
+  .study-stack :is(table, tbody, tr) {
+    display: block;
+    min-width: 0;
+  }
+  .study-stack thead {
+    display: none;
+  }
+  .study-stack tr + tr {
+    border-top: 1px solid var(--line);
+  }
+  .hiring-study .study-stack table td {
+    display: grid;
+    grid-template-columns: minmax(72px, 26%) minmax(0, 1fr);
+    gap: 3px 10px;
+    align-items: start;
+    border: 0;
+    white-space: normal;
+    padding: 7px 12px;
+  }
+  .hiring-study .study-stack td::before {
+    content: attr(data-column);
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .hiring-study .study-stack td:first-child {
+    background: var(--soft);
+    font-weight: 600;
+  }
+  .study-stack progress {
+    grid-column: 2;
+  }
+  .study-stack td .study-ref {
+    justify-self: start;
+  }
+  .study-stack td > div {
+    min-width: 0;
+  }
+}
+</style>
+<body class="standalone"><div class="hiring-study"><article><h1>#58 · 高级运维工程师</h1>
+<p>优先投递并推进沟通。核实三项中间件实操边界与公有云范围后，使用定制版简历投递。</p>
+<p>青禾互动科技 · 24-45K·15薪 · 经验标签 5-10年 · 本科 · 置信度高</p>
+<h2>真实职责与职业方向</h2>
+<p>岗位任务从应用发布护航延伸到系统调优与事故复盘报告。面试官会重点核验你能否把一次真实故障的发布版本、系统资源指标和下游依赖串成闭环，而不只是执行重启或看容器健康。</p>
+<p>求职目标：跟进生产事件从发现、恢复到复盘与整改的全过程，并向容量与 SLO 治理延伸</p>
+<p>与林舟“跟进生产事件从发现、恢复到复盘整改全过程”的目标高度贴合。潜在风险在于若团队把事故复盘与整改归属另设专组，岗位会退化为纯值班执行，需在首轮向技术负责人核实。</p>
+<h2>投递前先核实</h2>
+<p>页面标注 5–10 年，正文要求 4 年以上，林舟 6 年经验与本科学历均满足硬门槛；标价 24–45K·15薪覆盖 28–38K 预期，需确认 15 薪发放口径。</p>
+<p>最大风险在“三项中间件/存储独立维护”与公有云实操深度。若入职即要求独立承担数据库主从切换与多中间件深排障，需结合真实经历如实说明边界，避免过度承诺。</p>
+<p>批量决策：值得投递，已评权重 100/100。</p>
+<p>试用期更看重应用故障分析与发布护航，还是数据库/中间件独立轮值？最近一次线上事故由谁跟进整改？</p>
+<h2>简历能证明什么</h2>
+<p>applications/beacon-observability/resume.md</p>
+<table>
+<thead>
+<tr>
+  <th>岗位要求</th>
+  <th>经历</th>
+  <th>判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>[明确必需] 线上应用发布、巡检与应急恢复</td>
+  <td>两次大促回滚预演，按版本核对结算成功率与订单量（tide-sre/1/1）</td>
+  <td>直接证据；需主动讲清“当班负责人拍板、本人执行并做业务验收”的权限边界</td>
+</tr>
+<tr>
+  <td>[明确必需] Kubernetes 运维与监控告警</td>
+  <td>参与维护 72 节点 K8s 集群，完成采集检查与告警路由维护（tide-sre/1/2、beacon-observability/1/1）</td>
+  <td>可迁移；12月15日复测已补齐服务发现与抓取失败排查，需补恢复验收闭环</td>
+</tr>
+<tr>
+  <td>[明确必需] 公有云及至少三项中间件/存储维护</td>
+  <td>简历中有订单链路连接池抖动应急排查记录，但未列出三项组件独立运维与云控制台实操清单</td>
+  <td>关键缺证；不可用 72 节点规模代替，面试前需核实本人实际动过哪些组件</td>
+</tr>
+<tr>
+  <td>[待确认] 系统性能调优与事故复盘整改</td>
+  <td>组织记录告警、回滚决定与恢复时点，第二次将业务核验写入发布清单（tide-sre/2/1）</td>
+  <td>相邻经验；缺同口径前后对比指标，需反问团队整改闭环的责任归属</td>
+</tr>
+</tbody>
+</table>
+<h2>相似岗位与可迁移范围</h2>
+<p><strong>tide-sre</strong>　发布值班、Kubernetes 排障与指标采集高度同向；历史结算场景未完全覆盖本岗的多种中间件与云存储要求。</p>
+<p><strong>beacon-observability</strong>　迁移 Prometheus 采集排障与双副本核对证据；多租户限流隔离深度超出本岗明示要求。</p>
+<table>
+<thead>
+<tr>
+  <th>时间</th>
+  <th>面试原题</th>
+  <th>能力</th>
+  <th>表现</th>
+  <th>评分依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>2026-12-13</td>
+  <td>潮汐集市 第1轮 Q1</td>
+  <td>发布恢复</td>
+  <td>4/5</td>
+  <td>无方向提示下独立区分了技术就绪与业务恢复，如实交代了审批权边界和 DB 兼容性判断；L3 暴露出审批人失联升级阈值未前置定义。</td>
+</tr>
+<tr>
+  <td>2026-12-13</td>
+  <td>潮汐集市 第1轮 Q2</td>
+  <td>调度排障</td>
+  <td>4/5</td>
+  <td>命令与排查路径清晰，能准确区分实时 Usage 与 Requests 记账；L3 如实说明存储约束实操边界，未强行编造经历。</td>
+</tr>
+<tr>
+  <td>2026-12-13</td>
+  <td>潮汐集市 第1轮 Q3</td>
+  <td>监控排障</td>
+  <td>2/5</td>
+  <td>L1 暴露明显的采集端排查盲区；L2 虽经面试官主动给出方向提示，仍未能完整区分目标消失（SD/relabel）与抓取失败（网络/TLS/超时）的排查与恢复验收路径，留待专项复测。</td>
+</tr>
+<tr>
+  <td>2026-12-14</td>
+  <td>潮汐集市 第2轮 Q1</td>
+  <td>职责边界</td>
+  <td>4/5</td>
+  <td>清楚区分了“当时按预案执行”“暴露盲区后的复盘改进”与“审批权归属”，没有夸大个人主导权，行为取证可信度高。</td>
+</tr>
+<tr>
+  <td>2026-12-15</td>
+  <td>栈灯云 第1轮 Q1</td>
+  <td>监控排障</td>
+  <td>4/5</td>
+  <td>准确区分正常分片与发现异常，较两天前有显著进步；恢复验收闭环可更完整。</td>
+</tr>
+</tbody>
+</table>
+<h2>训练变化</h2>
+<table>
+<thead>
+<tr>
+  <th>日期</th>
+  <th>题号</th>
+  <th>方式</th>
+  <th>得分</th>
+  <th>剩余风险</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>2026-12-13</td>
+  <td>016-004-008</td>
+  <td>独立</td>
+  <td>58/100</td>
+  <td>没区分 up 为零和序列消失，重启前缺少采集端证据。</td>
+</tr>
+<tr>
+  <td>2026-12-15</td>
+  <td>016-004-008</td>
+  <td>独立</td>
+  <td>92/100</td>
+  <td>尚未说明多个采集副本看到的目标不一致时怎么处理。</td>
+</tr>
+<tr>
+  <td>2026-12-15</td>
+  <td>023-007-010</td>
+  <td>独立</td>
+  <td>67/100</td>
+  <td>处置范围过大，缺少恢复验收和处置失败时的回退。</td>
+</tr>
+</tbody>
+</table>
+<h2>证据变化与反例</h2>
+<p>潮汐一面证明了区分副本就绪与交易恢复的意识，经理面澄清了审批权边界；采集排障在 12 月 13 日（58 分，仅查本机）到 15 日（92 分，覆盖目标清单/抓取错误/恢复验证）完成跨越，栈灯一面补上了双副本视角。多租户隔离仍是反例边界，但本岗未要求多租户治理。</p>
+<h2>简历怎么调整</h2>
+<p>使用定制版简历：首项前置“结算发布与大促回滚演练”，明确写出审批与执行分工、版本核对与业务验收动作；第二项突出采集排障与告警路由；补入真实核实过的订单连接池排障案例，不夸大未证实的 MTTR 降幅。</p>
+<h2>面试追问</h2>
+<table>
+<thead>
+<tr>
+  <th>模拟问题</th>
+  <th>回答应覆盖</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>应用进程和 Pod 均显示正常，为什么订单仍在报错？</td>
+  <td>按发布版本与流量切分失败样本，对比连接池、依赖延迟与错误码分布，给出排除发布原因或触发回滚的明确判据。</td>
+</tr>
+<tr>
+  <td>采集目标恢复后，如何证明告警链路也真正恢复？</td>
+  <td>核对抓取周期、样本时间戳新鲜度、告警规则评估状态及通知渠道回执，并检查派生告警是否仍未消除。</td>
+</tr>
+<tr>
+  <td>列举你维护过的三项中间件/存储组件，各讲一次真实异常。</td>
+  <td>逐项说明本人权限、关键观测指标、实际处置动作与恢复验证；只参与协同定位的环节明确交接给谁。</td>
+</tr>
+</tbody>
+</table>
+<h2>按剩余时间准备</h2>
+<table>
+<thead>
+<tr>
+  <th>可用时间</th>
+  <th>下一步</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>今天</td>
+  <td>核对个人真实操作过的三项中间件/存储清单及云平台权限，发首问确认试用期分工与整改权责。</td>
+</tr>
+<tr>
+  <td>三天内</td>
+  <td>在隔离双副本环境复现一次采集目标丢失与告警恢复验证，沉淀可回查的诊断日志与通知回执。</td>
+</tr>
+<tr>
+  <td>一周内</td>
+  <td>针对“副本已 Ready 但业务仍报错”做一次无提示独立演练，覆盖版本对照、审批人失联升级和复盘行动项。</td>
+</tr>
+</tbody>
+</table>
+</article></div>
+<script>"use strict";
+// The same reader runs in the workspace and in the offline HTML export.
+function enhanceStudy(root, jobCount, signal) {
+  const article = root.querySelector("article");
+  const sections = [...article.querySelectorAll("h2")];
+  const sidebar = document.createElement("aside");
+  const label = document.createElement("strong");
+  label.textContent = "报告目录";
+  sidebar.append(label);
+  const links = sections.map((s, i) => {
+    const b = document.createElement("button");
+    b.textContent = s.textContent;
+    b.onclick = () => s.scrollIntoView({ block: "start" });
+    sidebar.append(b);
+    return b;
+  });
+  const print = document.createElement("button");
+  print.textContent = "打印 / 存为 PDF";
+  print.onclick = () => window.print();
+  sidebar.append(print);
+  root.prepend(sidebar);
+  const mark = () => {
+    const current = Math.max(
+      0,
+      sections.findLastIndex((s) => s.getBoundingClientRect().top < 100)
+    );
+    links.forEach((b, i) => b.classList.toggle("on", i === current));
+  };
+  window.addEventListener("scroll", mark, { passive: true, signal });
+  mark();
+  const mobile = document.createElement("select");
+  mobile.setAttribute("aria-label", "跳转到报告章节");
+  mobile.add(new Option("跳转章节", ""));
+  sections.forEach((s, i) => mobile.add(new Option(s.textContent, i)));
+  mobile.onchange = () => {
+    if (mobile.value !== "") links[Number(mobile.value)].click();
+    mobile.value = "";
+  };
+  root.prepend(mobile);
+  for (const t of article.querySelectorAll("table")) {
+    const wrap = document.createElement("div");
+    wrap.className = "study-table";
+    wrap.tabIndex = 0;
+    const headers = Array.from(t.rows[0].cells, (cell) => cell.textContent);
+    if (headers.length < 6 && t.tHead) wrap.classList.add("study-stack");
+    wrap.setAttribute("aria-label", t.rows[0].innerText);
+    t.before(wrap);
+    wrap.append(t);
+    for (const row of t.querySelectorAll("tbody tr")) {
+      for (const cell of row.cells) {
+        cell.dataset.column = headers[cell.cellIndex];
+        const match = cell.textContent
+          .trim()
+          .match(/^(\d+)\/(\d+)（[\d.]+%）$/);
+        if (!match || Number(match[2]) === 0) continue;
+        const bar = document.createElement("progress");
+        bar.max = Number(match[2]);
+        bar.value = Number(match[1]);
+        bar.setAttribute(
+          "aria-label",
+          row.cells[0].textContent +
+            " " +
+            t.rows[0].cells[cell.cellIndex].textContent
+        );
+        cell.append(bar);
+        cell.classList.add("frequency");
+      }
+    }
+  }
+  for (const cell of article.querySelectorAll(".study-stack td")) {
+    const value = document.createElement("div");
+    value.append(...cell.childNodes);
+    cell.append(value);
+  }
+  if (!jobCount) return;
+  const walker = document.createTreeWalker(article, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walker.nextNode())
+    if (/#\d+/.test(walker.currentNode.data)) nodes.push(walker.currentNode);
+  for (const node of nodes) {
+    if (node.parentElement.closest("a,code,pre,button")) continue;
+    const parts = node.data.split(/(#\d+)/g);
+    node.replaceWith(
+      ...parts.map((s) => {
+        if (!/^#\d+$/.test(s) || +s.slice(1) < 1 || +s.slice(1) > jobCount)
+          return s;
+        const b = document.createElement("button");
+        b.className = "study-ref";
+        b.textContent = s;
+        b.dataset.jd = s.slice(1);
+        b.title = "查看岗位原文 " + s;
+        return b;
+      })
+    );
+  }
+}
+
+enhanceStudy(document.querySelector('.hiring-study'));</script></body></html>

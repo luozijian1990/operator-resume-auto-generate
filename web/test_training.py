@@ -326,3 +326,17 @@ class Training(unittest.TestCase):
             ],
             "Updated",
         )
+        c.write(c.DATA / "recruiting/sample/roadmap.md", "# 学习路线")
+        c.write(c.DATA / "recruiting/sample/market.source.md", "# 内部源稿")
+        self.assertEqual(
+            self.client.get(
+                "/api/document?key=recruiting/sample/roadmap.md"
+            ).json()["body"],
+            "# 学习路线",
+        )
+        self.assertEqual(
+            self.client.get(
+                "/api/document?key=recruiting/sample/market.source.md"
+            ).status_code,
+            409,
+        )

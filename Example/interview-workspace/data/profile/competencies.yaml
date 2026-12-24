@@ -225,6 +225,8 @@ interviews:
   跨团队协作:
   - source: parcel-ops/R2/Q2
     score: 2
+  - source: tide-sre/R2/Q4
+    score: 4
   项目收益:
   - source: parcel-ops/R2/Q3
     score: 3
@@ -233,17 +235,32 @@ interviews:
   调度排障:
   - source: tide-sre/R1/Q2
     score: 4
+  容器排障:
+  - source: tide-sre/R1/Q4
+    score: 4
+  性能定界:
+  - source: tide-sre/R1/Q5
+    score: 4
+  告警治理:
+  - source: tide-sre/R1/Q6
+    score: 3
   业务决策:
   - source: tide-sre/R2/Q2
     score: 4
-  职业动机:
+  容量与成本:
+  - source: tide-sre/R2/Q5
+    score: 3
+  求职动机:
   - source: tide-sre/R3/Q1
     score: 4
-  岗位预期:
+  值班与红线:
   - source: tide-sre/R3/Q2
     score: 4
-  协作沟通:
+  协作与复盘:
   - source: tide-sre/R3/Q3
+    score: 4
+  预期与匹配:
+  - source: tide-sre/R3/Q4
     score: 4
 dimensions:
   系统资源:
@@ -353,7 +370,12 @@ dimensions:
     assisted: 0
   工作负载:
     group: 云原生
-    rounds: []
+    rounds:
+    - app: tide-sre
+      n: 1
+      index: 4
+      score: 4
+      dimension: 容器排障
     ids:
     - 20261105091500-demo
     - 20261106090000-demo
@@ -431,7 +453,12 @@ dimensions:
     assisted: 0
   告警治理:
     group: 可观测性
-    rounds: []
+    rounds:
+    - app: tide-sre
+      n: 1
+      index: 6
+      score: 3
+      dimension: 告警治理
     ids:
     - 20261215210913470952-f631db7e
     questions:
@@ -481,6 +508,11 @@ dimensions:
       index: 3
       score: 2
       dimension: 监控排障
+    - app: tide-sre
+      n: 1
+      index: 4
+      score: 4
+      dimension: 容器排障
     ids:
     - 20261103091500-demo
     - 20261103093000-demo
@@ -578,6 +610,11 @@ dimensions:
       index: 1
       score: 2
       dimension: 容量规划
+    - app: tide-sre
+      n: 2
+      index: 5
+      score: 3
+      dimension: 容量与成本
     ids:
     - 20261104090000-demo
     - 20261106090000-demo
@@ -636,6 +673,11 @@ dimensions:
       index: 3
       score: 3
       dimension: 项目收益
+    - app: tide-sre
+      n: 2
+      index: 5
+      score: 3
+      dimension: 容量与成本
     ids: []
     questions: []
     delayed: 0
@@ -661,10 +703,15 @@ dimensions:
       score: 4
       dimension: 职责边界
     - app: tide-sre
+      n: 2
+      index: 4
+      score: 4
+      dimension: 跨团队协作
+    - app: tide-sre
       n: 3
       index: 3
       score: 4
-      dimension: 协作沟通
+      dimension: 协作与复盘
     ids:
     - 20261118090000-demo
     - 20261128090000-demo
@@ -676,17 +723,12 @@ dimensions:
     assisted: 0
   回答组织:
     group: 表达与职业
-    rounds:
-    - app: tide-sre
-      n: 3
-      index: 3
-      score: 4
-      dimension: 协作沟通
+    rounds: []
     ids: []
     questions: []
     delayed: 0
     average: null
-    coverage: 样本有限
+    coverage: 未评估
     assisted: 0
   动机与预期:
     group: 表达与职业
@@ -695,12 +737,7 @@ dimensions:
       n: 3
       index: 1
       score: 4
-      dimension: 职业动机
-    - app: tide-sre
-      n: 3
-      index: 2
-      score: 4
-      dimension: 岗位预期
+      dimension: 求职动机
     ids: []
     questions: []
     delayed: 0

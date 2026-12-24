@@ -77,6 +77,10 @@ class CareerTests(unittest.TestCase):
         body.skills = x.skills
         r = career.resume(body)
         self.assertNotIn("工单", r["body"])
+        self.assertIn("**背景与痛点（S）**：失败", r["body"])
+        self.assertIn("**目标与职责（T）**：执行", r["body"])
+        self.assertIn("**核心动作与方案（A）**：回滚", r["body"])
+        self.assertIn("**量化结果与沉淀（R）**：恢复", r["body"])
         self.assertEqual(r["evidence"]["发布检查"], [v["id"]])
         x.previous = v["version"]
         x.id = v["id"]

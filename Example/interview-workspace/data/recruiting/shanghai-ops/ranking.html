@@ -1,0 +1,531 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>投递决策</title><style>.standalone {
+  --ink: #18263a;
+  --muted: #556881;
+  --line: #dfe5ef;
+  --soft: #f4f7fb;
+  --paper: #fff;
+  --blue: #304ebc;
+  --light: #eef2ff;
+  background: var(--paper);
+  color: var(--ink);
+  margin: 0;
+  padding: 34px 4vw 100px;
+  font: 16px/1.8 system-ui, "PingFang SC", sans-serif;
+}
+.standalone * {
+  box-sizing: border-box;
+}
+.hiring-study {
+  max-width: 1190px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 195px minmax(0, 1fr);
+  gap: clamp(18px, 3vw, 42px);
+  align-items: start;
+}
+.hiring-study aside {
+  position: sticky;
+  top: 20px;
+  max-height: 94vh;
+  overflow: auto;
+  border-left: 1px solid var(--line);
+  padding: 4px 0;
+  display: grid;
+  gap: 3px;
+}
+.hiring-study aside strong {
+  font-size: 13px;
+  color: var(--muted);
+  padding: 4px 10px 12px;
+}
+.hiring-study aside button,
+.study-ref {
+  cursor: pointer;
+  background: none;
+  border: 0;
+  color: var(--muted);
+  font: inherit;
+  font-size: 13px;
+  border-radius: 0;
+  text-align: left;
+  line-height: 1.6;
+  padding: 7px 10px;
+}
+.hiring-study aside button.on,
+.hiring-study aside button:hover {
+  color: var(--blue);
+  background: var(--light);
+  box-shadow: inset 3px 0 var(--blue);
+}
+.hiring-study aside button:last-child {
+  border-top: 1px solid var(--line);
+  margin-top: 10px;
+  padding-top: 14px;
+  color: var(--blue);
+}
+.hiring-study article {
+  min-width: 0;
+  line-height: 1.9;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+.hiring-study h1 {
+  font-size: clamp(24px, 2.6vw, 36px);
+  line-height: 1.4;
+  letter-spacing: -0.025em;
+  margin: 0 0 10px;
+}
+.hiring-study h1 + p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 0;
+}
+.hiring-study blockquote {
+  margin: 22px 0 32px;
+  padding: 18px 22px;
+  background: var(--light);
+  border-left: 4px solid var(--blue);
+  border-radius: 0 10px 10px 0;
+}
+.hiring-study blockquote p {
+  margin: 0;
+}
+.hiring-study h2 {
+  font-size: 24px;
+  line-height: 1.4;
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
+  margin: 50px 0 20px;
+  scroll-margin-top: 12px;
+}
+.hiring-study h2:first-of-type {
+  margin-top: 22px;
+}
+.hiring-study h3 {
+  font-size: 18px;
+  line-height: 1.6;
+  margin: 26px 0 10px;
+  color: var(--blue);
+}
+.hiring-study p {
+  margin: 9px 0 17px;
+}
+.hiring-study .study-ref {
+  font-weight: 600;
+  color: var(--blue);
+  padding: 0 3px;
+  font-size: 0.95em;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+}
+.hiring-study .study-ref:hover {
+  background: var(--light);
+}
+.study-table {
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin: 16px 0 22px;
+}
+.hiring-study table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.65;
+}
+.hiring-study table :is(td, th) {
+  white-space: normal;
+  padding: 11px 12px;
+  min-width: 94px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.hiring-study th {
+  background: var(--soft);
+  font-weight: 600;
+  color: var(--ink);
+}
+.hiring-study tr:last-child td {
+  border-bottom: none;
+}
+.hiring-study tr:hover {
+  background: var(--soft);
+}
+.hiring-study td.frequency {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.hiring-study progress {
+  display: block;
+  margin-top: 6px;
+  height: 6px;
+  appearance: none;
+  width: 100%;
+  border: 0;
+  border-radius: 4px;
+  background: var(--line);
+}
+.hiring-study progress::-webkit-progress-bar {
+  background: var(--line);
+  border-radius: 4px;
+}
+.hiring-study progress::-webkit-progress-value {
+  background: var(--blue);
+  border-radius: 4px;
+}
+.hiring-study > select {
+  display: none;
+}
+@media (max-width: 1100px) {
+  .hiring-study {
+    display: block;
+  }
+  .hiring-study aside {
+    display: none;
+  }
+  .hiring-study > select {
+    display: block;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    width: 100%;
+    padding: 10px;
+    font: inherit;
+    color: var(--blue);
+    border: 1px solid var(--line);
+    background: var(--paper);
+    margin-bottom: 16px;
+  }
+  .hiring-study h2 {
+    scroll-margin-top: 55px;
+  }
+  .hiring-study article {
+    font-size: 15px;
+  }
+  .hiring-study h2 {
+    font-size: 21px;
+  }
+  .hiring-study h3 {
+    font-size: 17px;
+  }
+  .hiring-study table {
+    min-width: 550px;
+  }
+}
+@media print {
+  .hiring-study {
+    display: block;
+  }
+  .hiring-study aside,
+  .hiring-study > select,
+  #market > .line {
+    display: none;
+  }
+  .hiring-study article {
+    font-size: 11pt;
+  }
+  .study-table {
+    overflow: visible;
+  }
+  .hiring-study table {
+    min-width: 0;
+    font-size: 8pt;
+  }
+  .hiring-study table :is(td, th) {
+    min-width: 0;
+    white-space: normal;
+    padding: 5px;
+  }
+  .hiring-study tr,
+  .hiring-study blockquote {
+    break-inside: avoid;
+  }
+  .hiring-study h2,
+  .hiring-study h3 {
+    break-after: avoid;
+  }
+}
+@media screen and (max-width: 660px) {
+  .study-stack :is(table, tbody, tr) {
+    display: block;
+    min-width: 0;
+  }
+  .study-stack thead {
+    display: none;
+  }
+  .study-stack tr + tr {
+    border-top: 1px solid var(--line);
+  }
+  .hiring-study .study-stack table td {
+    display: grid;
+    grid-template-columns: minmax(72px, 26%) minmax(0, 1fr);
+    gap: 3px 10px;
+    align-items: start;
+    border: 0;
+    white-space: normal;
+    padding: 7px 12px;
+  }
+  .hiring-study .study-stack td::before {
+    content: attr(data-column);
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .hiring-study .study-stack td:first-child {
+    background: var(--soft);
+    font-weight: 600;
+  }
+  .study-stack progress {
+    grid-column: 2;
+  }
+  .study-stack td .study-ref {
+    justify-self: start;
+  }
+  .study-stack td > div {
+    min-width: 0;
+  }
+}
+</style>
+<body class="standalone"><div class="hiring-study"><article><h1>投递决策</h1>
+<p>目标：跟进生产事件从发现、恢复到复盘与整改的全过程，并向容量与 SLO 治理延伸</p>
+<p>有效 36 个，已复核 10 个，参与排序 8 个，硬性冲突 2 个，待复核 26 个。</p>
+<p>从 36 个有效上海运维/SRE 岗位中，选取覆盖业务稳定性、云平台、AI 交付、可观测性与管理岗的 10 条代表岗位做深度排序与硬冲突排查；其余 26 条保留在候选池，不作负面定性。</p>
+<h2>优先行动</h2>
+<ol>
+<li><p>#58 高级运维工程师 · 试用期更看重应用故障分析与发布护航，还是数据库/中间件独立轮值？最近一次线上事故由谁跟进整改？</p>
+</li>
+<li><p>#1 SRE工程师（业务保障/服务SLA方向） · 开放平台的 SLO 与成本预算由值班 SRE 制定，还是由平台团队统一提供？AIOps 是入职必备还是加分项？</p>
+</li>
+<li><p>#59 游戏运维SRE · 团队目前值班轮换频率与夜间响应分工如何？AIOps 建设是入职前三个月核心目标还是长期规划？</p>
+</li>
+</ol>
+<p>优先推进 58 号（方向、年限、薪资全命中，首问确认三项中间件与整改权责）；同步准备 1 号（薪资天花板最高，需先用 3 天补齐容量复算短板再主投）；59 号作为多云/高可用备选，先核实轮值形态是否涉及固定夜班及 AIOps 权重。25/64/40 号薪资低于 25K 底线，仅作对照或谈薪试探。60 号（固定夜班）与 72 号（10 年管理）明确触发硬冲突，直接单列。</p>
+<h2>同口径比较</h2>
+<p>已评权重 100/100。未评项：无。按可评满分折算，不能据此预测录用概率。</p>
+<table>
+<thead>
+<tr>
+  <th>顺序</th>
+  <th>岗位</th>
+  <th>标价</th>
+  <th>结论</th>
+  <th>折算分</th>
+  <th>置信度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1</td>
+  <td>#58 高级运维工程师</td>
+  <td>24-45K·15薪</td>
+  <td>值得投递</td>
+  <td>83</td>
+  <td>高</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>#1 SRE工程师（业务保障/服务SLA方向）</td>
+  <td>30-60K·15薪</td>
+  <td>值得投递</td>
+  <td>79</td>
+  <td>中</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td>#59 游戏运维SRE</td>
+  <td>20-40K·16薪</td>
+  <td>值得投递</td>
+  <td>75</td>
+  <td>中</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td>#25 Infra基础架构运维工程师</td>
+  <td>15-20K</td>
+  <td>选择性投递</td>
+  <td>64</td>
+  <td>中</td>
+</tr>
+<tr>
+  <td>5</td>
+  <td>#64 DevOps / MLOps工程师（AI平台运维方向）</td>
+  <td>15-22K·13薪</td>
+  <td>选择性投递</td>
+  <td>62</td>
+  <td>中</td>
+</tr>
+<tr>
+  <td>6</td>
+  <td>#40 运维告警分析师(AlOps/可观测+线上面)</td>
+  <td>15-16K</td>
+  <td>选择性投递</td>
+  <td>56</td>
+  <td>中</td>
+</tr>
+<tr>
+  <td>7</td>
+  <td>#34 北美业务线（SRE）-AWS 为主 / 阿里云为辅</td>
+  <td>30-35K·13薪</td>
+  <td>选择性投递</td>
+  <td>63</td>
+  <td>中</td>
+</tr>
+<tr>
+  <td>8</td>
+  <td>#21 SRE运维架构师</td>
+  <td>35-65K</td>
+  <td>暂缓</td>
+  <td>46</td>
+  <td>高</td>
+</tr>
+</tbody>
+</table>
+<h2>判断依据</h2>
+<h3>#58 青禾互动科技 · 高级运维工程师</h3>
+<p>线上应用发布、值班与指标采集有直接经历，6 年经验覆盖 5–10 年要求，薪资 24–45K·15薪贴合 28–38K 预期。</p>
+<p>职业方向 23　技能 17　经验与职责 16　薪资 13　工作偏好 9　JD 清晰度 5</p>
+<p>风险：需证明至少三项中间件/存储的独立排障经验及公有云操作深度；面试官可能追问“发现异常→回滚决策→业务验收”的权限边界。 需确认：试用期更看重应用故障分析与发布护航，还是数据库/中间件独立轮值？最近一次线上事故由谁跟进整改？</p>
+<h3>#1 星穹智算科技 · SRE工程师（业务保障/服务SLA方向）</h3>
+<p>业务稳定性、SLO 与 Oncall 方向最契合，标价 30–60K·15薪空间最大，能复用结算业务恢复验证经验。</p>
+<p>职业方向 25　技能 13　经验与职责 13　薪资 15　工作偏好 8　JD 清晰度 5</p>
+<p>风险：容量规划与成本管理是明确职责（飞梭/栈灯模拟面均暴露估算短板），另需核实 5 年互联网经历口径及 Go/Python 脚本实操。 需确认：开放平台的 SLO 与成本预算由值班 SRE 制定，还是由平台团队统一提供？AIOps 是入职必备还是加分项？</p>
+<h3>#59 织梦互动娱乐 · 游戏运维SRE</h3>
+<p>20–40K·16薪符合预期，聚焦多云高可用、CI/CD、监控告警与故障恢复 SOP，与零售发布演练有较强迁移性。</p>
+<p>职业方向 22　技能 14　经验与职责 14　薪资 13　工作偏好 7　JD 清晰度 5</p>
+<p>风险：要求多云（阿里云/腾讯云/AWS）及 IaC 实操，且写明“参与值班轮换”与“主导 AIOps 建设”，需区分核心必需与团队愿景。 需确认：团队目前值班轮换频率与夜间响应分工如何？AIOps 建设是入职前三个月核心目标还是长期规划？</p>
+<h3>#25 云帆电商科技 · Infra基础架构运维工程师</h3>
+<p>电商大促与回滚保障场景高度相似，但标价 15–20K 低于 25K 月薪底线，仅作同向场景对照或谈薪探底。</p>
+<p>职业方向 22　技能 12　经验与职责 12　薪资 6　工作偏好 7　JD 清晰度 5</p>
+<p>风险：薪资上限低于个人底线；6 年总经验需核对其中电商基础设施占比，且覆盖多云与多中间件独立维护。 需确认：该岗位是否有高级/资深序列对应的薪资带宽？多云与数据库高可用是否均需单人值班兜底？</p>
+<h3>#64 灵犀数据科技 · DevOps / MLOps工程师（AI平台运维方向）</h3>
+<p>容器与发布检查可迁移，GPU 与私有化交付列为优先项；但 15–22K·13薪偏低且可能涉及客户交付。</p>
+<p>职业方向 18　技能 14　经验与职责 12　薪资 7　工作偏好 6　JD 清晰度 5</p>
+<p>风险：需核实企业交付是否包含长期驻场（触碰个人红线），以及模型服务上线验收的责任归属。 需确认：企业私有化交付是否需要驻场，单次周期多久？模型服务上线后的稳定性由交付还是研发兜底？</p>
+<h3>#40 知微软件服务 · 运维告警分析师(AlOps/可观测+线上面)</h3>
+<p>有告警路由维护与采集排障基础，可检验可观测性专项深度，但 15–16K 明显低于底线。</p>
+<p>职业方向 16　技能 13　经验与职责 10　薪资 5　工作偏好 7　JD 清晰度 5</p>
+<p>风险：岗位要求 5 年专项经验及可核实的告警降噪有效率指标，简历中标签清理与降噪尚缺同口径基线数据。 需确认：团队对“告警降噪成效”如何定义基线和验收？是否接受具备采集排障基础并从规则治理切入的候选人？</p>
+<h3>#34 某跨国软件企业 · 北美业务线（SRE）-AWS 为主 / 阿里云为辅</h3>
+<p>30–35K·13薪满足预期，容器排障有交集，但强绑定 AWS 为主/阿里云为辅、Java 诊断与英文协作。</p>
+<p>职业方向 20　技能 10　经验与职责 9　薪资 13　工作偏好 6　JD 清晰度 5</p>
+<p>风险：缺乏 AWS 生产架构设计与英文故障协调的直接证据，贸然投递通过率偏低。 需确认：面试是否包含全英文故障复盘与 Java 线程/堆内存诊断？AWS 与阿里云的实际工作占比是多少？</p>
+<h3>#21 艾迪智算服务 · SRE运维架构师</h3>
+<p>标价 35–65K 虽高，但职责聚焦智算集群架构选型与顶层设计，与当前“执行发布回滚与值班排障”经历落差过大。</p>
+<p>职业方向 10　技能 7　经验与职责 5　薪资 14　工作偏好 5　JD 清晰度 5</p>
+<p>风险：未见主导大规模智算集群或云平台整体架构选型的证据，容易在面试中被判定职责不匹配。 需确认：贵司是否另有面向生产稳定性与日常容器排障的 SRE 岗位？</p>
+<h2>硬性冲突 · 单独列出</h2>
+<h3>#60 澄明量化投资 · 系统运维工程师（夜班）</h3>
+<p>交易系统监控与 Linux/Shell 排障有一定交集，但岗位正文明确写明固定夜班（做1休1，20:30–08:30）。</p>
+<p>停止原因：明确要求固定夜班（20:30–08:30），与个人硬性红线冲突。</p>
+<p>风险：触发个人求职画像硬性红线（拒绝固定夜班），且要求 211 学历与流利英语口语。 需确认：团队是否有白班制或常规 On-call 轮值的系统运维岗位？</p>
+<h3>#72 漫游视频科技 · SRE负责人</h3>
+<p>有演练协同与值班记录经历，但未体现 10 年以上团队管理与组织级稳定性治理经验。</p>
+<p>停止原因：年限要求（10 年以上）明确不符，且缺团队管理与组织级治理证据。</p>
+<p>风险：6 年经验明确低于页面“10 年以上”硬门槛，且缺乏带团队与跨部门 SLO 预算治理证据。 需确认：是否有面向个人贡献者（IC）的高级 SRE 岗位？</p>
+<h2>多个岗位反复出现的缺口</h2>
+<p>跨岗位最集中的两类缺口：一是 1/25/59 号共同看重的容量估算与跨区余量核算；二是 58/1/25 号共同要求的中间件（MySQL/Redis/Kafka）独立排障边界。建议先用首问澄清团队实际分工，避免把“岗位不匹配”误判为自身短板。</p>
+<h2>待复核</h2>
+<p>#4、#5、#9、#11、#24、#27、#28、#29、#30、#36、#38、#39、#44、#46、#47、#50、#53、#55、#66、#67、#76、#83、#85、#90、#91、#93</p>
+</article></div>
+<script>"use strict";
+// The same reader runs in the workspace and in the offline HTML export.
+function enhanceStudy(root, jobCount, signal) {
+  const article = root.querySelector("article");
+  const sections = [...article.querySelectorAll("h2")];
+  const sidebar = document.createElement("aside");
+  const label = document.createElement("strong");
+  label.textContent = "报告目录";
+  sidebar.append(label);
+  const links = sections.map((s, i) => {
+    const b = document.createElement("button");
+    b.textContent = s.textContent;
+    b.onclick = () => s.scrollIntoView({ block: "start" });
+    sidebar.append(b);
+    return b;
+  });
+  const print = document.createElement("button");
+  print.textContent = "打印 / 存为 PDF";
+  print.onclick = () => window.print();
+  sidebar.append(print);
+  root.prepend(sidebar);
+  const mark = () => {
+    const current = Math.max(
+      0,
+      sections.findLastIndex((s) => s.getBoundingClientRect().top < 100)
+    );
+    links.forEach((b, i) => b.classList.toggle("on", i === current));
+  };
+  window.addEventListener("scroll", mark, { passive: true, signal });
+  mark();
+  const mobile = document.createElement("select");
+  mobile.setAttribute("aria-label", "跳转到报告章节");
+  mobile.add(new Option("跳转章节", ""));
+  sections.forEach((s, i) => mobile.add(new Option(s.textContent, i)));
+  mobile.onchange = () => {
+    if (mobile.value !== "") links[Number(mobile.value)].click();
+    mobile.value = "";
+  };
+  root.prepend(mobile);
+  for (const t of article.querySelectorAll("table")) {
+    const wrap = document.createElement("div");
+    wrap.className = "study-table";
+    wrap.tabIndex = 0;
+    const headers = Array.from(t.rows[0].cells, (cell) => cell.textContent);
+    if (headers.length < 6 && t.tHead) wrap.classList.add("study-stack");
+    wrap.setAttribute("aria-label", t.rows[0].innerText);
+    t.before(wrap);
+    wrap.append(t);
+    for (const row of t.querySelectorAll("tbody tr")) {
+      for (const cell of row.cells) {
+        cell.dataset.column = headers[cell.cellIndex];
+        const match = cell.textContent
+          .trim()
+          .match(/^(\d+)\/(\d+)（[\d.]+%）$/);
+        if (!match || Number(match[2]) === 0) continue;
+        const bar = document.createElement("progress");
+        bar.max = Number(match[2]);
+        bar.value = Number(match[1]);
+        bar.setAttribute(
+          "aria-label",
+          row.cells[0].textContent +
+            " " +
+            t.rows[0].cells[cell.cellIndex].textContent
+        );
+        cell.append(bar);
+        cell.classList.add("frequency");
+      }
+    }
+  }
+  for (const cell of article.querySelectorAll(".study-stack td")) {
+    const value = document.createElement("div");
+    value.append(...cell.childNodes);
+    cell.append(value);
+  }
+  if (!jobCount) return;
+  const walker = document.createTreeWalker(article, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walker.nextNode())
+    if (/#\d+/.test(walker.currentNode.data)) nodes.push(walker.currentNode);
+  for (const node of nodes) {
+    if (node.parentElement.closest("a,code,pre,button")) continue;
+    const parts = node.data.split(/(#\d+)/g);
+    node.replaceWith(
+      ...parts.map((s) => {
+        if (!/^#\d+$/.test(s) || +s.slice(1) < 1 || +s.slice(1) > jobCount)
+          return s;
+        const b = document.createElement("button");
+        b.className = "study-ref";
+        b.textContent = s;
+        b.dataset.jd = s.slice(1);
+        b.title = "查看岗位原文 " + s;
+        return b;
+      })
+    );
+  }
+}
+
+enhanceStudy(document.querySelector('.hiring-study'));</script></body></html>

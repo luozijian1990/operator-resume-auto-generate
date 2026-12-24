@@ -25,7 +25,7 @@ with tempfile.TemporaryDirectory(prefix="interview-example-") as temp:
     # Only list demo plans, even when private offline plans exist in the checkout.
     core.ROOT = root
     shutil.copytree("Example/interview-workspace/data", core.DATA)
-    # Real JD samples are private and opt-in, even for a local preview.
+    # Optional private local-market override when explicitly enabled.
     if os.getenv("RECRUIT_EXAMPLE") == "1":
         for report in Path("Example/interview-workspace/local-market").glob("*/result.yaml"):
             dest = core.DATA / "recruiting" / report.parent.name

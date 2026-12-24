@@ -1,4 +1,55 @@
 "use strict";
+function splitLayers(raw) {
+  const s = String(raw || "").trim();
+  const re = /(?:^|\n)\s*\[(L\d+)\]\s*/g;
+  const parts = [];
+  let m;
+  while ((m = re.exec(s))) {
+    parts.push({ level: m[1], start: m.index + m[0].length, head: m.index });
+  }
+  if (!parts.length) return null;
+  return parts.map((p, idx) => ({
+    level: p.level,
+    text: s
+      .slice(p.start, idx + 1 < parts.length ? parts[idx + 1].head : s.length)
+      .trim(),
+  }));
+}
+function renderQA(q) {
+  const qs = splitLayers(q.question);
+  const as = splitLayers(q.answer);
+  if (qs && as) {
+    const mapQ = new Map(qs.map((x) => [x.level, x.text]));
+    const mapA = new Map(as.map((x) => [x.level, x.text]));
+    const levels = [
+      ...new Set([...qs.map((x) => x.level), ...as.map((x) => x.level)]),
+    ];
+    return levels
+      .map((lvl) => {
+        const qt = mapQ.get(lvl);
+        const at = mapA.get(lvl);
+        return (
+          '<div class="qa-turn">' +
+          (qt
+            ? '<div class="qa-q"><span class="qa-lvl">' +
+              e(lvl) +
+              "</span><span>" +
+              inline(qt) +
+              "</span></div>"
+            : "") +
+          (at ? '<blockquote class="qa-a">' + inline(at) + "</blockquote>" : "") +
+          "</div>"
+        );
+      })
+      .join("");
+  }
+  return (
+    text(q.question) +
+    '<blockquote class="qa-a">' +
+    inline(q.answer) +
+    "</blockquote>"
+  );
+}
 const paths = () => data.docs;
 const docTitle = (key, doc) => doc?.title || key;
 const docHref = (k) => "read/" + encodeURIComponent(k);
@@ -68,11 +119,10 @@ function report(tab = "flow") {
                   "　" +
                   e(q.dimension) +
                   "</summary>" +
-                  text(q.question) +
-                  "<blockquote>" +
-                  e(q.answer) +
-                  "</blockquote>" +
-                  text(q.score + "/5 · " + q.reason) +
+                  renderQA(q) +
+                  '<div class="qa-score">' +
+                  e(q.score + "/5 · " + q.reason) +
+                  "</div>" +
                   "</details>",
               )
               .join("")

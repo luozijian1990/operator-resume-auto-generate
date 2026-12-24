@@ -73,10 +73,17 @@ def documents():
         ("profile", c.DATA / "profile"),
         ("legacy", c.LEGACY),
         ("applications", c.APPS),
+        ("recruiting", c.DATA / "recruiting"),
     ]:
-        for p in folder.glob("*/**/*.md" if name == "applications" else "*.md"):
-            if p.name in ("SCHEMA.md", "resume.md") or not p.resolve().is_relative_to(
-                folder.resolve()
+        pattern = (
+            "*/**/*.md"
+            if name == "applications"
+            else "*/*.md" if name == "recruiting" else "*.md"
+        )
+        for p in folder.glob(pattern):
+            if (
+                p.name in ("SCHEMA.md", "resume.md", "market.source.md")
+                or not p.resolve().is_relative_to(folder.resolve())
             ):
                 continue
             key = name + "/" + p.relative_to(folder).as_posix()

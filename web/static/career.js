@@ -65,7 +65,7 @@ function careerPage(page, d, selected) {
   const root = $("cv-body");
   const groupOptions = [...new Set(d.jobs.map((j) => j.group))];
   const jobPicker = () =>
-    `<div class="row">${choices(
+    `<div class="cv-picker">${choices(
       "batch",
       "样本批次",
       d.runs.map((r) => [r.run, r.run]),
@@ -299,7 +299,12 @@ function careerPage(page, d, selected) {
               .filter(Boolean)
               .join(" · ")
           )}
- <p>${e(v.action || v.problem)}</p><p>${e(v.result)}</p>
+ <div class="cv-star">
+  ${v.problem ? `<div class="cv-star-row"><b>S · 背景痛点</b><span>${inline(v.problem)}</span></div>` : ""}
+  ${v.role ? `<div class="cv-star-row"><b>T · 目标职责</b><span>${inline(v.role)}</span></div>` : ""}
+  ${v.action ? `<div class="cv-star-row"><b>A · 核心动作</b><span>${inline(v.action)}</span></div>` : ""}
+  ${v.result ? `<div class="cv-star-row"><b>R · 量化结果</b><span>${inline(v.result)}</span></div>` : ""}
+ </div>
  ${note(
    m.count
      ? `正文技能交集 ${m.count} 个岗位 · ${m.skills.join("、")}`

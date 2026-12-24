@@ -44,7 +44,10 @@ def validate_materials():
         for dest in re.findall(r"\]\(([^)]+)\)", file.read_text()):
             if not dest.startswith(("https:", "http:", "#")):
                 assert (file.parent / dest.split("#")[0]).is_file(), (file, dest)
-    print("OK · 2 个项目、60 题、60 份原答与逐题评分、文档链接")
+    wf = (APP / "workflow.md").read_text()
+    assert "5/15" in wf and "3.50/5" in wf and "3.60/5" in wf
+    assert "作答 5/15" in (APP / "practice/report.md").read_text()
+    print("OK · 2 个项目、60 题、60 份原答与逐题评分、文档链接与跨文档口径")
 
 
 def replay():
@@ -55,11 +58,14 @@ def replay():
     scores = []
     for key in core.refs(JOB):
         folder = SOURCE / "questions" / key
-        (saved,) = [
+        matches = [
             t
             for t in map(core.read, (folder / "attempts").glob("*.yaml"))
             if t["application"] == JOB
         ]
+        if not matches:
+            continue
+        (saved,) = matches
         draft = {k: saved[k] for k in ("answer", "note", "grade", "assisted", "star")}
         core.save(JOB, key, dict(draft, revision=0), True)
         (fresh,) = core.history(key)
@@ -71,8 +77,9 @@ def replay():
         assert actual["evaluation"]["score"] == review["score"]
         if not actual["assisted"]:
             scores.append(review["score"])
+    assert len(core.refs(JOB)) == 15
     assert len(scores) == 4 and mean(scores) == 77.25
-    print("OK · 5 道专项提交，独立 4 题均分 77.25，参考后 1 题")
+    print("OK · 15 题专项计划，已答 5 道（独立 4 题均分 77.25，参考后 1 题）")
     for n in (1, 2, 3):
         result = core.read(APP / f"interviews/{n}.yaml")
         assert len(core.gate(JOB, n)) == n - 1

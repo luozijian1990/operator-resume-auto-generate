@@ -87,15 +87,62 @@
 }
 .cv-form label,
 .cv-form legend,
-#career .row label {
+#career .row label,
+.cv-picker label {
   font-size: 14px;
   color: var(--muted);
 }
-.cv-form :is(input:not([type="checkbox"]), select, textarea),
-#career .row select {
+.cv-form :is(input:not([type="checkbox"]), textarea) {
   display: block;
   width: 100%;
+  max-width: 100%;
   margin: 7px 0 0;
+  color: var(--ink);
+}
+.cv-form select,
+#career .row select,
+.cv-picker select {
+  width: 100%;
+  max-width: 100%;
+  margin: 7px 0 0;
+  color: var(--ink);
+  text-overflow: ellipsis;
+}
+.cv-picker {
+  display: grid;
+  grid-template-columns: minmax(180px, 240px) minmax(0, 1fr);
+  gap: 16px;
+  align-items: end;
+  margin: 14px 0 10px;
+}
+.cv-picker label {
+  margin: 0;
+  min-width: 0;
+}
+.cv-star {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0;
+  padding: 12px 14px;
+  background: var(--soft);
+  border-radius: 10px;
+}
+.cv-star-row {
+  display: grid;
+  grid-template-columns: 98px minmax(0, 1fr);
+  gap: 10px;
+  align-items: baseline;
+  font-size: 14px;
+  line-height: 1.65;
+}
+.cv-star-row b {
+  color: var(--blue);
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.cv-star-row span {
+  white-space: pre-wrap;
   color: var(--ink);
 }
 #career .row label {
@@ -180,7 +227,9 @@
 @media (max-width: 720px) {
   .cv-grid,
   .cv-form,
-  .cv-split {
+  .cv-split,
+  .cv-picker,
+  .cv-star-row {
     grid-template-columns: minmax(0, 1fr);
   }
   .cv-stats {

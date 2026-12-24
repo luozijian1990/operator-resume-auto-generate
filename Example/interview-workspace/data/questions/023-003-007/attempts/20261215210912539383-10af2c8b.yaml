@@ -1,10 +1,19 @@
-answer: 先核对上次退出原因和重启前内存曲线。137 不能单独定性。若事件有 Liveness probe failed 和 Killing，就用时间戳关联慢启动日志；若是 OOMKilled，再比对容器内存上限和节点压力。先用单副本验证启动探针，观察重启次数和请求延迟。
-note: 区分启动探针、存活探针和就绪探针。
+answer: '区分 CrashLoopBackOff 是 OOMKilled 还是 LivenessProbe 探针误杀，不能只看 `Exit Code 137`（因为 SIGKILL 信号退出码都是 137，cgroup OOM 和 kubelet 探针超时强杀都会产生 137），必须做多源证据交叉验证：
+
+  1. 先查 Pod 终止原因与事件：`kubectl describe pod <pod>` 重点看两处：
+     - `Last State: Terminated` 中的 `Reason`：若明确为 `OOMKilled`，优先怀疑内存触顶；若为 `Error` 或 `Completed` 但退出码 137，需结合 `Events` 确认。
+     - `Events` 中是否出现 `Liveness probe failed: HTTP probe failed / context deadline exceeded` 后紧跟 `Killing: Container failed liveness probe, will be restarted`——这是探针误杀的直接铁证。
+  2. 交叉核对宿主机内核与内存监控：
+     - 查节点 `dmesg -T | grep -iE "oom|killed process"`（或 `/var/log/messages`），确认内核是否因容器 cgroup 内存超限触发 `Memory cgroup out of memory: Killed process`。
+     - 查 Prometheus 中 `container_memory_working_set_bytes` 与 `kube_pod_container_resource_limits{resource="memory"}` 曲线，看重启前瞬间是否贴近 Limit（注意要看 working_set 而非 RSS，且需警惕瞬时尖峰未被 30s 抓取周期采到）。
+  3. 排查应用启动/运行日志：`kubectl logs <pod> --previous` 检查 JVM 是否报 `OutOfMemoryError`、或因 Full GC STW 导致健康检查接口超时（常见复合场景：内存紧张 → 频繁 Full GC → 响应超时 → 被探针强杀，看起来像探针误杀，根因仍是内存/GC）。
+  4. 针对性修复与验证：若是探针误杀，检查 `initialDelaySeconds` 是否小于冷启动耗时、改用 `startupProbe` 保护启动阶段，且确保 `livenessProbe` 不依赖外部数据库/下游避免级联重启；若是 OOM，结合 heap dump 排查内存泄漏或合理调大 Limit 并配置 JVM `-XX:MaxRAMPercentage`。'
+note: 本次参考了标准答案中关于“Full GC 引发探针超时复合场景”及 working_set 监控口径的提示，已标记为参考后作答，需下周独立复测。
 grade: 2
 star: false
 assisted: true
-revision: 2
+revision: 1
 id: 20261215210912539383-10af2c8b
 application: tide-sre
 question: 023-003-007
-submitted: '2026-12-13T10:15:00+08:00'
+submitted: '2026-12-13T10:26:00+08:00'

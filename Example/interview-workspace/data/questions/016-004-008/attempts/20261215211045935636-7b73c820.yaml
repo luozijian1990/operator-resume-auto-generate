@@ -1,7 +1,12 @@
-answer: '先分清 up=0 和查不到序列。前者查 Targets 的最后抓取错误，从 Prometheus 所在网络验证解析、端口、TLS 和 /metrics 返回码。后者对照预期实例清单、服务发现和 relabel 丢弃规则。
+answer: '排查 Target down 或看板指标消失，必须从 Prometheus 采集端倒推，先分清“目标存在但抓取失败（`up == 0`）”与“目标直接从采集列表消失（查不到 `up` 序列）”两条分支，不能只看 Exporter 本机正常就下结论：
 
-  只修正有证据的环节。恢复后跨两个抓取周期核对目标数量、up 和关键指标新鲜度，再确认告警恢复。'
-note: 单靠 up=0 捕获不到消失的目标；补充预期清单对账。
+  1. 先查 Prometheus 服务端 Status → Targets 与 Service Discovery：
+     - **分支 A：目标在 Targets 中但状态为 DOWN（`up == 0`）**：直接读取 `lastError` 和 `lastScrapeDuration`。常见原因包括：① 网络/安全组/NetworkPolicy 拦截（从 Prometheus Pod/节点所在网络执行 `curl -vk --max-time 5 http(s)://<target>:<port>/metrics` 复现，而非在目标本机 curl）；② `context deadline exceeded` 抓取超时（目标指标过多或 Exporter 慢查询导致超过 `scrape_timeout`）；③ TLS 证书过期、BasicAuth/Bearer Token 失效（返回 401/403）；④ `sample_limit` 超限被服务端拒收。
+     - **分支 B：目标根本不在 Targets 列表里**：核对 Service Discovery 原始发现结果，确认是否因标签变化被 `relabel_configs` 的 `keep/drop` 规则误过滤；若为双副本/分片采集（如 Prometheus Operator shards），确认目标是否迁移到了另一分片或 ServiceMonitor/PodMonitor 的 `namespaceSelector` 未命中。
+  2. 再核对 Exporter 本机状态：确认进程是否 OOM/挂死、端口监听地址是否误绑 `127.0.0.1` 导致外部不可达、以及 `/metrics` 输出格式是否合法。
+  3. 最小改动与恢复验收：只修复已证实的环节；恢复后连续观察 2 个 `scrape_interval`（如 60 秒），核对：① 预期实例数与实际在线 Target 数一致；② `up == 1` 且核心业务指标的 `timestamp()` 持续推进；③ Alertmanager 中对应 `TargetDown` 告警已自动 Resolved 且收到恢复通知。
+  4. 监控自身防漏报：配置 `up == 0` 持续 2–3 个周期告警，同时对关键核心 job 配置 `absent(up{job="settlement"})` 防整个目标列表消失时静默失明。'
+note: 复测重点：单靠 up==0 捕获不到消失的目标，必须用预期清单对账 + absent() 兜底；网络验证必须从 Prometheus 侧发起。
 grade: 3
 star: true
 assisted: false

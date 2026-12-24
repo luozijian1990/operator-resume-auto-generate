@@ -6,7 +6,7 @@
 
 [快速开始](#快速开始) · [完整工作流](#工作流) · [四阶段案例](Example/interview-workspace/data/applications/tide-sre/workflow.md) · [60 项能力模型图谱](Project-Skills/atlas/index.html) · [本地资料契约](shared/career.md)
 
-[![面试工作台概览，继续练习、待办和近期岗位](Example/interview-workspace/screenshots/home.png)](Example/interview-workspace/screenshots/home.png)
+[![求职工作台全景概览：市场有效岗位、项目素材、定制简历与下一步行动](Example/interview-workspace/screenshots/career.png)](Example/interview-workspace/screenshots/career.png)
 
 ## 为什么要保留每一次回答
 
@@ -33,23 +33,44 @@
 
 ## 看一次完整训练
 
-运行 `./Example/interview-workspace/preview.sh`（Windows：`.\Example\interview-workspace\preview.bat`）可在临时副本中交互体验完整示例工作台，并打开[四阶段流程图](http://127.0.0.1:8766/#report/tide-sre)。点击下方截图可查看原图：
+运行 `./Example/interview-workspace/preview.sh`（Windows：`.\Example\interview-workspace\preview.bat`）可在临时副本中交互体验**覆盖全部 18 个 Skill、5 大分组 15 个页面**的完整示例工作台（已内置 93 条脱敏上海运维/SRE 岗位样本、林舟 5 项带边界的项目素材、4 份定制简历、3 份单岗深挖、5 份申请与 8 轮模拟面试）。打开[求职概览](http://127.0.0.1:8766/#career)或[四阶段流程图](http://127.0.0.1:8766/#report/tide-sre)即可体验，点击下方截图可查看原图：
 
-| 四阶段求职流程                                                                                                         | 节点摘要与详情                                                                                                             |
-| ---------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| [![四阶段求职流程](Example/interview-workspace/screenshots/flow.png)](Example/interview-workspace/screenshots/flow.png) | [![节点摘要与详情](Example/interview-workspace/screenshots/drawer.png)](Example/interview-workspace/screenshots/drawer.png) |
+| 招聘分析与技能雷达（93 条清洗出 36 条有效岗） | 多岗投递排序与硬冲突单列 |
+| --- | --- |
+| [![招聘分析与技能雷达](Example/interview-workspace/screenshots/market.png)](Example/interview-workspace/screenshots/market.png) | [![多岗投递排序与硬冲突单列](Example/interview-workspace/screenshots/market-ranking.png)](Example/interview-workspace/screenshots/market-ranking.png) |
 
-| 独立作答与辅助面板                                                                                                                 | 同题两次回答对比                                                                                                             |
-| ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| [![独立作答与辅助面板](Example/interview-workspace/screenshots/practice.png)](Example/interview-workspace/screenshots/practice.png) | [![同题两次回答对比](Example/interview-workspace/screenshots/review.png)](Example/interview-workspace/screenshots/review.png) |
+| 单岗深度拆解（证据映射与面试追问） | 阶段学习路线与复测验收 |
+| --- | --- |
+| [![单岗深度拆解](Example/interview-workspace/screenshots/market-dive.png)](Example/interview-workspace/screenshots/market-dive.png) | [![阶段学习路线与复测验收](Example/interview-workspace/screenshots/market-roadmap.png)](Example/interview-workspace/screenshots/market-roadmap.png) |
 
-| 模拟面试时间与结果                                                                                                                     | 跨轮疑虑追踪                                                                                                                   |
-| -------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| [![模拟面试时间与结果](Example/interview-workspace/screenshots/interviews.png)](Example/interview-workspace/screenshots/interviews.png) | [![跨轮疑虑追踪](Example/interview-workspace/screenshots/interview.png)](Example/interview-workspace/screenshots/interview.png) |
+| 项目素材库（来源与职责边界） | 多版本简历管理（基础 / 方向 / 岗位定制） |
+| --- | --- |
+| [![项目素材库](Example/interview-workspace/screenshots/projects.png)](Example/interview-workspace/screenshots/projects.png) | [![多版本简历管理](Example/interview-workspace/screenshots/resumes.png)](Example/interview-workspace/screenshots/resumes.png) |
 
-| 跨岗位复盘                                                                                                             | 档案快照与复测                                                                                                               |
-| ---------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| [![跨岗位复盘](Example/interview-workspace/screenshots/reader.png)](Example/interview-workspace/screenshots/reader.png) | [![档案快照与复测](Example/interview-workspace/screenshots/profile.png)](Example/interview-workspace/screenshots/profile.png) |
+| 四阶段求职流程 | 同题两次回答对比（58 → 92 分） |
+| --- | --- |
+| [![四阶段求职流程](Example/interview-workspace/screenshots/flow.png)](Example/interview-workspace/screenshots/flow.png) | [![同题两次回答对比](Example/interview-workspace/screenshots/review.png)](Example/interview-workspace/screenshots/review.png) |
+
+| 模拟面试时间与结果 | 长期能力档案与复测趋势 |
+| --- | --- |
+| [![模拟面试时间与结果](Example/interview-workspace/screenshots/interviews.png)](Example/interview-workspace/screenshots/interviews.png) | [![长期能力档案与复测趋势](Example/interview-workspace/screenshots/profile.png)](Example/interview-workspace/screenshots/profile.png) |
+
+<details>
+<summary><strong>展开查看更多页面截图（求职画像 / 能力差距 / 练习概览 / 辅助答题 / 技术一面详情 / 跨岗位复盘）</strong></summary>
+
+| 求职画像与硬红线 | 能力差距与缺证核查 |
+| --- | --- |
+| [![求职画像](Example/interview-workspace/screenshots/preferences.png)](Example/interview-workspace/screenshots/preferences.png) | [![能力差距](Example/interview-workspace/screenshots/growth.png)](Example/interview-workspace/screenshots/growth.png) |
+
+| 练习概览 | 独立作答与辅助面板 |
+| --- | --- |
+| [![练习概览](Example/interview-workspace/screenshots/home.png)](Example/interview-workspace/screenshots/home.png) | [![独立作答与辅助面板](Example/interview-workspace/screenshots/practice.png)](Example/interview-workspace/screenshots/practice.png) |
+
+| 技术一面原答与评分 | 跨岗位复盘阅读 |
+| --- | --- |
+| [![技术一面原答与评分](Example/interview-workspace/screenshots/interview.png)](Example/interview-workspace/screenshots/interview.png) | [![跨岗位复盘阅读](Example/interview-workspace/screenshots/reader.png)](Example/interview-workspace/screenshots/reader.png) |
+
+</details>
 
 ## 工作流
 
@@ -257,14 +278,15 @@
 
 ### 完整端到端样板（推荐先看）
 
-以虚构候选人 **林舟 × 潮汐集市高级 SRE** 为主线，完整演示 5 份申请、42 次专项作答、8 轮模拟面试与 60 题项目自查的全过程。运行 `./Example/interview-workspace/preview.sh`（Windows：`.\Example\interview-workspace\preview.bat`）即可在临时副本中交互体验，或直接阅读各阶段文件：
+以虚构候选人 **林舟** 为主线，完整串联 **18 个 Skill**：从 93 条上海运维/SRE 招聘样本（脱敏）清洗与求职画像出发，沉淀 5 项带职责边界的项目素材与 4 份定制简历，完成多岗排序、3 份单岗深挖、阶段学习路线图、60 题项目自查、42 次专项刷题、8 轮模拟面试（含面试官介入边界与反问单列）及长期能力档案。运行 `./Example/interview-workspace/preview.sh`（Windows：`.\Example\interview-workspace\preview.bat`）即可在临时副本中交互体验，或直接阅读各阶段文件：
 
 | 阶段 | 核心产出文件 |
 | :--- | :--- |
-| 1. 简历准备 | [完整申请总览](Example/interview-workspace/data/applications/tide-sre/workflow.md) · [原始 JD](Example/interview-workspace/data/applications/tide-sre/jd.md) · [项目筛选](Example/interview-workspace/data/applications/tide-sre/preparation/03-selection.md) · [诊断与评分](Example/interview-workspace/data/applications/tide-sre/preparation/04-diagnosis.md) · [投递版简历](Example/interview-workspace/data/applications/tide-sre/preparation/05-optimized.md) |
+| 0. 市场与画像 | [市场研究报告（93 条样本）](Example/interview-workspace/data/recruiting/shanghai-ops/market.md) · [多岗投递排序与硬冲突](Example/interview-workspace/data/recruiting/shanghai-ops/ranking.md) · [#58 主攻岗深挖](Example/interview-workspace/data/recruiting/shanghai-ops/dive-58.md) · [#1 冲刺岗深挖](Example/interview-workspace/data/recruiting/shanghai-ops/dive-1.md) · [阶段学习路线图](Example/interview-workspace/data/recruiting/shanghai-ops/roadmap.md) |
+| 1. 盘点与简历 | [完整申请总览](Example/interview-workspace/data/applications/tide-sre/workflow.md) · [18-Skill 交接单](Example/interview-workspace/data/applications/tide-sre/preparation/10-handoff.md) · [项目筛选](Example/interview-workspace/data/applications/tide-sre/preparation/03-selection.md) · [30 秒快读 + STAR 改写 + 去 AI 腔](Example/interview-workspace/data/applications/tide-sre/preparation/04-diagnosis.md) · [投递版简历](Example/interview-workspace/data/applications/tide-sre/preparation/05-optimized.md) |
 | 2. 面试备考 | [自查题单](Example/interview-workspace/data/applications/tide-sre/preparation/06-questions.md) · [逐题评估](Example/interview-workspace/data/applications/tide-sre/preparation/08-assessment.md) · [专项刷题计划](Example/interview-workspace/data/applications/tide-sre/practice/plan.yaml) · [批改报告](Example/interview-workspace/data/applications/tide-sre/practice/report.md) |
-| 3. 三轮模拟面试 | [技术一面](Example/interview-workspace/data/applications/tide-sre/interviews/1.yaml) · [部门经理二面](Example/interview-workspace/data/applications/tide-sre/interviews/2.yaml) · [HR 终面](Example/interview-workspace/data/applications/tide-sre/interviews/3.yaml) · [跨轮疑虑追踪](Example/interview-workspace/data/applications/tide-sre/risks.yaml) |
-| 4. 复盘与能力沉淀 | [单岗位复盘](Example/interview-workspace/data/applications/tide-sre/summary.md) · [跨岗位五份申请对比](Example/interview-workspace/data/reports/2026-12-15-summary.md) · [能力档案与复测计划](Example/interview-workspace/data/profile/能力档案.md) |
+| 3. 三轮模拟面试 | [技术一面](Example/interview-workspace/data/applications/tide-sre/interviews/1.yaml)（[反馈与反问](Example/interview-workspace/data/applications/tide-sre/round-1.md)） · [部门经理二面](Example/interview-workspace/data/applications/tide-sre/interviews/2.yaml)（[反馈与反问](Example/interview-workspace/data/applications/tide-sre/round-2.md)） · [HR 终面](Example/interview-workspace/data/applications/tide-sre/interviews/3.yaml) · [跨轮疑虑追踪](Example/interview-workspace/data/applications/tide-sre/risks.yaml) |
+| 4. 复盘与能力沉淀 | [单题回答教练复盘](Example/interview-workspace/data/applications/tide-sre/preparation/11-answer-coach.md) · [单岗位复盘](Example/interview-workspace/data/applications/tide-sre/summary.md) · [跨岗位五份申请对比](Example/interview-workspace/data/reports/2026-12-15-summary.md) · [能力档案与复测计划](Example/interview-workspace/data/profile/能力档案.md) |
 
 配套参考资料：[60 项 SRE 能力模型交互图谱](Project-Skills/atlas/index.html) · [能力模型索引](Project-Skills/README.md) · [10 个运维项目模板（含可采集指标口径）](Example.md)
 

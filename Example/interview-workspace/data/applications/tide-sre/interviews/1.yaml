@@ -1,27 +1,70 @@
-decision: pass
-strengths: Q1 能用业务错误率判断影响，Q2 能根据调度事件缩小范围。
-concerns: Q3 把本机正常当成采集链路正常。Q1 说的是参与回滚，尚未核实谁有决策权。
-focus: 经理面核对值班权限、演练收益与监控失明下的放量决策。
-qa:
-- dimension: 发布恢复
-  question: 新副本已 Ready，结算失败率却上升，如何处置？追问：你能决定回滚吗？
-  answer: 先停止放量，按版本对照结算错误和订单量。核实数据兼容后请当班负责人批准回滚，我执行并用合成订单确认。上次我负责盯盘和操作，没有最终审批权。
-  score: 4
-  reason: 能区分技术就绪和业务恢复，明确职责；未交代审批人失联时的安排。
-- dimension: 调度排障
-  question: 集群 CPU 只有三成却调度失败，你如何证明原因？
-  answer: 取一个 Pending Pod 看事件和 PodScheduled，再对照每台候选节点的 requests 与 allocatable。如果有强亲和再看可选节点是否被限制到同一个区。
-  score: 4
-  reason: 能按节点验证假设，未覆盖存储约束。
-- dimension: 监控排障
-  question: 同事能在 Exporter 主机看到指标，但看板空了，怎样排查？
-  answer: 我会先看本机进程和指标返回，如果都正常就认为采集没问题，再去改看板的查询范围。
-  score: 2
-  reason: 缺少采集端验证，无法排除目标已被移除。
 application: tide-sre
 round: 1
 role: 技术一面
-ended: '2026-12-13T15:45:00+08:00'
 source: mock
-score: 3.33
 started: '2026-12-13T15:00:00+08:00'
+ended: '2026-12-13T15:52:00+08:00'
+decision: pass
+score: 3.5
+strengths: Q1/Q4/Q5 具备较强的线上故障定界意识，能把容器健康与业务恢复分开验证，面对连接池抖动能克制全量重启冲动；Q2 调度排障命令与思路扎实。
+concerns: Q3 监控采集排障存在明显盲区（把 Exporter 本机正常等同于采集链路正常，经方向提示后仍未形成完整的服务发现排查链路）；Q1 对审批人失联和不可逆 DB 变更的应急预案偏薄；Q6 对 Alertmanager HA 集群脑裂重复通知细节不深。
+focus: 经理面重点核实回滚审批权限与失联升级机制、大促监控失明下的放量决策、演练收益是否可量化，以及跨团队推动清单落地的真实细节。
+qa:
+- dimension: 发布恢复
+  question: |
+    [L1] 结算服务滚动发布时，新版本 Pod 已经全部 Ready，但结算失败率从 0.1% 涨到 3.5%，你怎么处置？
+    [L2] 你在简历里写参与回滚演练，生产上你有权直接决定回滚吗？如果这次发布带了数据库字段变更怎么办？
+    [L3] 如果当班审批人正好失联 10 分钟、失败率还在继续涨，你会怎么处理？
+  answer: |
+    [L1] 第一时间执行 `kubectl rollout pause` 并暂停流水线/ArgoCD 自动同步，避免异常新版本继续扩量。随后按发布版本拆分网关日志与结算成功率、订单量，抽样失败请求交给支付研发确认是代码逻辑、配置还是下游支付通道问题。
+    [L2] 我在生产上没有最终回滚审批权，属于当班负责人拍板、我负责举证与执行回滚。回滚前我会先拉支付研发和 DBA 核对是否含不可逆 DB Schema 或消息体变更：若向后兼容，经批准执行 `kubectl rollout undo` 并用合成订单 + 客服失败单量双端验收；若不兼容，则不能硬回滚代码，需切功能开关降级或走热修复前滚。
+    [L3] 卡壳点：审批人失联场景我之前演练里没覆盖过，现场我会按升级链联系二级备份负责人或研发负责人，同时先冻结发布不再放量，但具体超过几分钟可以直接越级止损，当时团队没有明文阈值。
+  score: 4
+  reason: 无方向提示下独立区分了技术就绪与业务恢复，如实交代了审批权边界和 DB 兼容性判断；L3 暴露出审批人失联升级阈值未前置定义。
+- dimension: 调度排障
+  question: |
+    [L1] 72 节点集群整体 CPU 利用率只有 30%，内存不到 50%，但大促扩容时几十个新 Pod 一直 Pending，你怎么证明根因？
+    [L2] 具体用哪些命令区分是内存碎片、强反亲和性还是节点污点？
+    [L3] 如果排查发现是因为挂载了单可用区云盘 PVC 把调度锁死在满载的 AZ-A，你怎么处理？
+  answer: |
+    [L1] 集群平均利用率低不代表能调度，调度器看的是单节点 `Allocatable - 已分配 Requests` 以及各类硬约束。
+    [L2] 第一步 `kubectl describe pod <pending-pod>` 直接看 `Events` 里的 `FailedScheduling` 统计（比如多少节点 Insufficient memory、多少不匹配 nodeAffinity、多少有未容忍 Taint）。第二步挑候选节点跑 `kubectl describe node` 核对 `Allocated resources` 里的 Requests 占比，判断是否因历史虚高 Requests 或碎片（每台剩 3Gi 但新 Pod 要 4Gi）导致装不下。第三步检查 Deployment 的 `podAntiAffinity` 硬规则和 `topologySpreadConstraints`。
+    [L3] 卡壳点：日常结算服务偏无状态，有状态单 AZ 云盘锁定我实际操作不多。思路上是先看能不能把同 AZ 里可迁移的无状态低优 Pod 腾挪出去释放空间，或者临时扩容 AZ-A 节点，但涉及到数据跨区重建的方案我没在生产做过。
+  score: 4
+  reason: 命令与排查路径清晰，能准确区分实时 Usage 与 Requests 记账；L3 如实说明存储约束实操边界，未强行编造经历。
+- dimension: 监控排障
+  question: |
+    [L1] 值班同事反馈 Grafana 核心结算看板突然没数据了，但他登到 Exporter 宿主机看进程活着、`curl 127.0.0.1:9100/metrics` 也有输出，你怎么查？
+    [L2]（面试官主动给出排查方向提示）如果让你先不看 Grafana，而是直接从 Prometheus 采集端 Targets 和服务发现倒推，你会怎么区分“抓不到”和“根本没这个目标”？
+  answer: |
+    [L1] 我一般先登到 Exporter 主机复查进程状态、`ss -tlnp` 监听端口和本机 `/metrics` 返回，如果这三样都正常，我就会觉得采集本身应该没问题，接下来去 Grafana 里查时间范围、数据源变量或者 PromQL 过滤条件是不是被改坏了。
+    [L2] 经提示看 Prometheus Targets 后，我会去 UI 里搜一下这个实例看是不是显示 DOWN 和报错信息，但关于 Service Discovery 原始目标列表被 `relabel_configs` 静默丢弃、或者双副本分片迁移导致查不到 `up` 序列的排查细节，现场说得比较模糊。
+  score: 2
+  reason: L1 暴露明显的采集端排查盲区；L2 虽经面试官主动给出方向提示，仍未能完整区分目标消失（SD/relabel）与抓取失败（网络/TLS/超时）的排查与恢复验收路径，留待专项复测。
+- dimension: 容器排障
+  question: |
+    [L1] 核心订单 Pod 陷入 CrashLoopBackOff，退出码是 Exit Code 137，你怎么区分是 OOMKilled 还是探针误杀？
+    [L2] 如果 `dmesg` 里没看到 OOM 记录，但监控显示容器内存持续贴近 Limit，可能是什么复合场景？
+  answer: |
+    [L1] 不能只凭 Exit Code 137 断定 OOM，因为 SIGKILL 退出码都是 137。我会做三处交叉验证：① `kubectl describe pod` 看 `Last State.Terminated.Reason` 是否为 `OOMKilled`，同时看 `Events` 有没有 `Liveness probe failed` 后紧跟 `Killing: Container failed liveness probe`；② 登录节点查 `dmesg -T | grep -i oom` 看有没有内核 cgroup OOM 日志；③ 对照 Prometheus `container_memory_working_set_bytes` 与内存 Limit 曲线，并用 `kubectl logs --previous` 看应用遗言。
+    [L2] 典型复合场景是内存逼近上限引发 JVM 频繁 Full GC（STW 停顿几秒），导致健康检查接口超时，结果在内核触发 OOM 之前 kubelet 就先发 SIGKILL 把容器杀掉了。表面看像探针误杀，根因还是内存配置或内存泄漏。
+  score: 4
+  reason: 独立讲清 ExitCode 137 的双重来源与交叉验证证据，L2 准确识别出 Full GC 引发探针超时的复合根因；若能补充 `startupProbe` 保护冷启动会更完整。
+- dimension: 性能定界
+  question: |
+    [L1] 大促期间订单接口 P99 延迟从 120ms 涨到 3.8s、超时率 6%，但 Pod 的 CPU 和内存都低于 50%，你会怎么排查？
+    [L2] 定位到数据库连接池打满后，现场有人提议把所有订单 Pod 全部重启一遍来快速恢复，你同意吗？
+  answer: |
+    [L1] CPU/内存正常但响应慢，大概率卡在 I/O 等待、锁竞争或下游依赖。我会先按发布版本和节点拆分超时日志分布，排除新版本和单机网络丢包/DNS 抖动；接着看应用连接池活跃占比、等待队列和下游 RPC 耗时，同时对照 MySQL 慢查询与行锁等待时间窗。
+    [L2] 不同意全量重启。高峰期全量重启会把冷启动流量和缓存回源瞬间打到已经承压的数据库上，直接引发雪崩。正确做法是先在网关层对非核心查询接口做临时限流保下单主链路，再针对连接僵死的实例分批摘流重启，同时推动 DBA/研发查慢 SQL 与锁源头。
+  score: 4
+  reason: 思路贴近真实生产现场，能从现象定界到下游等待，面对“全量重启”压力测试立场清晰且理由充分。
+- dimension: 告警治理
+  question: |
+    [L1] 某台宿主机异常触发了上百条告警同时涌入值班群，你怎么快速止噪又不漏掉真正的业务故障？
+    [L2] 双副本 Alertmanager 出现同一条告警每次都发两遍，通常怎么排查？
+  answer: |
+    [L1] 应急时绝不能一刀切静默全局告警。我会先盯住独立的核心业务黄金指标看板（订单/支付成功率）确认业务是否受损；然后按“宿主机/网络 → 中间件 → 业务”找最早触发的根告警，只对确认由该宿主机派生的次级告警按 `node=<host>` 且 `severity!=critical` 建短时静默。长期靠 Alertmanager 的 `group_by` 分组、`inhibit_rules` 层级抑制和 P0/Warning 路由分流来治本。
+    [L2] 可能是两个 Alertmanager 实例之间的 Gossip 集群通信断了，或者告警路由配置不一致导致没去重。但具体看哪几个 Gossip 端口/指标（如 `alertmanager_cluster_members`）以及怎么验证集群重新收敛，平时接触较少。
+  score: 3
+  reason: 应急止噪原则与四板斧掌握扎实；L2 对 Alertmanager HA 集群通信排障细节较浅。

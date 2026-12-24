@@ -546,10 +546,13 @@ label {
   margin: 12px 0 8px;
 }
 textarea,
-form input,
-form select {
+form input {
   width: 100%;
   display: block;
+  margin-bottom: 14px;
+}
+form select {
+  width: 100%;
   margin-bottom: 14px;
 }
 textarea {
@@ -689,6 +692,42 @@ blockquote {
   padding: 10px 16px;
   border-left: 3px solid var(--blue);
   background: var(--soft);
+  white-space: pre-wrap;
+}
+.qa-turn {
+  margin: 12px 0 14px;
+}
+.qa-q {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-weight: 500;
+  line-height: 1.65;
+  white-space: pre-wrap;
+}
+.qa-lvl {
+  flex: none;
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--light);
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.qa-a {
+  margin: 6px 0 0;
+  color: var(--ink);
+  line-height: 1.7;
+}
+.qa-score {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line);
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.6;
 }
 pre,
 code {

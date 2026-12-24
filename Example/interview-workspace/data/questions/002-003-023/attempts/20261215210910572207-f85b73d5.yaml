@@ -1,10 +1,17 @@
-answer: 先看 PodScheduled 和调度事件。资源不足就对比各节点的可分配量与已申请量；有选择器或污点约束就检查节点标签与容忍。扩容后要验证 Pod 是否进入 Ready。
-note: 补查 PVC 绑定和分区约束。
+answer: '集群整体 CPU/内存平均利用率很低但 Pod 仍 Pending，本质是因为 Kubernetes 调度器看的是“单节点可分配余量（Allocatable - 已分配 Requests）+ 各类约束条件”，而不是集群实时真实使用率。排查与验证分四步：
+
+  1. 直接读调度器原始结论：执行 `kubectl describe pod <pending-pod>` 查看 `Events` 中 `FailedScheduling` 的具体计数分布，例如 `0/72 nodes are available: 40 Insufficient memory, 20 node(s) didn''t match Pod''s node affinity, 12 node(s) had untolerated taint`，第一时间锁定主因，绝不盲猜。
+  2. 验证资源碎片与 Requests 虚高：即使节点真实 CPU 仅用 30%，若历史 Pod 声明的 `requests` 过大，或单节点剩余内存呈碎片化（如 72 个节点每台只剩 3Gi，新 Pod 请求 4Gi），仍会触发 `Insufficient`。通过 `kubectl describe node <node>` 核对 `Allocated resources` 里的 Requests 占比与 `Allocatable`，检查是否存在 `ResourceQuota` 或 `LimitRange` 拦截。
+  3. 核查拓扑、亲和性与污点：检查 `nodeSelector`、`nodeAffinity`、`podAntiAffinity`（强反亲和要求同服务每节点只能跑 1 个副本）、`topologySpreadConstraints`（跨可用区均匀打散）以及节点 `Taints`（如 `NoSchedule` 或 `node.kubernetes.io/unschedulable` 处于 cordon 状态）。
+  4. 核查存储与特例约束：若 Pod 挂载了 PVC，检查 `kubectl get pvc` 是否仍处于 Pending，或该 PV 绑定了 `nodeAffinity`（如云盘只能在 AZ-A 挂载），把可选节点锁死在已满的单个可用区；另需排查 `hostPort` 端口冲突或单节点 `maxPods`（默认 110）上限。
+
+  恢复验证：针对具体原因释放僵尸 Pod、下调虚高 Requests、放宽非必要硬反亲和为 `preferredDuringSchedulingIgnoredDuringExecution` 或扩容目标 AZ 节点后，观察 Pod 进入 Scheduled → Running → Ready，并复核跨区副本分布均衡性。'
+note: 调度器按 Requests 记账而非实时 Usage；跨 AZ 云盘 PVC 绑定也是高频隐藏杀手。
 grade: 2
 star: false
 assisted: false
-revision: 2
+revision: 1
 id: 20261215210910572207-f85b73d5
 application: tide-sre
 question: 002-003-023
-submitted: '2026-12-13T09:45:00+08:00'
+submitted: '2026-12-13T10:12:00+08:00'

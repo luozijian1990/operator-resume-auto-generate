@@ -8,7 +8,11 @@ const escapeText = (v) =>
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;");
 const e = escapeText;
-const text = (v) => '<div class="text">' + e(v) + "</div>";
+const inline = (v) =>
+  e(v)
+    .replace(/`([^`\n]+)`/g, "<code>$1</code>")
+    .replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>");
+const text = (v) => '<div class="text">' + inline(v) + "</div>";
 const fold = (title, body) =>
   "<details><summary>" + e(title) + "</summary>" + body + "</details>";
 const btn = (title, href) =>
