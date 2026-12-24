@@ -23,6 +23,7 @@
 遵循 [共同口径](../reporting.md)。以下字段补充上面的最小输入。个人报告由 publish 从 review.yaml 生成，不要另写 ranking.md、dive-N.md 或 roadmap.md。修改前保留独立手稿。每次发布前核对 facts.revision。数据变化时先 build，审阅新旧差异，再更新受影响的判断。已发布结果变更时自动归档旧 result.yaml。Web 只提示证据变更，不自动替用户改写结论。
 
 - ranking 的正常岗位填写 gate（PASS 或 FLAG）、reason、risk、ask、confidence（高、中、低）和 scores。方向、技能、经验必须已评，同组缺项一致。硬冲突使用 stop，省略 scores。selection 包含 scope（复核选择标准）、comparison（相邻候选的取舍）、gaps（跨岗位差距）。按决策顺序录入，脚本单列冲突与剩余岗位。
+- 真实反馈改变硬性条件时，在同一次 review.yaml 更新中按岗位编号核对已有 ranking 与 dives。确认冲突时两处 stop 用同一原因，排名项移除 scores。解除时删除两处 stop，重评 gate、scores 和相邻排名。两种变化都复核 reason、risk、ask、selection.comparison 以及深析 verdict、gate、risk、plan，注明来源和时间。只更新当前岗位相关判断，保留旧版及无关分析。没有另一份分析时无需新建。发布后核对排名、硬性冲突列表和已有深析；不得为通过校验删除深析或捏造分数。
 - dives 每项另填 role、fit、gate、risk、confidence、progress、resume_change，probes 为问题与验收要点的二列数组，plan 依次写今天、三天内、一周内的行动。refs 采用申请ID/轮次/题号，和 relations 的申请一一对应。无历史时两者均为空。questions 是已作答题号。能力截止到本次 build 的证据快照。
 - assessments 以词典技能 ID 为键。每项含 level、status、quote（适用简历连续原文）、refs（可为空）、basis 和 limit。只有明确直接证据才定级。与已有等级矛盾时先核实画像。未评技能不需要增加占位记录。
 - roadmap 每项另填 jobs（有效岗位编号数组）、why、target、deliverable，可选 refs 及 questions。priority 用必须补齐或职业增长。顶层 defer 写暂缓任务与调整条件。阶段按标题和验收条件识别，重新排序不会借用别的任务的进度。

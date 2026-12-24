@@ -170,6 +170,45 @@ class HiringTests(unittest.TestCase):
             },
         }
 
+    def test_shift_feedback_updates_existing_dive(self):
+        review = self.personal_fixture()
+        job = review["ranking"][1]
+        stop = job.pop("stop")
+        dive = {
+            "verdict": "先问轮值", "role": "发布", "fit": "有经验",
+            "gate": "待确认", "risk": "夜班", "progress": "待验证",
+            "resume_change": "保留发布检查", "confidence": "中",
+            "mapping": [["发布", "执行回滚", "需核实范围"]],
+            "plan": ["问轮值", "练回滚", "复测"],
+            "probes": [["如何回滚", "核对版本"]], "relations": {}, "refs": [],
+        }
+        review["dives"] = {2: dive}
+
+        def publish():
+            flow.save(self.folder / "review.yaml", review)
+            flow.publish(self.folder)
+            return self.client.get("/api/recruiting/sample").json()
+
+        self.assertFalse(publish()["blocked"])
+        scores = job.pop("scores")
+        job["stop"] = stop
+        with self.assertRaisesRegex(ValueError, "未对齐硬性冲突"):
+            publish()
+        dive.update(stop=stop, gate=stop, verdict="不投")
+        blocked = publish()
+        self.assertEqual(blocked["blocked"][0]["n"], 2)
+        self.assertIn(stop, blocked["reports"]["dive-2"])
+        del job["stop"]
+        job["scores"] = scores
+        with self.assertRaisesRegex(ValueError, "未对齐硬性冲突"):
+            publish()
+        del dive["stop"]
+        dive.update(gate="无固定夜班", verdict="可投")
+        restored = publish()
+        self.assertFalse(restored["blocked"])
+        self.assertEqual(len(restored["ranking"]), 2)
+        self.assertNotIn(stop, restored["reports"]["dive-2"])
+
     def test_gate_and_evidence_refresh(self):
         review = self.personal_fixture()
         flow.save(self.folder / "review.yaml", review)

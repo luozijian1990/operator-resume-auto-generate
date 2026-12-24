@@ -136,8 +136,11 @@ def dive_report(n, d, job, profile, decision):
         d["probes"] and all(len(row) == 2 and all(row) for row in d["probes"]),
         "需要追问与验收点",
     )
-    if decision and decision.get("stop"):
-        require(d.get("stop") == decision["stop"], "深析未对齐硬性冲突")
+    if decision and (decision.get("stop") or d.get("stop")):
+        require(
+            d.get("stop") == decision.get("stop"),
+            f"岗位 #{n} 深析未对齐硬性冲突，请同步 ranking 和 dives 的 stop",
+        )
     lines = [
         f"# #{n} · {job['job_name']}",
         d["verdict"],

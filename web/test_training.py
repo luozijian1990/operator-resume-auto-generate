@@ -122,6 +122,24 @@ class Training(unittest.TestCase):
         )
         self.assertEqual(c.recommend("Kubernetes", 1)[0]["last"], None)
 
+    def test_prompted_followup_and_unscored_candidate_questions(self):
+        record = result("hold")
+        record["qa"][0].update(
+            question="1. 怎么查？\n2. 提示：支付回调超时，你会检查什么？",
+            answer="1. 不知道怎么查\n2. 核对重试和重复扣款风险",
+            reason="方向由面试官提示，风险由本人识别",
+        )
+        c.finish("test", 1, record)
+        folder = c.appdir("test")
+        (folder / "round-1.md").write_text(
+            "## 候选人反问（模拟）\n如何轮值？模拟回应：固定夜班。"
+        )
+        frozen = c.read(folder / "interviews/1.yaml")
+        self.assertEqual(frozen["qa"], record["qa"])
+        self.assertEqual(len(frozen["qa"]), 1)
+        self.assertEqual(frozen["score"], 3)
+        self.assertNotIn("固定夜班", str(c.brief("test")))
+
     def test_rounds(self):
         with self.assertRaises(ValueError):
             c.gate("test", 2)
