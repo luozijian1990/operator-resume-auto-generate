@@ -12,7 +12,7 @@ import core as c
 import mistune
 import uvicorn
 from fastapi import FastAPI, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -36,9 +36,17 @@ async def local(request: Request, call_next):
     response = await call_next(request)
     response.headers["Cache-Control"] = "no-store"
     response.headers["Content-Security-Policy"] = (
-        "default-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; img-src 'none'"
+        "default-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; img-src 'self'"
     )
     return response
+
+
+@app.get("/favicon.ico")
+def favicon():
+    return Response(
+        (Path(__file__).parent / "static/favicon.svg").read_bytes(),
+        media_type="image/svg+xml",
+    )
 
 
 @app.exception_handler(ValueError)
