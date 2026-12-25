@@ -15,8 +15,9 @@ from uuid import uuid4
 import insights
 import yaml
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "skills/sre-interview-practice/scripts"))
+REPO = Path(__file__).resolve().parents[1]
+ROOT = Path(os.environ.get("TRAINING_ROOT", REPO)).resolve()
+sys.path.insert(0, str(REPO / "skills/sre-interview-practice/scripts"))
 import practice
 
 DATA = Path(os.environ.get("TRAINING_DATA", ROOT / "data")).resolve()

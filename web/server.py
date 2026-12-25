@@ -209,9 +209,19 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--no-browser", action="store_true")
+    parser.add_argument("--no-reload", action="store_true")
     args = parser.parse_args()
     if not args.no_browser:
         threading.Timer(
             1, webbrowser.open, args=[f"http://127.0.0.1:{args.port}"]
         ).start()
-    uvicorn.run(app, host="127.0.0.1", port=args.port, proxy_headers=False)
+    web_dir = str(Path(__file__).resolve().parent)
+    uvicorn.run(
+        "server:app",
+        host="127.0.0.1",
+        port=args.port,
+        reload=not args.no_reload,
+        reload_dirs=[web_dir],
+        app_dir=web_dir,
+        proxy_headers=False,
+    )

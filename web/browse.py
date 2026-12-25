@@ -1,5 +1,6 @@
 """Small, dated projections for the workspace. File contents stay on the server."""
 
+import os
 import re
 from collections import Counter, defaultdict
 from datetime import date, datetime, timedelta
@@ -10,7 +11,8 @@ import yaml
 from fastapi import APIRouter, Query
 
 router = APIRouter(prefix="/api")
-example_date = None
+_example_env = os.environ.get("TRAINING_EXAMPLE_DATE", "").strip()
+example_date = date.fromisoformat(_example_env) if _example_env else None
 
 
 def local(value):
